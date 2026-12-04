@@ -1,3 +1,4 @@
+import { workspaceId } from './workspace-id.js';
 export const modules=['Inorganic chemistry','Organic chemistry','Electrochemistry']
 export const vessels={
  'Beaker (100 mL)':['beaker',100],'Beaker (250 mL)':['beaker',250],'Beaker (1000 mL)':['beaker',1000],
@@ -20,7 +21,7 @@ export const liquids={
 }
 export function vessel(type,x=45,y=59){
  if(!Object.hasOwn(vessels,type))throw Error('Unknown apparatus')
- return {id:crypto.randomUUID(),type,x,y,contents:{}}
+ return {id:workspaceId(),type,x,y,contents:{}}
 }
 export const volume=v=>Object.values(v.contents).reduce((n,x)=>n+x,0)
 export function dispense(v,key,ml){
@@ -63,7 +64,7 @@ export function cellVoltage(zinc,copper){
  return 1.10-.05916/2*Math.log10(zinc/copper)
 }
 export function newExperiment(module,template='Blank bench'){
- const s={id:crypto.randomUUID(),title:template==='Blank bench'?'Untitled experiment':template,module,items:[],observations:[],zoom:100,labels:true,cell:false,zinc:1,copper:1,bridge:true,annotations:[]}
+ const s={id:workspaceId(),title:template==='Blank bench'?'Untitled experiment':template,module,items:[],observations:[],zoom:100,labels:true,cell:false,zinc:1,copper:1,bridge:true,annotations:[]}
  if(template==='Blank bench')return s
  if(module===modules[2]){s.cell=true;return s}
  const a=vessel(template==='Oil and water'?'Separatory funnel':'Beaker (100 mL)',30),b=vessel('Beaker (250 mL)',67)

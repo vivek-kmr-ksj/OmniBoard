@@ -1,3 +1,4 @@
+import { workspaceId } from './workspace-id.js';
 
 export async function mountModelShelf(host,user){
  const owner=user?.id||'guest';
@@ -43,7 +44,7 @@ export async function mountModelShelf(host,user){
    const gltf=JSON.parse(new TextDecoder().decode(new Uint8Array(data,20,header.getUint32(12,true))));
    if([...(gltf.buffers||[]),...(gltf.images||[])].some(r=>r.uri&&!r.uri.startsWith('data:')))throw Error('Export a GLB with all textures and geometry embedded.');
    if((gltf.extensionsUsed||[]).some(k=>['KHR_draco_mesh_compression','KHR_texture_basisu','EXT_meshopt_compression'].includes(k)))throw Error('Export an uncompressed GLB for this offline viewer.');
-   const record={id:crypto.randomUUID(),owner,subject:form.elements.subject.value,title:file.name.replace(/\.glb$/i,''),blob:file};
+   const record={id:workspaceId(),owner,subject:form.elements.subject.value,title:file.name.replace(/\.glb$/i,''),blob:file};
    await new Promise((resolve,reject)=>{const tx=db.transaction('models','readwrite');tx.objectStore('models').put(record);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error);});
    status.textContent='Saved on this device.';form.elements.model.value='';await list();
   }catch(error){status.textContent=error.message;}

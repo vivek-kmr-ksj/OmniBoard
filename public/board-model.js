@@ -1,7 +1,8 @@
+import { workspaceId } from './workspace-id.js';
 export const pageColors = { Classroom: '#9bc457', Music: '#fffefa', Handwriting: '#fffefa', 'Character grid': '#fffefa', Paper: '#fffefa', Dots: '#fffefa', Grid: '#fffefa', Ruled: '#fffefa', Chalk: '#21483d', Black: '#202328', Isometric: '#fffefa' }
 export const shapes = ['Line', 'Arrow', 'Double arrow', 'Rectangle', 'Square', 'Ellipse', 'Circle', 'Triangle', 'Diamond', 'Pentagon', 'Hexagon', 'Octagon', 'Star', 'Parallelogram', 'Trapezium', 'Semicircle', 'Heart','Right triangle','Cube','Cylinder','Cone','Pyramid','Sphere','Wave','Triangular pyramid','Truncated cone','Hemisphere','Dihedron','Rubber band','Dotted rubber band']
 export const pens = ['Pen', 'Pencil', 'Marker', 'Highlighter', 'Calligraphy','Paintbrush','Stamp pen','Image pen']
-export const uid = () => globalThis.crypto.randomUUID()
+export const uid = workspaceId
 export const newPage = (name = 'Page 1') => ({ id: uid(), name, background: 'Classroom', spacing: 24, objects: [] })
 export const newNotebook = () => ({ format: 'omniboard-notebook', version: 1, current: 0, pages: [newPage()] })
 export const copy = value => structuredClone(value)

@@ -1,3 +1,4 @@
+import { workspaceId } from './workspace-id.js';
 import {experiments,defaults,validParameters} from './science.js'
 import {mountLab} from './labs.js'
 import {esc} from './ui.js'
@@ -30,7 +31,7 @@ export async function simulationStudio(region,id,store){
  }
  picker.onchange=()=>{active=null;show();status.textContent=''}
  async function save(copy){
-  try{const setup=snapshot(),key=(!copy&&active)||crypto.randomUUID();if(copy)setup.title=(setup.title.slice(0,93)+' (copy)')
+  try{const setup=snapshot(),key=(!copy&&active)||workspaceId();if(copy)setup.title=(setup.title.slice(0,93)+' (copy)')
    const updated={...setup,id:key},next=[updated,...records.filter(r=>r.id!==key)];await store.save('simulation-presets',next);records.splice(0,records.length,...next);active=key;q('[data-title]').value=updated.title;libraries();status.textContent='Preset saved.'}
   catch(e){status.textContent=e.message}
  }
