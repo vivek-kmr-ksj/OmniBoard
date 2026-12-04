@@ -7,7 +7,10 @@ export function mountMolecule(host) {
   const {width,height}=canvas.getBoundingClientRect();
   if(!width||!height)return;
   const scale=Math.min(devicePixelRatio||1,2);
-  canvas.width=Math.round(width*scale);canvas.height=Math.round(height*scale);
+  const w=Math.round(width*scale),h=Math.round(height*scale);
+  if(canvas.width!==w)canvas.width=w;
+  if(canvas.height!==h)canvas.height=h;
+  ctx.clearRect(0,0,canvas.width,canvas.height);
   ctx.setTransform(scale,0,0,scale,0,0);
   const points=atoms.map(([x,y,z],index)=>{
    const rx=x*Math.cos(yaw)+z*Math.sin(yaw),rz=z*Math.cos(yaw)-x*Math.sin(yaw);
@@ -28,8 +31,10 @@ export function mountMolecule(host) {
   sphere(center);
   for(const p of sorted.filter(p=>p.z>=0)){bond(p);sphere(p);}
  }
+ let frame=0;
+ function schedule(){if(!frame)frame=requestAnimationFrame(()=>{frame=0;draw();});}
  canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY];};
- canvas.onpointermove=e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.012;pitch+=(e.clientY-drag[1])*.012;drag=[e.clientX,e.clientY];draw();};
+ canvas.onpointermove=e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.012;pitch+=(e.clientY-drag[1])*.012;drag=[e.clientX,e.clientY];schedule();};
  canvas.onlostpointercapture=()=>{drag=null;};
  canvas.onkeydown=e=>{
   const step={ArrowLeft:[-.18,0],ArrowRight:[.18,0],ArrowUp:[0,-.18],ArrowDown:[0,.18]}[e.key];
@@ -37,5 +42,5 @@ export function mountMolecule(host) {
  };
  host.querySelector('[data-reset-model]').onclick=()=>{yaw=.55;pitch=.28;draw();};
  const observer=new ResizeObserver(draw);observer.observe(canvas);draw();
- return ()=>observer.disconnect();
+ return ()=>{observer.disconnect();cancelAnimationFrame(frame);};
 }

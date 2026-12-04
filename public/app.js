@@ -2,7 +2,6 @@ import { workspaceId } from './workspace-id.js';
 import {api,esc,icon,dialog,bindForm,toast} from './ui.js';
 import {workspace} from './store.js';
 import {auth,field,settings,accountToken,applyAppearance} from './account.js';
-import {classrooms,signInPanel} from './classes.js';
 function keepNavigationLocal(event){
  const a=event.target.closest?.('a[href]');if(!a)return;
  const url=new URL(a.getAttribute('href'),location.href);
@@ -64,8 +63,12 @@ const sources=async()=>await import('./science.js');
 async function listLabs(){const m=await sources();return m.experiments||(await import('./labs.js')).experiments;}
 const noteList=async()=>await store.load('notebooks')||[];
 async function overview(body){
- const catalog=await (await fetch('/simulations/library.json')).json(),history=await recent();
- const selected=['build-a-molecule','circuit-construction-kit-dc','pendulum-lab'].map(id=>catalog.find(e=>e.id===id)).filter(Boolean);
+ const history=await recent();
+ const selected=[
+  {id:'build-a-molecule',topic:'Chemistry',title:'Build a Molecule',format:'HTML5'},
+  {id:'circuit-construction-kit-dc',topic:'Electricity, Magnets & Circuits',title:'Circuit Construction Kit: DC',format:'HTML5'},
+  {id:'pendulum-lab',topic:'Motion',title:'Pendulum Lab',format:'HTML5'}
+ ];
  body.innerHTML=heading(user?'Welcome back, '+user.name.split(' ')[0]:'Workspace overview',user?.profile?.goals||'Your tools, experiments and study materials in one place.','<span class="date">'+icon('calendar',16)+esc(new Date().toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'}))+'</span>')+
  '<section class="feature molecule-feature"><div class="feature-copy"><div class="eyebrow">3D molecule study</div><h2>Methane · CH₄</h2><p>Rotate the model to inspect the four hydrogen atoms around its carbon centre.</p><a class="btn" href="#simulations/build-a-molecule">'+icon('play',14)+' Build a molecule</a></div><div class="molecule-stage"><canvas tabindex="0" aria-label="Tetrahedral methane molecule. Drag or use arrow keys to rotate."></canvas><button data-reset-model>Reset view</button></div></section>'+
  sect('Workspace tools','<div class="quickgrid">'+quick.map(([id,name,sub,k])=>'<a class="quick" href="#'+id+'"><span class="quickicon">'+icon(k,20)+'</span><span><strong>'+name+'</strong><small>'+sub+'</small></span></a>').join('')+'</div>')+
@@ -191,7 +194,7 @@ async function render(){
  case 'math3d':case 'geometry':result=await (await import('./studio-player.js')).mountStudio(region,page,store);break;
  case 'calculators':(await import('./calculators.js')).mountCalculators(region,id);break;
  case 'math':result=await (await import('./math.js')).mountMath(sub('Evaluate expressions and explore their graphs.'));break;
- case 'classrooms':result=await classrooms(sub(),user,id);break;
+ case 'classrooms':result=await (await import('./classes.js')).classrooms(sub(),user,id);break;
  case 'assistant':await tutor(sub());break;
  case 'settings':await settings(sub(),{user,store});if(['admin','institution_admin'].includes(user?.role))await (await import('./admin.js')).adminPanel(region,user);break;
  case 'progress':await progress(sub());break;
