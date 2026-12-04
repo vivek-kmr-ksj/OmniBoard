@@ -1,0 +1,450 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval'; style-src 'unsafe-inline'; img-src data:; font-src data:; form-action 'none'; base-uri 'none'"><!-- ============================================================
+  Easy Grade Calculator
+  Paste this whole block into a WordPress "Custom HTML" block
+  (or Elementor/Divi HTML widget). Fully self-contained:
+  no external JS, one Google Fonts stylesheet, no build step.
+============================================================= -->
+<div id="egc-root">
+
+
+
+<style>
+    #egc-root {
+      --egc-paper: #FAF6EE;
+      --egc-paper-line: #E6DFCC;
+      --egc-ink: #1E2A38;
+      --egc-ink-soft: #5B6472;
+      --egc-navy: #16324F;
+      --egc-red: #B5432D;
+      --egc-red-soft: #F4E2DC;
+      --egc-green: #2F6D4F;
+      --egc-green-soft: #E1EEE4;
+      --egc-gold: #B8862E;
+      --egc-gold-soft: #F4E9D2;
+      --egc-radius: 10px;
+
+      all: initial;
+      box-sizing: border-box;
+      display: block;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: var(--egc-ink);
+      max-width: 640px;
+      margin: 0 auto;
+      -webkit-font-smoothing: antialiased;
+    }
+    #egc-root *, #egc-root *::before, #egc-root *::after {
+      box-sizing: border-box;
+      font-family: inherit;
+    }
+
+    #egc-root .egc-card {
+      background: var(--egc-paper);
+      border: 1px solid var(--egc-paper-line);
+      border-radius: var(--egc-radius);
+      padding: 32px clamp(20px, 5vw, 40px) 36px;
+      position: relative;
+    }
+
+    #egc-root .egc-eyebrow {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-weight: 600;
+      font-size: 13px;
+      color: var(--egc-red);
+      letter-spacing: 0.02em;
+      margin: 0 0 4px;
+    }
+    #egc-root h2.egc-title {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-weight: 700;
+      font-size: 30px;
+      line-height: 1.15;
+      margin: 0 0 6px;
+      color: var(--egc-navy);
+    }
+    #egc-root .egc-sub {
+      font-size: 14.5px;
+      color: var(--egc-ink-soft);
+      margin: 0 0 28px;
+      line-height: 1.5;
+    }
+
+    /* ---- Inputs row ---- */
+    #egc-root .egc-inputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    #egc-root .egc-field label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--egc-ink-soft);
+      margin-bottom: 8px;
+    }
+    #egc-root .egc-stepper {
+      display: flex;
+      align-items: stretch;
+      border: 1.5px solid var(--egc-paper-line);
+      border-radius: var(--egc-radius);
+      background: #fff;
+      overflow: hidden;
+      height: 52px;
+    }
+    #egc-root .egc-stepper input {
+      all: unset;
+      box-sizing: border-box;
+      width: 100%;
+      text-align: center;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--egc-ink);
+      font-variant-numeric: tabular-nums;
+      background: transparent;
+    }
+    #egc-root .egc-stepper input::-webkit-outer-spin-button,
+    #egc-root .egc-stepper input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    #egc-root .egc-stepper button {
+      all: unset;
+      box-sizing: border-box;
+      width: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--egc-ink-soft);
+      transition: background 0.12s ease, color 0.12s ease;
+      user-select: none;
+    }
+    #egc-root .egc-stepper button:hover { background: var(--egc-paper); color: var(--egc-ink); }
+    #egc-root .egc-stepper button:active { background: var(--egc-paper-line); }
+    #egc-root .egc-stepper button:first-child { border-right: 1.5px solid var(--egc-paper-line); }
+    #egc-root .egc-stepper button:last-child { border-left: 1.5px solid var(--egc-paper-line); }
+    #egc-root .egc-stepper:focus-within {
+      border-color: var(--egc-navy);
+      box-shadow: 0 0 0 3px rgba(22,50,79,0.12);
+    }
+
+    /* ---- Result ---- */
+    #egc-root .egc-result {
+      border-radius: var(--egc-radius);
+      padding: 26px 24px;
+      text-align: center;
+      margin-bottom: 22px;
+      transition: background 0.2s ease, border-color 0.2s ease;
+      border: 1.5px solid var(--egc-paper-line);
+      background: #fff;
+    }
+    #egc-root .egc-result-score {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-weight: 700;
+      font-size: 48px;
+      line-height: 1;
+      letter-spacing: -0.01em;
+    }
+    #egc-root .egc-result-frac {
+      font-size: 14.5px;
+      color: var(--egc-ink-soft);
+      margin-top: 8px;
+    }
+    #egc-root .egc-result-frac .egc-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      font-size: 12px;
+      font-weight: 700;
+      margin-left: 6px;
+      vertical-align: -5px;
+    }
+
+    /* grade color states applied via data attribute */
+    #egc-root .egc-result[data-band="A"] { background: var(--egc-green-soft); border-color: #C4DDC9; }
+    #egc-root .egc-result[data-band="A"] .egc-result-score { color: var(--egc-green); }
+    #egc-root .egc-result[data-band="A"] .egc-letter { background: var(--egc-green); color: #fff; }
+
+    #egc-root .egc-result[data-band="B"] { background: #EFF3E7; border-color: #D7E0C4; }
+    #egc-root .egc-result[data-band="B"] .egc-result-score { color: #5A7A2E; }
+    #egc-root .egc-result[data-band="B"] .egc-letter { background: #5A7A2E; color: #fff; }
+
+    #egc-root .egc-result[data-band="C"] { background: var(--egc-gold-soft); border-color: #E7D19E; }
+    #egc-root .egc-result[data-band="C"] .egc-result-score { color: var(--egc-gold); }
+    #egc-root .egc-result[data-band="C"] .egc-letter { background: var(--egc-gold); color: #fff; }
+
+    #egc-root .egc-result[data-band="D"] { background: #FBEADD; border-color: #EFC79E; }
+    #egc-root .egc-result[data-band="D"] .egc-result-score { color: #B4622A; }
+    #egc-root .egc-result[data-band="D"] .egc-letter { background: #B4622A; color: #fff; }
+
+    #egc-root .egc-result[data-band="F"] { background: var(--egc-red-soft); border-color: #E5BCAE; }
+    #egc-root .egc-result[data-band="F"] .egc-result-score { color: var(--egc-red); }
+    #egc-root .egc-result[data-band="F"] .egc-letter { background: var(--egc-red); color: #fff; }
+
+    /* ---- Options row ---- */
+    #egc-root .egc-options {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    #egc-root .egc-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      cursor: pointer;
+      font-size: 13.5px;
+      color: var(--egc-ink-soft);
+      font-weight: 500;
+      user-select: none;
+    }
+    #egc-root .egc-switch {
+      width: 36px;
+      height: 21px;
+      border-radius: 999px;
+      background: var(--egc-paper-line);
+      position: relative;
+      transition: background 0.15s ease;
+      flex: none;
+    }
+    #egc-root .egc-switch::after {
+      content: "";
+      position: absolute;
+      top: 2.5px; left: 2.5px;
+      width: 16px; height: 16px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.25);
+      transition: transform 0.15s ease;
+    }
+    #egc-root input[type="checkbox"]:checked + .egc-switch { background: var(--egc-navy); }
+    #egc-root input[type="checkbox"]:checked + .egc-switch::after { transform: translateX(15px); }
+    #egc-root input[type="checkbox"] { position: absolute; opacity: 0; width: 0; height: 0; }
+
+    #egc-root .egc-chart-toggle-label {
+      background: none;
+      border: none;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--egc-navy);
+      cursor: pointer;
+      padding: 6px 4px;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-color: var(--egc-paper-line);
+    }
+
+    /* ---- Chart ---- */
+    #egc-root .egc-chart-wrap {
+      border-top: 1px solid var(--egc-paper-line);
+      padding-top: 20px;
+    }
+    #egc-root .egc-chart-title {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-weight: 600;
+      font-size: 16px;
+      color: var(--egc-navy);
+      margin: 0 0 12px;
+    }
+    #egc-root table.egc-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    #egc-root .egc-table th {
+      text-align: left;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--egc-ink-soft);
+      padding: 0 10px 8px;
+      border-bottom: 1.5px solid var(--egc-paper-line);
+    }
+    #egc-root .egc-table th:last-child, #egc-root .egc-table td:last-child { text-align: right; }
+    #egc-root .egc-table td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--egc-paper-line);
+      color: var(--egc-ink);
+      font-variant-numeric: tabular-nums;
+    }
+    #egc-root .egc-table tr:last-child td { border-bottom: none; }
+    #egc-root .egc-table tr.egc-row-current td {
+      background: var(--egc-navy);
+      color: #fff;
+      font-weight: 600;
+    }
+    #egc-root .egc-table tr.egc-row-current td:first-child { border-radius: 6px 0 0 6px; }
+    #egc-root .egc-table tr.egc-row-current td:last-child { border-radius: 0 6px 6px 0; }
+    #egc-root .egc-badge {
+      display: inline-block;
+      min-width: 20px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    @media (max-width: 420px) {
+      #egc-root .egc-inputs { grid-template-columns: 1fr; }
+      #egc-root .egc-result-score { font-size: 40px; }
+    }
+  </style>
+<div class="egc-card">
+<p class="egc-eyebrow">Grading Tool</p>
+<h2 class="egc-title">Easy Grade Calculator</h2>
+<p class="egc-sub">Enter the number of questions and how many were missed to get an instant percentage and letter grade.</p>
+<div class="egc-inputs">
+<div class="egc-field">
+<label for="egc-total">Number of questions</label>
+<div class="egc-stepper">
+<button aria-label="Decrease questions" id="egc-total-minus" type="button">−</button>
+<input id="egc-total" inputmode="numeric" max="1000" min="1" type="number" value="10"/>
+<button aria-label="Increase questions" id="egc-total-plus" type="button">+</button>
+</div>
+</div>
+<div class="egc-field">
+<label for="egc-wrong">Number wrong</label>
+<div class="egc-stepper">
+<button aria-label="Decrease wrong answers" id="egc-wrong-minus" type="button">−</button>
+<input id="egc-wrong" inputmode="numeric" max="1000" min="0" type="number" value="0"/>
+<button aria-label="Increase wrong answers" id="egc-wrong-plus" type="button">+</button>
+</div>
+</div>
+</div>
+<div class="egc-result" data-band="A" id="egc-result">
+<div class="egc-result-score" id="egc-score">100%</div>
+<div class="egc-result-frac">
+<span id="egc-frac">10 correct out of 10</span><span class="egc-letter" id="egc-letter">A</span>
+</div>
+</div>
+<div class="egc-options">
+<label class="egc-toggle">
+<input id="egc-decimals" type="checkbox"/>
+<span class="egc-switch"></span>
+        Show decimal places
+      </label>
+<button class="egc-chart-toggle-label" id="egc-chart-toggle" type="button">Hide grading chart</button>
+</div>
+<div class="egc-chart-wrap" id="egc-chart-wrap">
+<p class="egc-chart-title">Grading chart</p>
+<table class="egc-table">
+<thead>
+<tr><th>Wrong</th><th>Score</th><th>Grade</th></tr>
+</thead>
+<tbody id="egc-chart-body"></tbody>
+</table>
+</div>
+</div>
+<script>
+  (function () {
+    var root = document.getElementById('egc-root');
+
+    var totalInput = root.querySelector('#egc-total');
+    var wrongInput = root.querySelector('#egc-wrong');
+    var totalMinus = root.querySelector('#egc-total-minus');
+    var totalPlus  = root.querySelector('#egc-total-plus');
+    var wrongMinus = root.querySelector('#egc-wrong-minus');
+    var wrongPlus  = root.querySelector('#egc-wrong-plus');
+    var decimalsBox = root.querySelector('#egc-decimals');
+    var chartToggle = root.querySelector('#egc-chart-toggle');
+    var chartWrap = root.querySelector('#egc-chart-wrap');
+    var resultBox = root.querySelector('#egc-result');
+    var scoreEl = root.querySelector('#egc-score');
+    var fracEl = root.querySelector('#egc-frac');
+    var letterEl = root.querySelector('#egc-letter');
+    var chartBody = root.querySelector('#egc-chart-body');
+
+    function clamp(n, min, max) {
+      if (isNaN(n)) return min;
+      return Math.min(max, Math.max(min, n));
+    }
+
+    function letterGrade(pct) {
+      if (pct >= 90) return 'A';
+      if (pct >= 80) return 'B';
+      if (pct >= 70) return 'C';
+      if (pct >= 60) return 'D';
+      return 'F';
+    }
+
+    function formatPct(pct, decimals) {
+      return (decimals ? pct.toFixed(2) : Math.round(pct)) + '%';
+    }
+
+    function getValues() {
+      var total = clamp(parseInt(totalInput.value, 10), 1, 100000);
+      var wrong = clamp(parseInt(wrongInput.value, 10), 0, total);
+      return { total: total, wrong: wrong };
+    }
+
+    function render() {
+      var v = getValues();
+      // Reflect any clamping back into the inputs so the fields never show
+      // an invalid state (e.g. wrong > total).
+      totalInput.value = v.total;
+      wrongInput.value = v.wrong;
+
+      var correct = v.total - v.wrong;
+      var pct = (correct / v.total) * 100;
+      var decimals = decimalsBox.checked;
+      var letter = letterGrade(pct);
+
+      scoreEl.textContent = formatPct(pct, decimals);
+      fracEl.textContent = correct + ' correct out of ' + v.total;
+      letterEl.textContent = letter;
+      resultBox.setAttribute('data-band', letter);
+
+      renderChart(v.total, decimals, v.wrong);
+    }
+
+    function renderChart(total, decimals, currentWrong) {
+      var rows = '';
+      for (var w = 0; w <= total; w++) {
+        var correct = total - w;
+        var pct = (correct / total) * 100;
+        var letter = letterGrade(pct);
+        var isCurrent = w === currentWrong;
+        rows += '<tr' + (isCurrent ? ' class="egc-row-current"' : '') + '>' +
+          '<td>' + w + '</td>' +
+          '<td>' + formatPct(pct, decimals) + '</td>' +
+          '<td><span class="egc-badge">' + letter + '</span></td>' +
+          '</tr>';
+      }
+      chartBody.innerHTML = rows;
+    }
+
+    function step(input, delta, min, max) {
+      var current = clamp(parseInt(input.value, 10) || 0, min, max);
+      input.value = clamp(current + delta, min, max);
+      render();
+    }
+
+    totalMinus.addEventListener('click', function () { step(totalInput, -1, 1, 100000); });
+    totalPlus.addEventListener('click', function () { step(totalInput, 1, 1, 100000); });
+    wrongMinus.addEventListener('click', function () {
+      var maxWrong = clamp(parseInt(totalInput.value, 10), 1, 100000);
+      step(wrongInput, -1, 0, maxWrong);
+    });
+    wrongPlus.addEventListener('click', function () {
+      var maxWrong = clamp(parseInt(totalInput.value, 10), 1, 100000);
+      step(wrongInput, 1, 0, maxWrong);
+    });
+
+    totalInput.addEventListener('input', render);
+    wrongInput.addEventListener('input', render);
+    decimalsBox.addEventListener('change', render);
+
+    chartToggle.addEventListener('click', function () {
+      var hidden = chartWrap.style.display === 'none';
+      chartWrap.style.display = hidden ? '' : 'none';
+      chartToggle.textContent = hidden ? 'Hide grading chart' : 'Show grading chart';
+    });
+
+    render();
+  })();
+  </script>
+</div>

@@ -1,0 +1,3588 @@
+[
+  {
+    "id": "photoelectric-effect",
+    "title": "Photoelectric Effect",
+    "topic": "Quantum Phenomena",
+    "license": "CC BY-NC 4.0",
+    "grade": [
+      "High School",
+      "University"
+    ],
+    "features": [
+      "Alternative Input",
+      "Interactive Highlights",
+      "Pan and Zoom"
+    ],
+    "new": true,
+    "subjects": [
+      "Physics",
+      "Quantum Phenomena",
+      "Chemistry",
+      "General Chemistry",
+      "Quantum Chemistry"
+    ],
+    "format": "HTML5"
+  },
+  {
+    "id": "band-structure",
+    "title": "Band Structure",
+    "topic": "Quantum Phenomena",
+    "license": "CC BY-NC 4.0",
+    "grade": [
+      "High School",
+      "University"
+    ],
+    "features": [
+      "Alternative Input",
+      "Interactive Highlights",
+      "Pan and Zoom"
+    ],
+    "new": true,
+    "subjects": [
+      "Physics",
+      "Quantum Phenomena",
+      "Chemistry",
+      "Quantum Chemistry"
+    ],
+    "format": "HTML5"
+  },
+  {
+    "id": "double-wells-and-covalent-bonds",
+    "title": "Double Wells and Covalent Bonds",
+    "topic": "Quantum Phenomena",
+    "license": "CC BY-NC 4.0",
+    "grade": [
+      "High School",
+      "University"
+    ],
+    "features": [
+      "Alternative Input",
+      "Interactive Highlights",
+      "Pan and Zoom"
+    ],
+    "new": true,
+    "subjects": [
+      "Physics",
+      "Quantum Phenomena",
+      "Chemistry",
+      "Quantum Chemistry"
+    ],
+    "format": "HTML5"
+  },
+  {
+    "id": "bound-state-superposition",
+    "title": "Bound State Superposition",
+    "topic": "Quantum Phenomena",
+    "license": "CC BY-NC 4.0",
+    "grade": [
+      "University"
+    ],
+    "features": [
+      "Alternative Input",
+      "Interactive Highlights",
+      "Pan and Zoom"
+    ],
+    "new": true,
+    "subjects": [
+      "Physics",
+      "Quantum Phenomena",
+      "Chemistry",
+      "Quantum Chemistry"
+    ],
+    "format": "HTML5"
+  },
+  {
+    "id": "particle-in-a-box",
+    "title": "Particle in a Box",
+    "topic": "Quantum Phenomena",
+    "license": "CC BY-NC 4.0",
+    "grade": [
+      "High School",
+      "University"
+    ],
+    "features": [
+      "Alternative Input",
+      "Interactive Highlights",
+      "Pan and Zoom"
+    ],
+    "new": true,
+    "subjects": [
+      "Physics",
+      "Quantum Phenomena",
+      "Chemistry",
+      "Quantum Chemistry"
+    ],
+    "format": "HTML5"
+  },
+  {
+    "id": "quantum-bound-states",
+    "title": "Quantum Bound States",
+    "topic": "Quantum Phenomena",
+    "license": "CC BY-NC 4.0",
+    "grade": [
+      "High School",
+      "University"
+    ],
+    "features": [
+      "Alternative Input",
+      "Interactive Highlights",
+      "Pan and Zoom"
+    ],
+    "new": true,
+    "subjects": [
+      "Physics",
+      "Quantum Phenomena",
+      "Chemistry",
+      "Quantum Chemistry"
+    ],
+    "format": "HTML5"
+  },
+  {
+    "id": "beta-decay",
+    "title": "Beta Decay",
+    "topic": "Quantum Phenomena",
+    "license": "CC BY-NC 4.0",
+    "grade": [
+      "High School",
+      "University"
+    ],
+    "features": [
+      "Alternative Input",
+      "Interactive Highlights",
+      "Pan and Zoom"
+    ],
+    "new": true,
+    "subjects": [
+      "Physics",
+      "Quantum Phenomena",
+      "Chemistry",
+      "Quantum Chemistry"
+    ],
+    "format": "HTML5"
+  },
+  {
+    "id": "alpha-decay",
+    "title": "Alpha Decay",
+    "topic": "Quantum Phenomena",
+    "license": "CC BY-NC 4.0",
+    "grade": [
+      "High School",
+      "University"
+    ],
+    "features": [
+      "Alternative Input",
+      "Interactive Highlights",
+      "Pan and Zoom"
+    ],
+    "new": true,
+    "subjects": [
+      "Physics",
+      "Quantum Phenomena",
+      "Chemistry",
+      "Quantum Chemistry"
+    ],
+    "format": "HTML5"
+  },
+  {
+    "id": "quantum-wave-interference",
+    "title": "Quantum Wave Interference",
+    "topic": "Sound & Waves",
+    "license": "CC BY-NC 4.0",
+    "grade": [
+      "High School",
+      "University"
+    ],
+    "features": [
+      "Alternative Input",
+      "Interactive Highlights",
+      "Pan and Zoom",
+      "Interactive Description"
+    ],
+    "new": true,
+    "subjects": [
+      "Physics",
+      "Sound & Waves",
+      "Quantum Phenomena",
+      "Chemistry",
+      "Quantum Chemistry"
+    ],
+    "format": "HTML5"
+  },
+  {
+    "id": "membrane-transport",
+    "title": "Membrane Transport",
+    "topic": "General Chemistry",
+    "license": "CC BY-NC 4.0",
+    "grade": [
+      "Middle School",
+      "High School",
+      "University"
+    ],
+    "features": [
+      "Alternative Input",
+      "Interactive Highlights",
+      "Pan and Zoom",
+      "Interactive Description",
+      "Sound and Sonification",
+      "Voicing"
+    ],
+    "new": false,
+    "subjects": [
+      "Biology",
+      "Chemistry",
+      "General Chemistry"
+    ],
+    "format": "HTML5"
+  },
+  {
+    "id": "quantum-coin-toss",
+    "title": "Quantum Coin Toss",
+    "topic": "Quantum Chemistry",
+    "license": "CC BY-NC 4.0",
+    "grade": [
+      "High School",
+      "University"
+    ],
+    "features": [
+      "Alternative Input",
+      "Interactive Highlights",
+      "Pan and Zoom"
+    ],
+    "new": false,
+    "subjects": [
+      "Physics",
+      "Chemistry",
+      "Quantum Chemistry"
+    ],
+    "format": "HTML5"
+  },
+  {
+    "id": "number-pairs",
+    "title": "Number Pairs",
+    "topic": "Math Concepts",
+    "license": "CC BY-NC 4.0",
+    "grade": [
+      "Elementary School"
+    ],
+    "features": [
+      "Alternative Input",
+      "Interactive Highlights",
+      "Pan and Zoom",
+      "Interactive Description",
+      "Sound and Sonification"
+    ],
+    "new": true,
+    "subjects": [
+      "Math & Statistics",
+      "Math Concepts"
+    ],
+    "format": "HTML5"
+  },
+  {
+    "id": "quantum-measurement",
+    "title": "Quantum Measurement",
+    "topic": "Quantum Phenomena",
+    "license": "CC BY-NC 4.0",
+    "grade": [
+      "High School",
+      "University"
+    ],
+    "features": [
+      "Alternative Input",
+      "Interactive Highlights",
+      "Pan and Zoom"
+    ],
+    "new": false,
+    "subjects": [
+      "Physics",
+      "Quantum Phenomena",
+      "Chemistry",
+      "Quantum Chemistry"
+    ],
+    "format": "HTML5"
+  },
+  {
+    "id": "models-of-the-hydrogen-atom",
+    "title": "Models of the Hydrogen Atom",
+    "topic": "Quantum Phenomena",
+    "license": "CC BY-NC 4.0",
+    "grade": [
+      "Middle School",
+      "High School",
+      "University"
+    ],
+    "features": [
+      "Alternative Input",
+      "Interactive Highlights",
+      "Pan and Zoom"
+    ],
+    "new": false,
+    "subjects": [
+      "Physics",
+      "Quantum Phenomena",
+      "Light & Radiation",
+      "Chemistry",
+      "General Chemistry",
+      "Quantum Chemistry"
+    ],
+    "format": "HTML5"
+  },
+  {
+    "id": "buoyancy-basics",
+    "title": "Buoyancy: Basics",
+    "topic": "Motion",
+    "license": "CC BY-NC 4.0",
+    "grade": [
+      "Middle School",
+      "High School"
+    ],
+    "features": [
+      "Alternative Input",
+      "Interactive Highlights",
+      "Pan and Zoom"
+    ],
+    "new": false,
+    "subjects": [
+      "Physics",
+      "Motion"
+    ],
+    "format": "HTML5"
+  },
+  {
+    "id": "buoyancy",
+    "title": "Buoyancy",
+    "topic": "Motion",
+    "license": "CC BY-NC 4.0",
+    "grade": [
+      "High School",
+      "University"
+    ],
+    "features": [
+      "Alternative Input",
+      "Interactive Highlights",
+      "Pan and Zoom"
+    ],
+    "new": false,
+    "subjects": [
+      "Physics",
+      "Motion"
+    ],
+    "format": "HTML5"
+  },
+  {
+    "id": "mean-share-and-balance",
+    "title": "Mean: Share and Balance",
+    "topic": "Math Concepts",
+    "license": "CC BY-NC 4.0",
+    "grade": [
+      "Middle School"
+    ],
+    "features": [
+      "Alternative Input",
+      "Interactive Highlights",
+      "Pan and Zoom",
+      "Interactive Description",
+      "Sound and Sonification"
+    ],
+    "new": false,
+    "subjects": [
+      "Math & Statistics",
+      "Math Concepts"
+    ],
+    "format": "HTML5"
+  },
+  {
+    "id": "generator",
+    "title": "Generator",
+    "topic": "Work, Energy & Power",
+    "license": "CC BY-NC 4.0",
+    "grade": [
+      "Middle School",
+      "High School",
+      "University"
+    ],
+    "features": [
+      "Alternative Input",
+      "Interactive Highlights",
+      "Pan and Zoom"
+    ],
+    "new": false,
+    "subjects": [
+      "Physics",
+      "Work, Energy & Power",
+      "Electricity, Magnets & Circuits"
+    ],
+    "format": "HTML5"
+  },
+  {
+    "id": "magnets-and-electromagnets",
+    "title": "Magnets and Electromagnets",
+    "topic": "Electricity, Magnets & Circuits",
+    "license": "CC BY-NC 4.0",
+    "grade": [
+      "Elementary School",
+      "Middle School",
+      "High School",
+      "University"
+    ],
+    "features": [
+      "Alternative Input",
+      "Interactive Highlights",
+      "Pan and Zoom"
+    ],
+    "new": false,
+    "subjects": [
+      "Physics",
+      "Electricity, Magnets & Circuits"
+    ],
+    "format": "HTML5"
+  },
+  {
+    "id": "magnet-and-compass",
+    "title": "Magnet and Compass",
+    "topic": "Electricity, Magnets & Circuits",
+    "license": "CC BY-NC 4.0",
+    "grade": [
+      "Elementary School",
+      "Middle School",
+      "High School",
+      "University"
+    ],
+    "features": [
+      "Alternative Input",
+      "Interactive Highlights",
+      "Pan and Zoom"
+    ],
+    "new": false,
+    "subjects": [
+      "Physics",
+      "Electricity, Magnets & Circuits",
+      "Earth & Space"
+    ],
+    "format": "HTML5"
+  },
+  {
+    "id": "faradays-electromagnetic-lab",
+    "title": "Faraday's Electromagnetic Lab",
+    "topic": "Work, Energy & Power",
+    "license": "CC BY-NC 4.0",
+    "grade": [
+      "Middle School",
+      "High School",
+      "University"
+    ],
+    "features": [
+      "Alternative Input",
+      "Interactive Highlights",
+      "Pan and Zoom"
+    ],
+    "new": false,
+    "subjects": [
+      "Physics",
+      "Work, Energy & Power",
+      "Electricity, Magnets & Circuits"
+    ],
+    "format": "HTML5"
+  },
+  {
+    "id": "projectile-sampling-distributions",
+    "title": "Projectile Sampling Distributions",
+    "topic": "Math Applications",
+    "license": "CC BY-NC 4.0",
+    "grade": [
+      "High School",
+      "University"
+    ],
+    "features": [
+      "Alternative Input",
+      "Interactive Highlights",
+      "Pan and Zoom",
+      "Interactive Description",
+      "Sound and Sonification"
+    ],
+    "new": false,
+    "subjects": [
+      "Math & Statistics",
+      "Math Applications"
+    ],
+    "format": "HTML5"
+  },
+  {
+    "id": "projectile-data-lab",
+    "title": "Projectile Data Lab",
+    "topic": "Motion",
+    "license": "CC BY-NC 4.0",
+    "grade": [
+      "High School",
+      "University"
+    ],
+    "features": [
+      "Alternative Input",
+      "Interactive Highlights",
+      "Pan and Zoom",
+      "Interactive Description",
+      "Sound and Sonification"
+    ],
+    "new": false,
+    "subjects": [
+      "Physics",
+      "Motion",
+      "Math & Statistics",
+      "Math Applications"
+    ],
+    "format": "HTML5"
+  },
+  {
+    "id": "center-and-variability",
+    "title": "Center and Variability",
+    "topic": "Math Concepts",
+    "license": "CC BY-NC 4.0",
+    "grade": [
+      "Middle School"
+    ],
+    "features": [
+      "Alternative Input",
+      "Interactive Highlights",
+      "Pan and Zoom",
+      "Interactive Description",
+      "Sound and Sonification"
+    ],
+    "new": false,
+    "subjects": [
+      "Math & Statistics",
+      "Math Concepts"
+    ],
+    "format": "HTML5"
+  },
+  {
+    "id": "build-a-nucleus",
+    "title": "Build a Nucleus",
+    "subjects": [
+      "Physics",
+      "Chemistry"
+    ],
+    "topic": "Physics",
+    "format": "HTML5",
+    "grade": [
+      "High School",
+      "University"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "keplers-laws",
+    "title": "Kepler's Laws",
+    "topic": "Motion",
+    "license": "CC BY-NC 4.0",
+    "grade": [
+      "High School",
+      "University"
+    ],
+    "features": [
+      "Alternative Input",
+      "Interactive Highlights",
+      "Pan and Zoom",
+      "Interactive Description",
+      "Sound and Sonification"
+    ],
+    "new": false,
+    "subjects": [
+      "Physics",
+      "Motion",
+      "Earth & Space",
+      "Math & Statistics",
+      "Math Applications"
+    ],
+    "format": "HTML5"
+  },
+  {
+    "id": "quadrilateral",
+    "title": "Quadrilateral",
+    "subjects": [
+      "Math & Statistics",
+      "Math Concepts"
+    ],
+    "topic": "Math Concepts",
+    "format": "HTML5",
+    "grade": [
+      "Elementary School",
+      "Middle School"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "my-solar-system",
+    "title": "My Solar System",
+    "topic": "Motion",
+    "license": "CC BY-NC 4.0",
+    "grade": [
+      "Elementary School",
+      "Middle School",
+      "High School",
+      "University"
+    ],
+    "features": [
+      "Alternative Input",
+      "Interactive Highlights",
+      "Pan and Zoom"
+    ],
+    "new": false,
+    "subjects": [
+      "Physics",
+      "Motion",
+      "Earth & Space"
+    ],
+    "format": "HTML5"
+  },
+  {
+    "id": "calculus-grapher",
+    "title": "Calculus Grapher",
+    "topic": "Motion",
+    "license": "CC BY-NC 4.0",
+    "grade": [
+      "High School",
+      "University"
+    ],
+    "features": [
+      "Alternative Input",
+      "Interactive Highlights",
+      "Pan and Zoom"
+    ],
+    "new": false,
+    "subjects": [
+      "Physics",
+      "Motion",
+      "Math & Statistics",
+      "Math Concepts"
+    ],
+    "format": "HTML5"
+  },
+  {
+    "id": "number-compare",
+    "title": "Number Compare",
+    "subjects": [
+      "Math & Statistics",
+      "Math Concepts"
+    ],
+    "topic": "Math Concepts",
+    "format": "HTML5",
+    "grade": [
+      "Elementary School"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "number-play",
+    "title": "Number Play",
+    "subjects": [
+      "Math & Statistics",
+      "Math Concepts"
+    ],
+    "topic": "Math Concepts",
+    "format": "HTML5",
+    "grade": [
+      "Elementary School"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "greenhouse-effect",
+    "title": "Greenhouse Effect",
+    "topic": "Earth & Space",
+    "license": "CC BY-NC 4.0",
+    "grade": [
+      "Elementary School",
+      "Middle School",
+      "High School",
+      "University"
+    ],
+    "features": [
+      "Alternative Input",
+      "Interactive Highlights",
+      "Pan and Zoom",
+      "Interactive Description",
+      "Sound and Sonification"
+    ],
+    "new": false,
+    "subjects": [
+      "Earth & Space"
+    ],
+    "format": "HTML5"
+  },
+  {
+    "id": "geometric-optics-basics",
+    "title": "Geometric Optics: Basics",
+    "topic": "Light & Radiation",
+    "license": "CC BY-NC 4.0",
+    "grade": [
+      "Elementary School",
+      "Middle School",
+      "High School"
+    ],
+    "features": [
+      "Alternative Input",
+      "Interactive Highlights",
+      "Pan and Zoom"
+    ],
+    "new": false,
+    "subjects": [
+      "Physics",
+      "Light & Radiation"
+    ],
+    "format": "HTML5"
+  },
+  {
+    "id": "geometric-optics",
+    "title": "Geometric Optics",
+    "topic": "Light & Radiation",
+    "license": "CC BY-NC 4.0",
+    "grade": [
+      "Middle School",
+      "High School",
+      "University"
+    ],
+    "features": [
+      "Alternative Input",
+      "Interactive Highlights",
+      "Pan and Zoom"
+    ],
+    "new": false,
+    "subjects": [
+      "Physics",
+      "Light & Radiation"
+    ],
+    "format": "HTML5"
+  },
+  {
+    "id": "density",
+    "title": "Density",
+    "topic": "General Chemistry",
+    "license": "CC BY-NC 4.0",
+    "grade": [
+      "Elementary School",
+      "Middle School",
+      "University"
+    ],
+    "features": [
+      "Alternative Input",
+      "Interactive Highlights",
+      "Pan and Zoom"
+    ],
+    "new": false,
+    "subjects": [
+      "Physics",
+      "Biology",
+      "Chemistry",
+      "Earth & Space",
+      "General Chemistry"
+    ],
+    "format": "HTML5"
+  },
+  {
+    "id": "circuit-construction-kit-ac",
+    "title": "Circuit Construction Kit: AC",
+    "subjects": [
+      "Physics",
+      "Electricity, Magnets & Circuits"
+    ],
+    "topic": "Electricity, Magnets & Circuits",
+    "format": "HTML5",
+    "grade": [
+      "High School",
+      "University"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "circuit-construction-kit-ac-virtual-lab",
+    "title": "Circuit Construction Kit: AC - Virtual Lab",
+    "subjects": [
+      "Physics",
+      "Electricity, Magnets & Circuits"
+    ],
+    "topic": "Electricity, Magnets & Circuits",
+    "format": "HTML5",
+    "grade": [
+      "High School",
+      "University"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "fourier-making-waves",
+    "title": "Fourier: Making Waves",
+    "subjects": [
+      "Physics",
+      "Sound & Waves",
+      "Quantum Phenomena",
+      "Light & Radiation",
+      "Chemistry",
+      "Math & Statistics",
+      "Quantum Chemistry",
+      "Math Applications"
+    ],
+    "topic": "Sound & Waves",
+    "format": "HTML5",
+    "grade": [
+      "High School",
+      "University"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "number-line-distance",
+    "title": "Number Line: Distance",
+    "subjects": [
+      "Math & Statistics",
+      "Math Concepts"
+    ],
+    "topic": "Math Concepts",
+    "format": "HTML5",
+    "grade": [
+      "Middle School"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "ratio-and-proportion",
+    "title": "Ratio and Proportion",
+    "subjects": [
+      "Math & Statistics",
+      "Math Concepts"
+    ],
+    "topic": "Math Concepts",
+    "format": "HTML5",
+    "grade": [
+      "Elementary School",
+      "Middle School"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "collision-lab",
+    "title": "Collision Lab",
+    "subjects": [
+      "Physics",
+      "Motion"
+    ],
+    "topic": "Motion",
+    "format": "HTML5",
+    "grade": [
+      "Middle School",
+      "High School",
+      "University"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "number-line-operations",
+    "title": "Number Line: Operations",
+    "subjects": [
+      "Math & Statistics",
+      "Math Concepts"
+    ],
+    "topic": "Math Concepts",
+    "format": "HTML5",
+    "grade": [
+      "Middle School"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "energy-skate-park",
+    "title": "Energy Skate Park",
+    "topic": "Motion",
+    "license": "CC BY-NC 4.0",
+    "grade": [
+      "High School",
+      "University"
+    ],
+    "features": [
+      "Alternative Input",
+      "Interactive Highlights",
+      "Pan and Zoom"
+    ],
+    "new": true,
+    "subjects": [
+      "Physics",
+      "Motion",
+      "Work, Energy & Power"
+    ],
+    "format": "HTML5"
+  },
+  {
+    "id": "build-a-molecule",
+    "title": "Build a Molecule",
+    "topic": "Chemistry",
+    "subjects": [
+      "Chemistry",
+      "General Chemistry"
+    ],
+    "format": "HTML5",
+    "original": false,
+    "features": [],
+    "grade": [
+      "Middle School",
+      "High School",
+      "University"
+    ],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "natural-selection",
+    "title": "Natural Selection",
+    "subjects": [
+      "Biology"
+    ],
+    "topic": "Biology",
+    "format": "HTML5",
+    "grade": [
+      "Elementary School",
+      "Middle School",
+      "High School"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "number-line-integers",
+    "title": "Number Line: Integers",
+    "subjects": [
+      "Math & Statistics",
+      "Math Concepts"
+    ],
+    "topic": "Math Concepts",
+    "format": "HTML5",
+    "grade": [
+      "Elementary School",
+      "Middle School"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "vector-addition-equations",
+    "title": "Vector Addition: Equations",
+    "topic": "Math Concepts",
+    "license": "CC BY-NC 4.0",
+    "grade": [
+      "High School",
+      "University"
+    ],
+    "features": [
+      "Alternative Input",
+      "Interactive Highlights",
+      "Pan and Zoom"
+    ],
+    "new": true,
+    "subjects": [
+      "Math & Statistics",
+      "Math Concepts"
+    ],
+    "format": "HTML5"
+  },
+  {
+    "id": "vector-addition",
+    "title": "Vector Addition",
+    "topic": "Motion",
+    "license": "CC BY-NC 4.0",
+    "grade": [
+      "High School",
+      "University"
+    ],
+    "features": [
+      "Alternative Input",
+      "Interactive Highlights",
+      "Pan and Zoom"
+    ],
+    "new": true,
+    "subjects": [
+      "Physics",
+      "Motion",
+      "Math & Statistics",
+      "Math Concepts"
+    ],
+    "format": "HTML5"
+  },
+  {
+    "id": "curve-fitting",
+    "title": "Curve Fitting",
+    "subjects": [
+      "Physics",
+      "Math & Statistics",
+      "Math Applications"
+    ],
+    "topic": "Math Applications",
+    "format": "HTML5",
+    "grade": [
+      "High School",
+      "University"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "gravity-force-lab-basics",
+    "title": "Gravity Force Lab: Basics",
+    "subjects": [
+      "Physics",
+      "Motion",
+      "Earth & Space"
+    ],
+    "topic": "Motion",
+    "format": "HTML5",
+    "grade": [
+      "Elementary School",
+      "Middle School"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "waves-intro",
+    "title": "Waves Intro",
+    "subjects": [
+      "Physics",
+      "Sound & Waves",
+      "Light & Radiation",
+      "Earth & Space"
+    ],
+    "topic": "Sound & Waves",
+    "format": "HTML5",
+    "grade": [
+      "Elementary School",
+      "Middle School"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "diffusion",
+    "title": "Diffusion",
+    "topic": "Heat & Thermo",
+    "license": "CC BY-NC 4.0",
+    "grade": [
+      "Middle School",
+      "High School",
+      "University"
+    ],
+    "features": [
+      "Alternative Input",
+      "Interactive Highlights",
+      "Pan and Zoom"
+    ],
+    "new": false,
+    "subjects": [
+      "Physics",
+      "Heat & Thermo",
+      "Chemistry",
+      "Earth & Space",
+      "General Chemistry"
+    ],
+    "format": "HTML5"
+  },
+  {
+    "id": "gases-intro",
+    "title": "Gases Intro",
+    "topic": "Heat & Thermo",
+    "license": "CC BY-NC 4.0",
+    "grade": [
+      "Elementary School",
+      "Middle School"
+    ],
+    "features": [
+      "Alternative Input",
+      "Interactive Highlights",
+      "Pan and Zoom"
+    ],
+    "new": false,
+    "subjects": [
+      "Physics",
+      "Heat & Thermo",
+      "Chemistry",
+      "Earth & Space",
+      "General Chemistry"
+    ],
+    "format": "HTML5"
+  },
+  {
+    "id": "gas-properties",
+    "title": "Gas Properties",
+    "topic": "Work, Energy & Power",
+    "license": "CC BY-NC 4.0",
+    "grade": [
+      "High School",
+      "University"
+    ],
+    "features": [
+      "Alternative Input",
+      "Interactive Highlights",
+      "Pan and Zoom"
+    ],
+    "new": false,
+    "subjects": [
+      "Physics",
+      "Work, Energy & Power",
+      "Heat & Thermo",
+      "Chemistry",
+      "Earth & Space",
+      "General Chemistry"
+    ],
+    "format": "HTML5"
+  },
+  {
+    "id": "blackbody-spectrum",
+    "title": "Blackbody Spectrum",
+    "subjects": [
+      "Physics",
+      "Quantum Phenomena",
+      "Light & Radiation",
+      "Chemistry",
+      "Earth & Space",
+      "Quantum Chemistry"
+    ],
+    "topic": "Quantum Phenomena",
+    "format": "HTML5",
+    "grade": [
+      "Middle School",
+      "High School",
+      "University"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "masses-and-springs-basics",
+    "title": "Masses and Springs: Basics",
+    "subjects": [
+      "Physics",
+      "Motion"
+    ],
+    "topic": "Motion",
+    "format": "HTML5",
+    "grade": [
+      "Elementary School",
+      "Middle School"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "energy-forms-and-changes",
+    "title": "Energy Forms and Changes",
+    "subjects": [
+      "Physics",
+      "Work, Energy & Power",
+      "Heat & Thermo",
+      "Chemistry",
+      "General Chemistry"
+    ],
+    "topic": "Work, Energy & Power",
+    "format": "HTML5",
+    "grade": [
+      "Elementary School",
+      "Middle School",
+      "High School",
+      "University"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "wave-interference",
+    "title": "Wave Interference",
+    "subjects": [
+      "Physics",
+      "Sound & Waves",
+      "Light & Radiation",
+      "Earth & Space"
+    ],
+    "topic": "Sound & Waves",
+    "format": "HTML5",
+    "grade": [
+      "Elementary School",
+      "Middle School",
+      "High School",
+      "University"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "fractions-mixed-numbers",
+    "title": "Fractions: Mixed Numbers",
+    "subjects": [
+      "Math & Statistics",
+      "Math Concepts"
+    ],
+    "topic": "Math Concepts",
+    "format": "HTML5",
+    "grade": [
+      "Elementary School",
+      "Middle School"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "fractions-intro",
+    "title": "Fractions: Intro",
+    "subjects": [
+      "Math & Statistics",
+      "Math Concepts"
+    ],
+    "topic": "Math Concepts",
+    "format": "HTML5",
+    "grade": [
+      "Elementary School",
+      "Middle School"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "build-a-fraction",
+    "title": "Build a Fraction",
+    "subjects": [
+      "Math & Statistics",
+      "Math Concepts"
+    ],
+    "topic": "Math Concepts",
+    "format": "HTML5",
+    "grade": [
+      "Elementary School",
+      "Middle School"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "fractions-equality",
+    "title": "Fractions: Equality",
+    "subjects": [
+      "Math & Statistics",
+      "Math Concepts"
+    ],
+    "topic": "Math Concepts",
+    "format": "HTML5",
+    "grade": [
+      "Elementary School",
+      "Middle School"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "coulombs-law",
+    "title": "Coulomb's Law",
+    "subjects": [
+      "Physics",
+      "Electricity, Magnets & Circuits",
+      "Chemistry",
+      "General Chemistry"
+    ],
+    "topic": "Electricity, Magnets & Circuits",
+    "format": "HTML5",
+    "grade": [
+      "High School",
+      "University"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "graphing-quadratics",
+    "title": "Graphing Quadratics",
+    "topic": "Math Concepts",
+    "license": "CC BY-NC 4.0",
+    "grade": [
+      "Middle School",
+      "High School"
+    ],
+    "features": [
+      "Alternative Input",
+      "Interactive Highlights",
+      "Pan and Zoom"
+    ],
+    "new": false,
+    "subjects": [
+      "Math & Statistics",
+      "Math Concepts"
+    ],
+    "format": "HTML5"
+  },
+  {
+    "id": "masses-and-springs",
+    "title": "Masses and Springs",
+    "subjects": [
+      "Physics",
+      "Motion",
+      "Work, Energy & Power",
+      "Math & Statistics",
+      "Math Applications"
+    ],
+    "topic": "Motion",
+    "format": "HTML5",
+    "grade": [
+      "High School",
+      "University"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "equality-explorer-two-variables",
+    "title": "Equality Explorer: Two Variables",
+    "subjects": [
+      "Math & Statistics",
+      "Math Concepts"
+    ],
+    "topic": "Math Concepts",
+    "format": "HTML5",
+    "grade": [
+      "Middle School",
+      "High School"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "equality-explorer-basics",
+    "title": "Equality Explorer: Basics",
+    "subjects": [
+      "Math & Statistics",
+      "Math Concepts"
+    ],
+    "topic": "Math Concepts",
+    "format": "HTML5",
+    "grade": [
+      "Elementary School",
+      "Middle School"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "equality-explorer",
+    "title": "Equality Explorer",
+    "subjects": [
+      "Math & Statistics",
+      "Math Concepts"
+    ],
+    "topic": "Math Concepts",
+    "format": "HTML5",
+    "grade": [
+      "Middle School",
+      "High School"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "area-model-algebra",
+    "title": "Area Model Algebra",
+    "subjects": [
+      "Math & Statistics",
+      "Math Concepts"
+    ],
+    "topic": "Math Concepts",
+    "format": "HTML5",
+    "grade": [
+      "Middle School",
+      "High School"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "area-model-decimals",
+    "title": "Area Model Decimals",
+    "subjects": [
+      "Math & Statistics",
+      "Math Concepts"
+    ],
+    "topic": "Math Concepts",
+    "format": "HTML5",
+    "grade": [
+      "Elementary School",
+      "Middle School"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "area-model-multiplication",
+    "title": "Area Model Multiplication",
+    "subjects": [
+      "Math & Statistics",
+      "Math Concepts"
+    ],
+    "topic": "Math Concepts",
+    "format": "HTML5",
+    "grade": [
+      "Elementary School",
+      "Middle School"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "area-model-introduction",
+    "title": "Area Model Introduction",
+    "subjects": [
+      "Math & Statistics",
+      "Math Concepts"
+    ],
+    "topic": "Math Concepts",
+    "format": "HTML5",
+    "grade": [
+      "Elementary School"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "gene-expression-essentials",
+    "title": "Gene Expression Essentials",
+    "subjects": [
+      "Biology"
+    ],
+    "topic": "Biology",
+    "format": "HTML5",
+    "grade": [
+      "High School",
+      "University"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "capacitor-lab-basics",
+    "title": "Capacitor Lab: Basics",
+    "subjects": [
+      "Physics",
+      "Electricity, Magnets & Circuits"
+    ],
+    "topic": "Electricity, Magnets & Circuits",
+    "format": "HTML5",
+    "grade": [
+      "Middle School",
+      "High School",
+      "University"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "circuit-construction-kit-dc-virtual-lab",
+    "title": "Circuit Construction Kit: DC - Virtual Lab",
+    "topic": "Electricity, Magnets & Circuits",
+    "license": "CC BY-NC 4.0",
+    "grade": [
+      "Elementary School",
+      "Middle School",
+      "High School",
+      "University"
+    ],
+    "features": [
+      "Alternative Input",
+      "Interactive Highlights",
+      "Pan and Zoom"
+    ],
+    "new": false,
+    "subjects": [
+      "Physics",
+      "Electricity, Magnets & Circuits"
+    ],
+    "format": "HTML5"
+  },
+  {
+    "id": "circuit-construction-kit-dc",
+    "title": "Circuit Construction Kit: DC",
+    "topic": "Electricity, Magnets & Circuits",
+    "license": "CC BY-NC 4.0",
+    "grade": [
+      "Elementary School",
+      "Middle School",
+      "High School",
+      "University"
+    ],
+    "features": [
+      "Alternative Input",
+      "Interactive Highlights",
+      "Pan and Zoom"
+    ],
+    "new": false,
+    "subjects": [
+      "Physics",
+      "Electricity, Magnets & Circuits"
+    ],
+    "format": "HTML5"
+  },
+  {
+    "id": "pendulum-lab",
+    "title": "Pendulum Lab",
+    "subjects": [
+      "Physics",
+      "Motion",
+      "Work, Energy & Power",
+      "Math & Statistics",
+      "Math Applications"
+    ],
+    "topic": "Motion",
+    "format": "HTML5",
+    "grade": [
+      "Elementary School",
+      "Middle School",
+      "High School",
+      "University"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "projectile-motion",
+    "title": "Projectile Motion",
+    "subjects": [
+      "Physics",
+      "Motion",
+      "Math & Statistics",
+      "Math Applications"
+    ],
+    "topic": "Motion",
+    "format": "HTML5",
+    "grade": [
+      "Elementary School",
+      "Middle School",
+      "High School",
+      "University"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "molecule-polarity",
+    "title": "Molecule Polarity",
+    "topic": "General Chemistry",
+    "license": "CC BY-NC 4.0",
+    "grade": [
+      "High School",
+      "University"
+    ],
+    "features": [
+      "Alternative Input",
+      "Interactive Highlights",
+      "Pan and Zoom"
+    ],
+    "new": false,
+    "subjects": [
+      "Biology",
+      "Chemistry",
+      "General Chemistry"
+    ],
+    "format": "HTML5"
+  },
+  {
+    "id": "expression-exchange",
+    "title": "Expression Exchange",
+    "subjects": [
+      "Math & Statistics",
+      "Math Concepts"
+    ],
+    "topic": "Math Concepts",
+    "format": "HTML5",
+    "grade": [
+      "Elementary School",
+      "Middle School",
+      "High School"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "graphing-slope-intercept",
+    "title": "Graphing Slope-Intercept",
+    "subjects": [
+      "Math & Statistics",
+      "Math Concepts"
+    ],
+    "topic": "Math Concepts",
+    "format": "HTML5",
+    "grade": [
+      "Middle School",
+      "High School",
+      "University"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "function-builder-basics",
+    "title": "Function Builder: Basics",
+    "subjects": [
+      "Math & Statistics",
+      "Math Concepts"
+    ],
+    "topic": "Math Concepts",
+    "format": "HTML5",
+    "grade": [
+      "Elementary School",
+      "Middle School"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "proportion-playground",
+    "title": "Proportion Playground",
+    "subjects": [
+      "Math & Statistics",
+      "Math Concepts"
+    ],
+    "topic": "Math Concepts",
+    "format": "HTML5",
+    "grade": [
+      "Elementary School",
+      "Middle School"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "unit-rates",
+    "title": "Unit Rates",
+    "subjects": [
+      "Math & Statistics",
+      "Math Concepts"
+    ],
+    "topic": "Math Concepts",
+    "format": "HTML5",
+    "grade": [
+      "Middle School",
+      "High School"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "make-a-ten",
+    "title": "Make a Ten",
+    "subjects": [
+      "Math & Statistics",
+      "Math Concepts"
+    ],
+    "topic": "Math Concepts",
+    "format": "HTML5",
+    "grade": [
+      "Elementary School"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "states-of-matter-basics",
+    "title": "States of Matter: Basics",
+    "subjects": [
+      "Physics",
+      "Heat & Thermo",
+      "Chemistry",
+      "General Chemistry"
+    ],
+    "topic": "Heat & Thermo",
+    "format": "HTML5",
+    "grade": [
+      "Elementary School",
+      "Middle School",
+      "High School"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "states-of-matter",
+    "title": "States of Matter",
+    "subjects": [
+      "Physics",
+      "Heat & Thermo",
+      "Chemistry",
+      "General Chemistry"
+    ],
+    "topic": "Heat & Thermo",
+    "format": "HTML5",
+    "grade": [
+      "High School",
+      "University"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "gravity-and-orbits",
+    "title": "Gravity and Orbits",
+    "topic": "Motion",
+    "license": "CC BY-NC 4.0",
+    "grade": [
+      "Elementary School",
+      "Middle School",
+      "High School",
+      "University"
+    ],
+    "features": [
+      "Pan and Zoom"
+    ],
+    "new": false,
+    "subjects": [
+      "Physics",
+      "Motion",
+      "Earth & Space"
+    ],
+    "format": "HTML5"
+  },
+  {
+    "id": "plinko-probability",
+    "title": "Plinko Probability",
+    "subjects": [
+      "Physics",
+      "Heat & Thermo",
+      "Math & Statistics",
+      "Math Concepts"
+    ],
+    "topic": "Heat & Thermo",
+    "format": "HTML5",
+    "grade": [
+      "Middle School",
+      "High School",
+      "University"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "atomic-interactions",
+    "title": "Atomic Interactions",
+    "subjects": [
+      "Physics",
+      "Heat & Thermo",
+      "Chemistry",
+      "General Chemistry"
+    ],
+    "topic": "Heat & Thermo",
+    "format": "HTML5",
+    "grade": [
+      "High School",
+      "University"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "charges-and-fields",
+    "title": "Charges and Fields",
+    "subjects": [
+      "Physics",
+      "Electricity, Magnets & Circuits"
+    ],
+    "topic": "Electricity, Magnets & Circuits",
+    "format": "HTML5",
+    "grade": [
+      "Middle School",
+      "High School",
+      "University"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "rutherford-scattering",
+    "title": "Rutherford Scattering",
+    "subjects": [
+      "Physics",
+      "Quantum Phenomena",
+      "Chemistry",
+      "General Chemistry"
+    ],
+    "topic": "Quantum Phenomena",
+    "format": "HTML5",
+    "grade": [
+      "High School",
+      "University"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "function-builder",
+    "title": "Function Builder",
+    "subjects": [
+      "Math & Statistics",
+      "Math Concepts"
+    ],
+    "topic": "Math Concepts",
+    "format": "HTML5",
+    "grade": [
+      "Middle School",
+      "High School",
+      "University"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "isotopes-and-atomic-mass",
+    "title": "Isotopes and Atomic Mass",
+    "subjects": [
+      "Chemistry",
+      "General Chemistry"
+    ],
+    "topic": "General Chemistry",
+    "format": "HTML5",
+    "grade": [
+      "Middle School",
+      "High School",
+      "University"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "neuron",
+    "title": "Neuron",
+    "subjects": [
+      "Biology"
+    ],
+    "topic": "Biology",
+    "format": "HTML5",
+    "grade": [
+      "High School",
+      "University"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "trig-tour",
+    "title": "Trig Tour",
+    "subjects": [
+      "Math & Statistics",
+      "Math Concepts"
+    ],
+    "topic": "Math Concepts",
+    "format": "HTML5",
+    "grade": [
+      "High School",
+      "University"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "bending-light",
+    "title": "Bending Light",
+    "subjects": [
+      "Physics",
+      "Light & Radiation"
+    ],
+    "topic": "Light & Radiation",
+    "format": "HTML5",
+    "grade": [
+      "Elementary School",
+      "Middle School",
+      "High School",
+      "University"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "arithmetic",
+    "title": "Arithmetic",
+    "subjects": [
+      "Math & Statistics",
+      "Math Concepts"
+    ],
+    "topic": "Math Concepts",
+    "format": "HTML5",
+    "grade": [
+      "Elementary School",
+      "Middle School"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "hookes-law",
+    "title": "Hooke's Law",
+    "topic": "Motion",
+    "license": "CC BY-NC 4.0",
+    "grade": [
+      "High School",
+      "University"
+    ],
+    "features": [
+      "Alternative Input",
+      "Interactive Highlights",
+      "Pan and Zoom"
+    ],
+    "new": false,
+    "subjects": [
+      "Physics",
+      "Motion",
+      "Work, Energy & Power"
+    ],
+    "format": "HTML5"
+  },
+  {
+    "id": "molecules-and-light",
+    "title": "Molecules and Light",
+    "subjects": [
+      "Physics",
+      "Light & Radiation",
+      "Chemistry",
+      "Earth & Space",
+      "General Chemistry"
+    ],
+    "topic": "Light & Radiation",
+    "format": "HTML5",
+    "grade": [
+      "Middle School",
+      "High School",
+      "University"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "least-squares-regression",
+    "title": "Least-Squares Regression",
+    "subjects": [
+      "Math & Statistics",
+      "Math Concepts"
+    ],
+    "topic": "Math Concepts",
+    "format": "HTML5",
+    "grade": [
+      "High School",
+      "University"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "molecule-shapes",
+    "title": "Molecule Shapes",
+    "topic": "General Chemistry",
+    "license": "CC BY-NC 4.0",
+    "grade": [
+      "High School",
+      "University"
+    ],
+    "features": [
+      "Pan and Zoom"
+    ],
+    "new": false,
+    "subjects": [
+      "Chemistry",
+      "General Chemistry"
+    ],
+    "format": "HTML5"
+  },
+  {
+    "id": "molecule-shapes-basics",
+    "title": "Molecule Shapes: Basics",
+    "topic": "General Chemistry",
+    "license": "CC BY-NC 4.0",
+    "grade": [
+      "Middle School",
+      "High School"
+    ],
+    "features": [],
+    "new": false,
+    "subjects": [
+      "Chemistry",
+      "General Chemistry"
+    ],
+    "format": "HTML5"
+  },
+  {
+    "id": "reactants-products-and-leftovers",
+    "title": "Reactants, Products and Leftovers",
+    "subjects": [
+      "Chemistry",
+      "General Chemistry"
+    ],
+    "topic": "General Chemistry",
+    "format": "HTML5",
+    "grade": [
+      "Middle School",
+      "High School",
+      "University"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "energy-skate-park-basics",
+    "title": "Energy Skate Park: Basics",
+    "topic": "Motion",
+    "license": "CC BY-NC 4.0",
+    "grade": [
+      "Elementary School",
+      "Middle School",
+      "High School",
+      "University"
+    ],
+    "features": [
+      "Alternative Input",
+      "Interactive Highlights",
+      "Pan and Zoom"
+    ],
+    "new": true,
+    "subjects": [
+      "Physics",
+      "Motion",
+      "Work, Energy & Power"
+    ],
+    "format": "HTML5"
+  },
+  {
+    "id": "faradays-law",
+    "title": "Faraday's Law",
+    "subjects": [
+      "Physics",
+      "Electricity, Magnets & Circuits"
+    ],
+    "topic": "Electricity, Magnets & Circuits",
+    "format": "HTML5",
+    "grade": [
+      "Middle School",
+      "High School",
+      "University"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "ph-scale-basics",
+    "title": "pH Scale: Basics",
+    "topic": "General Chemistry",
+    "license": "CC BY-NC 4.0",
+    "grade": [
+      "Middle School"
+    ],
+    "features": [
+      "Alternative Input",
+      "Interactive Highlights",
+      "Pan and Zoom"
+    ],
+    "new": false,
+    "subjects": [
+      "Chemistry",
+      "General Chemistry"
+    ],
+    "format": "HTML5"
+  },
+  {
+    "id": "area-builder",
+    "title": "Area Builder",
+    "subjects": [
+      "Math & Statistics",
+      "Math Concepts"
+    ],
+    "topic": "Math Concepts",
+    "format": "HTML5",
+    "grade": [
+      "Elementary School",
+      "Middle School"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "wave-on-a-string",
+    "title": "Wave on a String",
+    "topic": "Sound & Waves",
+    "license": "CC BY-NC 4.0",
+    "grade": [
+      "Middle School",
+      "High School",
+      "University"
+    ],
+    "features": [
+      "Alternative Input",
+      "Interactive Highlights",
+      "Pan and Zoom"
+    ],
+    "new": false,
+    "subjects": [
+      "Physics",
+      "Sound & Waves",
+      "Chemistry",
+      "Earth & Space",
+      "Math & Statistics",
+      "General Chemistry",
+      "Math Applications"
+    ],
+    "format": "HTML5"
+  },
+  {
+    "id": "color-vision",
+    "title": "Color Vision",
+    "subjects": [
+      "Physics",
+      "Light & Radiation",
+      "Biology"
+    ],
+    "topic": "Light & Radiation",
+    "format": "HTML5",
+    "grade": [
+      "Elementary School",
+      "Middle School",
+      "High School",
+      "University"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "ph-scale",
+    "title": "pH Scale",
+    "topic": "General Chemistry",
+    "license": "CC BY-NC 4.0",
+    "grade": [
+      "Middle School",
+      "High School",
+      "University"
+    ],
+    "features": [
+      "Alternative Input",
+      "Interactive Highlights",
+      "Pan and Zoom"
+    ],
+    "new": false,
+    "subjects": [
+      "Biology",
+      "Chemistry",
+      "Earth & Space",
+      "General Chemistry"
+    ],
+    "format": "HTML5"
+  },
+  {
+    "id": "balancing-chemical-equations",
+    "title": "Balancing Chemical Equations",
+    "topic": "General Chemistry",
+    "license": "CC BY-NC 4.0",
+    "grade": [
+      "Middle School",
+      "High School",
+      "University"
+    ],
+    "features": [
+      "Alternative Input",
+      "Interactive Highlights",
+      "Pan and Zoom"
+    ],
+    "new": false,
+    "subjects": [
+      "Chemistry",
+      "General Chemistry"
+    ],
+    "format": "HTML5"
+  },
+  {
+    "id": "graphing-lines",
+    "title": "Graphing Lines",
+    "subjects": [
+      "Math & Statistics",
+      "Math Concepts"
+    ],
+    "topic": "Math Concepts",
+    "format": "HTML5",
+    "grade": [
+      "Middle School",
+      "High School",
+      "University"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "fraction-matcher",
+    "title": "Fraction Matcher",
+    "subjects": [
+      "Math & Statistics",
+      "Math Concepts"
+    ],
+    "topic": "Math Concepts",
+    "format": "HTML5",
+    "grade": [
+      "Elementary School",
+      "Middle School",
+      "High School"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "balancing-act",
+    "title": "Balancing Act",
+    "subjects": [
+      "Physics",
+      "Motion",
+      "Math & Statistics",
+      "Math Applications"
+    ],
+    "topic": "Motion",
+    "format": "HTML5",
+    "grade": [
+      "Elementary School",
+      "Middle School",
+      "High School",
+      "University"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "acid-base-solutions",
+    "title": "Acid-Base Solutions",
+    "topic": "General Chemistry",
+    "license": "CC BY-NC 4.0",
+    "grade": [
+      "High School",
+      "University"
+    ],
+    "features": [
+      "Alternative Input",
+      "Interactive Highlights",
+      "Pan and Zoom"
+    ],
+    "new": false,
+    "subjects": [
+      "Chemistry",
+      "General Chemistry"
+    ],
+    "format": "HTML5"
+  },
+  {
+    "id": "under-pressure",
+    "title": "Under Pressure",
+    "subjects": [
+      "Physics",
+      "Earth & Space"
+    ],
+    "topic": "Physics",
+    "format": "HTML5",
+    "grade": [
+      "Middle School",
+      "High School",
+      "University"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "friction",
+    "title": "Friction",
+    "topic": "Motion",
+    "license": "CC BY-NC 4.0",
+    "grade": [
+      "Elementary School",
+      "Middle School",
+      "High School",
+      "University"
+    ],
+    "features": [
+      "Alternative Input",
+      "Interactive Highlights",
+      "Pan and Zoom",
+      "Interactive Description",
+      "Sound and Sonification",
+      "Voicing"
+    ],
+    "new": false,
+    "subjects": [
+      "Physics",
+      "Motion",
+      "Heat & Thermo"
+    ],
+    "format": "HTML5"
+  },
+  {
+    "id": "forces-and-motion-basics",
+    "title": "Forces and Motion: Basics",
+    "topic": "Motion",
+    "license": "CC BY-NC 4.0",
+    "grade": [
+      "Elementary School",
+      "Middle School",
+      "High School",
+      "University"
+    ],
+    "features": [
+      "Alternative Input",
+      "Interactive Highlights",
+      "Pan and Zoom"
+    ],
+    "new": false,
+    "subjects": [
+      "Physics",
+      "Motion"
+    ],
+    "format": "HTML5"
+  },
+  {
+    "id": "john-travoltage",
+    "title": "John Travoltage",
+    "subjects": [
+      "Physics",
+      "Electricity, Magnets & Circuits"
+    ],
+    "topic": "Electricity, Magnets & Circuits",
+    "format": "HTML5",
+    "grade": [
+      "Elementary School",
+      "Middle School",
+      "High School",
+      "University"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "concentration",
+    "title": "Concentration",
+    "topic": "General Chemistry",
+    "license": "CC BY-NC 4.0",
+    "grade": [
+      "Elementary School",
+      "Middle School",
+      "High School",
+      "University"
+    ],
+    "features": [
+      "Alternative Input",
+      "Interactive Highlights",
+      "Pan and Zoom"
+    ],
+    "new": false,
+    "subjects": [
+      "Chemistry",
+      "General Chemistry"
+    ],
+    "format": "HTML5"
+  },
+  {
+    "id": "gravity-force-lab",
+    "title": "Gravity Force Lab",
+    "subjects": [
+      "Physics",
+      "Motion",
+      "Earth & Space"
+    ],
+    "topic": "Motion",
+    "format": "HTML5",
+    "grade": [
+      "High School",
+      "University"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "beers-law-lab",
+    "title": "Beer's Law Lab",
+    "topic": "General Chemistry",
+    "license": "CC BY-NC 4.0",
+    "grade": [
+      "High School",
+      "University"
+    ],
+    "features": [
+      "Alternative Input",
+      "Interactive Highlights",
+      "Pan and Zoom"
+    ],
+    "new": false,
+    "subjects": [
+      "Chemistry",
+      "General Chemistry"
+    ],
+    "format": "HTML5"
+  },
+  {
+    "id": "molarity",
+    "title": "Molarity",
+    "subjects": [
+      "Chemistry",
+      "General Chemistry"
+    ],
+    "topic": "General Chemistry",
+    "format": "HTML5",
+    "grade": [
+      "High School",
+      "University"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "ohms-law",
+    "title": "Ohm's Law",
+    "subjects": [
+      "Physics",
+      "Electricity, Magnets & Circuits",
+      "Math & Statistics",
+      "Math Applications"
+    ],
+    "topic": "Electricity, Magnets & Circuits",
+    "format": "HTML5",
+    "grade": [
+      "Middle School",
+      "High School",
+      "University"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "resistance-in-a-wire",
+    "title": "Resistance in a Wire",
+    "topic": "Electricity, Magnets & Circuits",
+    "license": "CC BY-NC 4.0",
+    "grade": [
+      "Middle School",
+      "High School",
+      "University"
+    ],
+    "features": [
+      "Alternative Input",
+      "Interactive Highlights",
+      "Pan and Zoom",
+      "Interactive Description",
+      "Sound and Sonification"
+    ],
+    "new": true,
+    "subjects": [
+      "Physics",
+      "Electricity, Magnets & Circuits",
+      "Math & Statistics",
+      "Math Applications"
+    ],
+    "format": "HTML5"
+  },
+  {
+    "id": "balloons-and-static-electricity",
+    "title": "Balloons and Static Electricity",
+    "subjects": [
+      "Physics",
+      "Electricity, Magnets & Circuits",
+      "Chemistry",
+      "Earth & Space",
+      "General Chemistry"
+    ],
+    "topic": "Electricity, Magnets & Circuits",
+    "format": "HTML5",
+    "grade": [
+      "Elementary School",
+      "Middle School",
+      "High School",
+      "University"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "build-an-atom",
+    "title": "Build an Atom",
+    "topic": "General Chemistry",
+    "license": "CC BY-NC 4.0",
+    "grade": [
+      "Middle School",
+      "High School",
+      "University"
+    ],
+    "features": [
+      "Alternative Input",
+      "Interactive Highlights",
+      "Pan and Zoom"
+    ],
+    "new": false,
+    "subjects": [
+      "Physics",
+      "Chemistry",
+      "General Chemistry"
+    ],
+    "format": "HTML5"
+  },
+  {
+    "id": "radiating-charge",
+    "title": "Radiating Charge",
+    "subjects": [
+      "Physics",
+      "Light & Radiation"
+    ],
+    "topic": "Light & Radiation",
+    "format": "Flash",
+    "grade": [
+      "High School",
+      "University"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "gene-expression-basics",
+    "title": "Gene Expression - The Basics",
+    "subjects": [
+      "Biology"
+    ],
+    "topic": "Biology",
+    "format": "Java",
+    "grade": [
+      "High School",
+      "University"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "plate-tectonics",
+    "title": "Plate Tectonics",
+    "subjects": [
+      "Earth & Space"
+    ],
+    "topic": "Earth & Space",
+    "format": "Java",
+    "grade": [
+      "Middle School",
+      "High School",
+      "University"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "fluid-pressure-and-flow",
+    "title": "Fluid Pressure and Flow",
+    "subjects": [
+      "Physics",
+      "Motion",
+      "Earth & Space"
+    ],
+    "topic": "Motion",
+    "format": "Java",
+    "grade": [
+      "High School",
+      "University"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "normal-modes",
+    "title": "Normal Modes",
+    "subjects": [
+      "Physics",
+      "Motion",
+      "Sound & Waves"
+    ],
+    "topic": "Motion",
+    "format": "Flash",
+    "grade": [
+      "University"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "sugar-and-salt-solutions",
+    "title": "Sugar and Salt Solutions",
+    "subjects": [
+      "Biology",
+      "Chemistry",
+      "General Chemistry"
+    ],
+    "topic": "General Chemistry",
+    "format": "Java",
+    "grade": [
+      "Elementary School",
+      "Middle School",
+      "High School",
+      "University"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "resonance",
+    "title": "Resonance",
+    "subjects": [
+      "Physics",
+      "Motion"
+    ],
+    "topic": "Motion",
+    "format": "Flash",
+    "grade": [
+      "High School",
+      "University"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "membrane-channels",
+    "title": "Membrane Channels",
+    "subjects": [
+      "Biology"
+    ],
+    "topic": "Biology",
+    "format": "Java",
+    "grade": [
+      "Middle School",
+      "High School"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "capacitor-lab",
+    "title": "Capacitor Lab",
+    "subjects": [
+      "Physics",
+      "Electricity, Magnets & Circuits"
+    ],
+    "topic": "Electricity, Magnets & Circuits",
+    "format": "Java",
+    "grade": [
+      "Middle School",
+      "High School",
+      "University"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "forces-and-motion",
+    "title": "Forces and Motion",
+    "subjects": [
+      "Physics",
+      "Motion"
+    ],
+    "topic": "Motion",
+    "format": "Java",
+    "grade": [
+      "Middle School",
+      "High School",
+      "University"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "ramp-forces-and-motion",
+    "title": "Ramp: Forces and Motion",
+    "subjects": [
+      "Physics",
+      "Motion"
+    ],
+    "topic": "Motion",
+    "format": "Java",
+    "grade": [
+      "Middle School",
+      "High School",
+      "University"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "gene-machine-lac-operon",
+    "title": "Gene Machine: The Lac Operon",
+    "subjects": [
+      "Biology"
+    ],
+    "topic": "Biology",
+    "format": "Java",
+    "grade": [
+      "High School",
+      "University"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "ladybug-motion-2d",
+    "title": "Ladybug Motion 2D",
+    "subjects": [
+      "Physics",
+      "Motion"
+    ],
+    "topic": "Motion",
+    "format": "Java",
+    "grade": [
+      "Elementary School",
+      "Middle School",
+      "High School",
+      "University"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "eating-and-exercise",
+    "title": "Eating & Exercise",
+    "subjects": [
+      "Biology"
+    ],
+    "topic": "Biology",
+    "format": "Java",
+    "grade": [
+      "Elementary School",
+      "Middle School",
+      "High School",
+      "University"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "glaciers",
+    "title": "Glaciers",
+    "subjects": [
+      "Earth & Space"
+    ],
+    "topic": "Earth & Space",
+    "format": "Java",
+    "grade": [
+      "Elementary School",
+      "Middle School",
+      "High School",
+      "University"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "torque",
+    "title": "Torque",
+    "subjects": [
+      "Physics",
+      "Motion"
+    ],
+    "topic": "Motion",
+    "format": "Java",
+    "grade": [
+      "Middle School",
+      "High School",
+      "University"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "molecular-motors",
+    "title": "Molecular Motors",
+    "subjects": [
+      "Physics",
+      "Light & Radiation",
+      "Biology"
+    ],
+    "topic": "Light & Radiation",
+    "format": "Java",
+    "grade": [
+      "University"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "stretching-dna",
+    "title": "Stretching DNA",
+    "subjects": [
+      "Physics",
+      "Light & Radiation",
+      "Biology"
+    ],
+    "topic": "Light & Radiation",
+    "format": "Java",
+    "grade": [
+      "University"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "optical-tweezers",
+    "title": "Optical Tweezers and Applications",
+    "subjects": [
+      "Physics",
+      "Sound & Waves",
+      "Light & Radiation",
+      "Biology"
+    ],
+    "topic": "Sound & Waves",
+    "format": "Java",
+    "grade": [
+      "University"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "rotation",
+    "title": "Ladybug Revolution",
+    "subjects": [
+      "Physics",
+      "Motion",
+      "Math & Statistics",
+      "Math Applications"
+    ],
+    "topic": "Motion",
+    "format": "Java",
+    "grade": [
+      "High School",
+      "University"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "hydrogen-atom",
+    "title": "Models of the Hydrogen Atom",
+    "subjects": [
+      "Physics",
+      "Quantum Phenomena",
+      "Light & Radiation",
+      "Chemistry",
+      "General Chemistry",
+      "Quantum Chemistry"
+    ],
+    "topic": "Quantum Phenomena",
+    "format": "Java",
+    "grade": [
+      "High School",
+      "University"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "reactions-and-rates",
+    "title": "Reactions & Rates",
+    "subjects": [
+      "Physics",
+      "Heat & Thermo",
+      "Biology",
+      "Chemistry",
+      "General Chemistry"
+    ],
+    "topic": "Heat & Thermo",
+    "format": "Java",
+    "grade": [
+      "High School",
+      "University"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "stern-gerlach",
+    "title": "Stern-Gerlach Experiment",
+    "subjects": [
+      "Physics",
+      "Quantum Phenomena",
+      "Chemistry",
+      "Quantum Chemistry"
+    ],
+    "topic": "Quantum Phenomena",
+    "format": "Flash",
+    "grade": [
+      "University"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "bound-states",
+    "title": "Quantum Bound States",
+    "subjects": [
+      "Physics",
+      "Quantum Phenomena",
+      "Chemistry",
+      "Quantum Chemistry"
+    ],
+    "topic": "Quantum Phenomena",
+    "format": "Java",
+    "grade": [
+      "University"
+    ],
+    "features": [],
+    "license": "CC BY 4.0"
+  },
+  {
+    "id": "covalent-bonds",
+    "title": "Double Wells and Covalent Bonds",
+    "subjects": [
+      "Physics",
+      "Quantum Phenomena",
+      "Chemistry",
+      "Quantum Chemistry"
+    ],
+    "topic": "Quantum Phenomena",
+    "format": "Java",
+    "grade": [
+      "University"
+    ],
+    "features": [],
+    "license": "CC BY 4.0"
+  },
+  {
+    "id": "mri",
+    "title": "Simplified MRI",
+    "subjects": [
+      "Physics",
+      "Quantum Phenomena",
+      "Light & Radiation",
+      "Biology",
+      "Chemistry",
+      "Quantum Chemistry"
+    ],
+    "topic": "Quantum Phenomena",
+    "format": "Java",
+    "grade": [
+      "High School",
+      "University"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "davisson-germer",
+    "title": "Davisson-Germer: Electron Diffraction",
+    "subjects": [
+      "Physics",
+      "Quantum Phenomena",
+      "Chemistry",
+      "Quantum Chemistry"
+    ],
+    "topic": "Quantum Phenomena",
+    "format": "Java",
+    "grade": [
+      "University"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "lunar-lander",
+    "title": "Lunar Lander",
+    "subjects": [
+      "Physics",
+      "Motion",
+      "Earth & Space"
+    ],
+    "topic": "Motion",
+    "format": "Flash",
+    "grade": [
+      "Elementary School",
+      "Middle School",
+      "High School",
+      "University"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "quantum-tunneling",
+    "title": "Quantum Tunneling and Wave Packets",
+    "subjects": [
+      "Physics",
+      "Quantum Phenomena"
+    ],
+    "topic": "Quantum Phenomena",
+    "format": "Java",
+    "grade": [
+      "University"
+    ],
+    "features": [],
+    "license": "CC BY 4.0"
+  },
+  {
+    "id": "soluble-salts",
+    "title": "Salts & Solubility",
+    "subjects": [
+      "Biology",
+      "Chemistry",
+      "General Chemistry"
+    ],
+    "topic": "General Chemistry",
+    "format": "Java",
+    "grade": [
+      "Elementary School",
+      "Middle School",
+      "High School",
+      "University"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "discharge-lamps",
+    "title": "Neon Lights & Other Discharge Lamps",
+    "subjects": [
+      "Physics",
+      "Quantum Phenomena",
+      "Light & Radiation",
+      "Chemistry",
+      "General Chemistry"
+    ],
+    "topic": "Quantum Phenomena",
+    "format": "Java",
+    "grade": [
+      "High School",
+      "University"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "optical-quantum-control",
+    "title": "Optical Quantum Control",
+    "subjects": [
+      "Physics",
+      "Quantum Phenomena"
+    ],
+    "topic": "Quantum Phenomena",
+    "format": "Java",
+    "grade": [
+      "High School",
+      "University"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "the-ramp",
+    "title": "The Ramp",
+    "subjects": [
+      "Physics",
+      "Motion",
+      "Work, Energy & Power"
+    ],
+    "topic": "Motion",
+    "format": "Java",
+    "grade": [
+      "High School",
+      "University"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "reversible-reactions",
+    "title": "Reversible Reactions",
+    "subjects": [
+      "Physics",
+      "Heat & Thermo",
+      "Chemistry",
+      "General Chemistry"
+    ],
+    "topic": "Heat & Thermo",
+    "format": "Java",
+    "grade": [
+      "High School",
+      "University"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "photoelectric",
+    "title": "Photoelectric Effect",
+    "subjects": [
+      "Physics",
+      "Quantum Phenomena",
+      "Light & Radiation",
+      "Chemistry",
+      "General Chemistry",
+      "Quantum Chemistry"
+    ],
+    "topic": "Quantum Phenomena",
+    "format": "Java",
+    "grade": [
+      "High School",
+      "University"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "mass-spring-lab",
+    "title": "Masses & Springs",
+    "subjects": [
+      "Physics",
+      "Motion",
+      "Work, Energy & Power",
+      "Math & Statistics",
+      "Math Applications"
+    ],
+    "topic": "Motion",
+    "format": "Flash",
+    "grade": [
+      "Elementary School",
+      "Middle School",
+      "High School",
+      "University"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "fourier",
+    "title": "Fourier: Making Waves",
+    "subjects": [
+      "Physics",
+      "Sound & Waves",
+      "Quantum Phenomena",
+      "Light & Radiation",
+      "Chemistry",
+      "Math & Statistics",
+      "Quantum Chemistry",
+      "Math Applications"
+    ],
+    "topic": "Sound & Waves",
+    "format": "Java",
+    "grade": [
+      "High School",
+      "University"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "balloons-and-buoyancy",
+    "title": "Balloons & Buoyancy",
+    "subjects": [
+      "Physics",
+      "Work, Energy & Power",
+      "Heat & Thermo",
+      "Chemistry",
+      "Earth & Space",
+      "General Chemistry"
+    ],
+    "topic": "Work, Energy & Power",
+    "format": "Java",
+    "grade": [
+      "Middle School",
+      "High School",
+      "University"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "motion-2d",
+    "title": "Motion in 2D",
+    "subjects": [
+      "Physics",
+      "Motion"
+    ],
+    "topic": "Motion",
+    "format": "Java",
+    "grade": [
+      "Middle School",
+      "High School",
+      "University"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "signal-circuit",
+    "title": "Signal Circuit",
+    "subjects": [
+      "Physics",
+      "Electricity, Magnets & Circuits"
+    ],
+    "topic": "Electricity, Magnets & Circuits",
+    "format": "Java",
+    "grade": [
+      "Elementary School",
+      "Middle School",
+      "High School",
+      "University"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "estimation",
+    "title": "Estimation",
+    "subjects": [
+      "Math & Statistics",
+      "Math Concepts"
+    ],
+    "topic": "Math Concepts",
+    "format": "Flash",
+    "grade": [
+      "Elementary School",
+      "Middle School",
+      "High School",
+      "University"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "faraday",
+    "title": "Faraday's Electromagnetic Lab",
+    "subjects": [
+      "Physics",
+      "Work, Energy & Power",
+      "Electricity, Magnets & Circuits"
+    ],
+    "topic": "Work, Energy & Power",
+    "format": "Java",
+    "grade": [
+      "Elementary School",
+      "Middle School",
+      "High School",
+      "University"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "forces-1d",
+    "title": "Forces in 1 Dimension",
+    "subjects": [
+      "Physics",
+      "Motion"
+    ],
+    "topic": "Motion",
+    "format": "Java",
+    "grade": [
+      "Middle School",
+      "High School",
+      "University"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "balloons",
+    "title": "Balloons and Static Electricity",
+    "subjects": [
+      "Physics",
+      "Electricity, Magnets & Circuits",
+      "Chemistry",
+      "Earth & Space",
+      "General Chemistry"
+    ],
+    "topic": "Electricity, Magnets & Circuits",
+    "format": "Java",
+    "grade": [
+      "Elementary School",
+      "Middle School",
+      "High School",
+      "University"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "battery-resistor-circuit",
+    "title": "Battery-Resistor Circuit",
+    "subjects": [
+      "Physics",
+      "Electricity, Magnets & Circuits"
+    ],
+    "topic": "Electricity, Magnets & Circuits",
+    "format": "Java",
+    "grade": [
+      "Middle School",
+      "High School",
+      "University"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "battery-voltage",
+    "title": "Battery Voltage",
+    "subjects": [
+      "Physics",
+      "Electricity, Magnets & Circuits"
+    ],
+    "topic": "Electricity, Magnets & Circuits",
+    "format": "Java",
+    "grade": [
+      "Middle School",
+      "High School",
+      "University"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "conductivity",
+    "title": "Conductivity",
+    "subjects": [
+      "Physics",
+      "Quantum Phenomena",
+      "Electricity, Magnets & Circuits",
+      "Chemistry",
+      "Quantum Chemistry"
+    ],
+    "topic": "Quantum Phenomena",
+    "format": "Java",
+    "grade": [
+      "High School",
+      "University"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "efield",
+    "title": "Electric Field of Dreams",
+    "subjects": [
+      "Physics",
+      "Electricity, Magnets & Circuits"
+    ],
+    "topic": "Electricity, Magnets & Circuits",
+    "format": "Java",
+    "grade": [
+      "High School",
+      "University"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "electric-hockey",
+    "title": "Electric Field Hockey",
+    "subjects": [
+      "Physics",
+      "Electricity, Magnets & Circuits"
+    ],
+    "topic": "Electricity, Magnets & Circuits",
+    "format": "Java",
+    "grade": [
+      "Elementary School",
+      "Middle School",
+      "High School",
+      "University"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "greenhouse",
+    "title": "The Greenhouse Effect",
+    "subjects": [
+      "Physics",
+      "Heat & Thermo",
+      "Light & Radiation",
+      "Chemistry",
+      "Earth & Space",
+      "General Chemistry"
+    ],
+    "topic": "Heat & Thermo",
+    "format": "Java",
+    "grade": [
+      "Elementary School",
+      "Middle School",
+      "High School",
+      "University"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "lasers",
+    "title": "Lasers",
+    "subjects": [
+      "Physics",
+      "Quantum Phenomena",
+      "Light & Radiation",
+      "Chemistry",
+      "Quantum Chemistry"
+    ],
+    "topic": "Quantum Phenomena",
+    "format": "Java",
+    "grade": [
+      "Middle School",
+      "High School",
+      "University"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "microwaves",
+    "title": "Microwaves",
+    "subjects": [
+      "Physics",
+      "Sound & Waves",
+      "Heat & Thermo",
+      "Light & Radiation",
+      "Chemistry",
+      "General Chemistry"
+    ],
+    "topic": "Sound & Waves",
+    "format": "Java",
+    "grade": [
+      "Middle School",
+      "High School",
+      "University"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "semiconductor",
+    "title": "Semiconductors",
+    "subjects": [
+      "Physics",
+      "Quantum Phenomena",
+      "Electricity, Magnets & Circuits",
+      "Chemistry",
+      "Quantum Chemistry"
+    ],
+    "topic": "Quantum Phenomena",
+    "format": "Java",
+    "grade": [
+      "University"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "maze-game",
+    "title": "Maze Game",
+    "subjects": [
+      "Physics",
+      "Motion"
+    ],
+    "topic": "Motion",
+    "format": "Java",
+    "grade": [
+      "Elementary School",
+      "Middle School",
+      "High School",
+      "University"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "moving-man",
+    "title": "The Moving Man",
+    "subjects": [
+      "Physics",
+      "Motion",
+      "Math & Statistics",
+      "Math Applications"
+    ],
+    "topic": "Motion",
+    "format": "Java",
+    "grade": [
+      "Elementary School",
+      "Middle School",
+      "High School",
+      "University"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "radio-waves",
+    "title": "Radio Waves & Electromagnetic Fields",
+    "subjects": [
+      "Physics",
+      "Sound & Waves",
+      "Light & Radiation",
+      "Electricity, Magnets & Circuits",
+      "Chemistry",
+      "Earth & Space",
+      "General Chemistry"
+    ],
+    "topic": "Sound & Waves",
+    "format": "Java",
+    "grade": [
+      "Middle School",
+      "High School",
+      "University"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "sound",
+    "title": "Sound",
+    "subjects": [
+      "Physics",
+      "Sound & Waves",
+      "Biology",
+      "Earth & Space"
+    ],
+    "topic": "Sound & Waves",
+    "format": "Java",
+    "grade": [
+      "Elementary School",
+      "Middle School",
+      "High School",
+      "University"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "travoltage",
+    "title": "John Travoltage",
+    "subjects": [
+      "Physics",
+      "Electricity, Magnets & Circuits"
+    ],
+    "topic": "Electricity, Magnets & Circuits",
+    "format": "Java",
+    "grade": [
+      "Elementary School",
+      "Middle School",
+      "High School",
+      "University"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  },
+  {
+    "id": "equation-grapher",
+    "title": "Equation Grapher",
+    "subjects": [
+      "Math & Statistics",
+      "Math Concepts"
+    ],
+    "topic": "Math Concepts",
+    "format": "Flash",
+    "grade": [
+      "Middle School",
+      "High School",
+      "University"
+    ],
+    "features": [],
+    "license": "CC BY-NC 4.0"
+  }
+]

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 300" fill="none" role="img" aria-labelledby="title desc">
+<title id="title">Simple pendulum on a laboratory stand</title><desc id="desc">A suspended brass bob swings along a measured arc. A dashed vertical line marks equilibrium and the pivot angle is labelled theta.</desc>
+<defs>
+  <pattern id="grid" width="15" height="15" patternUnits="userSpaceOnUse"><path d="M15 0H0V15" stroke="#b2c6b2" opacity=".09" stroke-width=".7"/></pattern>
+  <pattern id="grid2" width="75" height="75" patternUnits="userSpaceOnUse"><path d="M75 0H0V75" stroke="#c5d3be" opacity=".09"/></pattern>
+  <linearGradient id="edge"><stop stop-color="#688779"/><stop offset=".35" stop-color="#d1d9bb"/><stop offset=".58" stop-color="#abc1a4"/><stop offset="1" stop-color="#59746a"/></linearGradient>
+  <radialGradient id="brass" cx=".31" cy=".25" r=".85"><stop stop-color="#fff3be"/><stop offset=".26" stop-color="#dbce94"/><stop offset=".66" stop-color="#ac9f68"/><stop offset="1" stop-color="#665f40"/></radialGradient>
+  <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M-1 1L1 -1M0 5L5 0M4 6L6 4" stroke="#cad5b8" opacity=".25" stroke-width=".8"/></pattern>
+</defs>
+<path fill="#223a32" d="M0 0h540v300H0z"/><path fill="url(#grid)" d="M0 0h540v300H0z"/><path fill="url(#grid2)" d="M0 0h540v300H0z"/>
+<g stroke="#97b39c" opacity=".26" stroke-width=".8"><path d="M79 249l137 16 234-36M148 277l284-52M122 231l182 22M175 222l163 24M242 216l137 20"/><path d="M28 27h8m-4-4v8M503 27h8m-4-4v8M503 274h8m-4-4v8"/></g>
+<!-- Machined foot and upright -->
+<g stroke-linejoin="round"><path d="M146 243l70 12 71-14-74-10z" fill="#748d79" stroke="#b4c5a9"/><path d="M146 243v6l70 12v-6z" fill="#4d685a" stroke="#8fa590"/><path d="M216 255v6l71-14v-6z" fill="#344f43" stroke="#8fa590"/><path d="M154 244l62 10 62-12-65-8z" fill="url(#hatch)"/>
+<g stroke="#d0dbc0" fill="#4b6458"><ellipse cx="161" cy="244" rx="3" ry="1"/><ellipse cx="268" cy="242" rx="3" ry="1"/><ellipse cx="216" cy="252" rx="3" ry="1"/></g>
+<path d="M195 236.5v5q9 4 18 .1v-5" fill="#4b6657" stroke="#a4b69f"/><ellipse cx="204" cy="236.5" rx="9" ry="2.7" fill="#8aa38d" stroke="#c7d3b7"/>
+<path d="M201 43v193q3 1.8 6 0V43z" fill="url(#edge)" stroke="#b2c2a7" stroke-width=".8"/>
+<path d="M197 50v12l12 1 5-3V49z" fill="#647e6c" stroke="#b5c5a9"/><path d="M197 50l12 2 5-3-12-2z" fill="#a8bba1" stroke="#c1ceb3"/>
+<path d="M209 52v10" stroke="#b5c5a9"/><path d="M208 53.5l109-8v4l-109 9z" fill="url(#edge)" stroke="#d5dec4"/>
+<path d="M197 55l-6 1v3l6-1" fill="#829984" stroke="#b5c5a9"/>
+</g>
+<!-- Equilibrium line and equal-length paths from the suspension point -->
+<g stroke="#b6cbb4" stroke-width="1" stroke-dasharray="4 4" opacity=".7"><path d="M316 51V217M316 51l-65.1 149.8"/><circle cx="250.9" cy="200.8" r="10.4"/><circle cx="316" cy="214.3" r="10.4"/></g>
+<path d="M243.2 197.5a163.3 163.3 0 0 0 150.7-3.2" stroke="#cebf83" stroke-dasharray="3 4" opacity=".9"/>
+<g stroke="#caba85" opacity=".8"><path d="M242 195l-4-2m18 10-2 4m17-1-1.4 4m17-.7-.8 4.5m15 .5-.3 5m16-4v5m17-6.2.5 4.4m15-7.1.9 4.6m14.8-8.6 1.4 4m13.7-10.3 2 4m12-12 2.4 3.7"/></g>
+<path d="M316 51l65.1 149.8" stroke="#f0e6b9" stroke-width="1.9"/><path d="M316 86a35 35 0 0 0 14-3" stroke="#d3c78a"/><text x="322" y="100" fill="#d5ce9d" font-family="Georgia,serif" font-style="italic" font-size="15">θ</text>
+<path d="M376.4 193l1.6-.7 1.4 2.9-1.7.7z" fill="#dfd3a2"/><circle cx="381.1" cy="200.8" r="11.3" fill="url(#brass)" stroke="#eee6ba"/><path d="M374 196q2-3.1 5-3.6" stroke="#fff4c5" stroke-linecap="round" opacity=".85"/>
+<g stroke="#becdb4"><circle cx="316" cy="51" r="6.5" fill="#587262"/><circle cx="316" cy="51" r="3.6" fill="url(#edge)"/><circle cx="316" cy="51" r="1" fill="#2b4337"/></g>
+<!-- Handwritten measurement notes -->
+<g font-family="Georgia,serif" font-style="italic" fill="#d7dfbf"><text x="355" y="129" transform="rotate(-9 355 129)" font-size="18">L</text><text x="51" y="123" transform="rotate(-5 51 123)" font-size="20">T = 2π</text><text x="113" y="119" transform="rotate(-5 113 119)" font-size="21">√</text><path d="M128 102.5l17-1.6m-14 15 12-1" stroke="#d7dfbf"/><text x="132" y="112" font-size="13">L</text><text x="134" y="126" font-size="13">g</text></g>
+<g fill="#bdceb8" font-family="monospace" font-size="9" letter-spacing="1"><text x="372" y="43">PIVOT</text><text x="409" y="203">BOB</text></g><g stroke="#adbea5" stroke-width=".8"><path d="M327 49h19l10-9h10M396 198h7"/></g>
+</svg>

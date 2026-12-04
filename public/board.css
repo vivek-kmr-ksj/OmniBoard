@@ -1,0 +1,130 @@
+.ob-board{--ob-line:#d4dad4;--ob-ink:#203d36;--ob-paper:#fffefa;display:flex;flex-direction:column;border:1px solid var(--ob-line);border-radius:10px;background:var(--ob-paper);overflow:hidden;color:var(--ob-ink);height:clamp(460px,76vh,1000px);min-width:0;isolation:isolate;font-family:inherit;position:relative}
+.ob-board:fullscreen{height:100vh;width:100vw;border:0;border-radius:0}
+.ob-board button,.ob-board input,.ob-board select,.ob-board textarea{font:inherit}
+.ob-board button,.ob-board select,.ob-board input,.ob-board textarea{box-sizing:border-box}
+.ob-board button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:36px;padding:6px 11px;background:#fffefa;color:#263b34;border:1px solid #cbd3cb;border-radius:5px;font-size:14px;cursor:pointer;line-height:1.3;letter-spacing:normal;text-transform:none;font-weight:550}
+.ob-board button:hover{background:#eef2eb}
+.ob-board button:disabled{opacity:.42;cursor:default}
+.ob-board button:focus-visible,.ob-board :is(input,textarea,select,svg[tabindex]):focus-visible{outline:3px solid #307e77;outline-offset:-3px}
+.ob-board button.ob-icon{border-color:transparent;background:transparent;padding:7px;min-width:36px}
+.ob-board button.ob-icon:hover{background:#e9eee7}
+.ob-board .ob-icon[aria-pressed=true]{background:#254e43;color:white;border-color:#254e43}
+.ob-board .ob-icon svg{height:20px;width:20px;flex:none}
+.ob-top,.ob-footer{display:flex;gap:6px;align-items:center;padding:6px 12px;background:#f9faf6}
+.ob-top{border-bottom:1px solid var(--ob-line)}
+.ob-spacer{flex:1}
+.ob-toolrule{height:20px;width:1px;background:var(--ob-line);flex:none}
+.ob-stage{position:relative;min-height:200px;flex:1;overflow:hidden}
+.ob-surface{display:block;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none}
+.ob-surface[data-tool="Magic Pen"],.ob-surface[data-tool=Pen],.ob-surface[data-tool=Shapes],.ob-surface[data-tool=Erase],.ob-surface[data-tool=Laser]{cursor:crosshair}
+.ob-surface[data-tool=Pan],.ob-instrument{cursor:grab}
+.ob-surface[data-tool=Text]{cursor:text}
+.ob-surface[data-tool=Select] [data-object]{cursor:move}
+.ob-toolbar{position:absolute;bottom:15px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:2px;padding:5px;background:#fffefa;border:1px solid #cbd2cb;border-radius:8px;box-shadow:0 4px 12px #203d3615;max-width:calc(100% - 20px);overflow-x:auto;scrollbar-width:thin}
+.ob-board input[type=color]{width:31px;height:31px;padding:3px;background:#fffefa;border:1px solid #ccd3cb;border-radius:5px;cursor:pointer}
+.ob-toolbar input[type=color]{flex:none}
+.ob-panel[hidden],.ob-board input[hidden]{display:none}
+.ob-panel{position:absolute;top:9px;right:9px;width:min(290px,calc(100% - 18px));max-height:calc(100% - 84px);overflow:auto;display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:14px;background:#fffefa;border:1px solid var(--ob-line);border-radius:7px;box-shadow:0 5px 20px #203d3614;box-sizing:border-box}
+.ob-panel p{margin:0;color:#53635b;font-size:14px;line-height:1.5}
+.ob-panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:4px}
+.ob-panel-head button{min-height:28px;padding:3px 8px;font-size:13px}
+.ob-field{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px}
+.ob-field :is(input:not([type=checkbox],[type=color]),textarea,select),.ob-text-dialog textarea{max-width:57%;padding:6px 8px;border:1px solid #becac0;border-radius:4px;background:#fffefa;color:#203d36;min-height:32px}
+.ob-field input[type=number]{width:85px}
+.ob-panel .ob-thumb{display:grid;grid-template-columns:66px 1fr;text-align:left;justify-content:initial;gap:10px;overflow-wrap:anywhere}
+.ob-thumb svg{width:66px;height:40px;border:1px solid var(--ob-line);background:white}
+.ob-thumb[aria-current=page]{border-color:#486d60;background:#eaf1e9}
+.ob-footer{border-top:1px solid var(--ob-line);min-height:42px;gap:14px;flex-wrap:wrap;font-size:13px}
+.ob-page-name{font-weight:600;overflow:hidden;text-overflow:ellipsis;max-width:38%;white-space:nowrap}
+.ob-status{color:#526159;flex:1;overflow-wrap:anywhere}
+.ob-zoom{display:flex;align-items:center;gap:5px}
+.ob-zoom button{min-width:28px;min-height:28px;padding:2px 7px;font-size:17px}
+.ob-zoom output{min-width:37px;text-align:center}
+.ob-text-dialog{max-width:90%;width:340px;border:1px solid #bcc8be;border-radius:8px;background:#fffefa;padding:18px;color:#203d36}
+.ob-text-dialog::backdrop{background:#1e30294d}
+.ob-text-dialog > * {display:block;margin-bottom:12px}
+.ob-text-dialog textarea{display:block;width:100%;max-width:100%;resize:vertical}
+.ob-text-dialog div{display:flex;justify-content:flex-end;gap:6px;margin-bottom:0}
+.ob-print-frame{position:absolute;left:-9999px;width:1200px;height:850px;visibility:hidden}
+@media(max-width:640px){.ob-board{height:70svh;min-height:410px}.ob-toolbar{left:8px;right:8px;transform:none;max-width:unset;justify-content:safe center;bottom:8px}.ob-top,.ob-footer{padding:5px 7px}.ob-footer{gap:6px}.ob-panel{max-height:calc(100% - 70px)}.ob-page-name{max-width:32%}}
+
+/* Presenting mode keeps the drawing surface between three thumb-reachable docks. */
+.teaching-view{position:fixed;inset:0;z-index:12;display:flex;flex-direction:column;background:#fff}
+.lesson-heading{height:40px;flex:none;display:flex;align-items:center;gap:16px;padding:0 16px;background:#f9faf7;color:#415245;font:500 13px system-ui}
+.lesson-heading a{display:inline-flex;align-items:center;gap:8px;color:#243d30;text-decoration:none;white-space:nowrap}
+.lesson-heading a:first-child{font-size:15px;font-weight:700}
+.lesson-heading img{width:24px;height:24px}
+.lesson-heading span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.lesson-heading a:last-child{margin-left:auto}
+.teaching-view>div{flex:1;min-height:0}
+.teaching-view .ob-board{height:100%;min-height:0;border:0;border-radius:0}
+.ob-top,.ob-toolbar,.ob-navigation{position:absolute;bottom:0;display:flex;align-items:center;gap:2px;padding:4px;background:linear-gradient(#fffffc,#e6e8e0);border:1px solid #aab0a3;border-bottom:0;border-radius:9px 9px 0 0;box-shadow:0 2px 6px #23301c42;box-sizing:border-box}
+.ob-top{left:0}.ob-navigation{right:0}
+.ob-toolbar{left:50%;right:auto;transform:translateX(-50%);max-width:calc(100% - 375px)}
+.ob-toolbar>*{flex:none}
+.ob-board .ob-icon[aria-pressed=true]{background:#e4efce;border-color:#879f63;color:#263b25;box-shadow:inset 0 1px 3px #475e322b}
+.ob-panel{top:auto;bottom:53px;right:9px;max-height:calc(100% - 65px);z-index:2}
+.ob-panel[data-panel=File],.ob-panel[data-panel=Geometry],.ob-panel[data-panel=Properties]{left:9px;right:auto}
+.ob-footer{min-height:30px;padding:2px 10px;font-size:12px}
+@media(max-width:900px){
+ .ob-toolbar{bottom:47px;max-width:calc(100% - 12px);border:1px solid #aab0a3;border-radius:9px;justify-content:safe center}
+ .ob-panel{bottom:98px;max-height:calc(100% - 108px)}
+}
+@media(max-width:450px){.ob-board button.ob-icon{min-width:32px;padding:6px}.ob-top,.ob-navigation{gap:0}.lesson-heading{gap:9px;padding:0 8px}}
+.ob-tool-overlay{position:absolute;inset:0;z-index:5;pointer-events:none}
+.ob-tool-card{position:absolute;top:10px;left:10px;pointer-events:auto;width:min(280px,calc(100% - 20px));max-height:calc(100% - 20px);overflow:auto;padding:12px;background:#fafbf7;color:#253b2b;border:1px solid #aab8a5;border-radius:8px;box-shadow:0 3px 15px #18331c33}
+.ob-tool-card header,.ob-tool-body label{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ob-tool-body{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ob-tool-body label,.ob-tool-body output,.ob-month{width:100%}
+.ob-tool-body input{max-width:64%}
+.ob-tool-body output{display:block;font:600 22px system-ui;overflow-wrap:anywhere}
+.ob-tool-body video{width:100%}.ob-month{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;gap:3px}
+.ob-month [aria-current=date]{background:#d4e9ae;border-radius:3px}
+.ob-tool-mask{position:absolute;inset:0;pointer-events:auto;touch-action:none;cursor:move;overflow:hidden}
+.ob-glass{position:absolute;transform:translate(-50%,-50%);overflow:hidden;border:1px solid #e7efdf;pointer-events:none}
+/* The presenting canvas follows the reference's three bottom trays. */
+.teaching-view:has(.ob-board[data-mode=Presenting]) .lesson-heading,
+.ob-board[data-mode=Presenting] .ob-footer{display:none}
+.ob-board[data-mode=Presenting] .ob-stage{flex:1}
+.ob-clock{position:absolute;right:20px;top:16px;color:white;text-shadow:0 1px 3px #30442b8c;font:500 19px system-ui;pointer-events:none}
+.ob-board .ob-tab{position:absolute;left:0;top:50%;transform:translateY(-50%);width:20px;height:72px;min-width:0;padding:0;background:#f7ffe637;border:1px solid #48702d5c;color:#44652d;border-radius:0 6px 6px 0}
+.ob-top,.ob-toolbar,.ob-navigation{gap:0;padding:3px;background:linear-gradient(#fff 0%,#f5f5f2 47%,#c8cac6 100%);border-color:#9c9d99;box-shadow:0 1px 6px #15230c73}
+.ob-board :is(.ob-top,.ob-toolbar,.ob-navigation) button.ob-icon{height:35px;min-width:34px;padding:5px;border:1px solid transparent;border-right-color:#9b9c9629;border-radius:4px}
+.ob-board :is(.ob-top,.ob-toolbar,.ob-navigation) .ob-icon[aria-pressed=true]{background:linear-gradient(#fff,#d3d4cd);box-shadow:inset 0 0 0 1px #a6a8a0;border-color:#bfc2b8}
+.ob-art{width:23px;height:23px;filter:drop-shadow(0 1px 0 white)}
+.ob-board .ob-tilegrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.ob-board .ob-tilegrid button{font-size:12px;min-height:58px;flex-direction:column;gap:3px;line-height:1.15;padding:5px 2px;background:linear-gradient(#fff,#ebede7);border-color:#c3c7bd}
+.ob-board .ob-palette{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.ob-board .ob-chip{min-width:30px;height:30px;min-height:30px;border:2px solid white;box-shadow:0 0 0 1px #aab3aa}
+.ob-board .ob-chip[aria-pressed=true]{outline:2px solid #172e21}
+.ob-panel[data-panel="Teaching tools"],.ob-panel[data-panel=Resources],.ob-panel[data-panel=Workspace]{left:8px;right:auto}
+.ob-panel:is([data-panel=Pen],[data-panel=Shapes],[data-panel=Erase]){left:50%;right:auto;transform:translateX(-50%)}
+.ob-file-menu{display:grid;grid-template-columns:96px 1fr;gap:7px}
+.ob-file-menu nav,.ob-file-menu section{display:flex;flex-direction:column;gap:4px}
+.ob-file-menu nav button[aria-pressed=true]{background:#354038;color:white}
+.ob-file-menu button{justify-content:flex-start}
+@media(min-width:670px){.ob-toolbar{bottom:0;left:50%;transform:translateX(-50%);max-width:calc(100% - 360px)}.ob-panel{bottom:49px;max-height:calc(100% - 60px)}}
+@media(max-width:669px){.ob-top,.ob-navigation{max-width:54%;overflow-x:auto}.ob-top>* , .ob-navigation>*{flex:none}.ob-toolbar{bottom:44px}}
+.ob-stage>.ob-status{position:absolute;bottom:56px;left:12px;font:12px system-ui;color:#1e3427;background:#fcfff1cf;border-radius:4px;padding:2px 5px;pointer-events:none;z-index:1}
+.ob-stage>.ob-status:empty{display:none}
+.ob-board[data-mode=Presenting] .ob-clock{z-index:1}
+.ob-board[data-mode=Preparation] .ob-clock{display:none}
+.ob-file-menu section:has(.ob-icon) .ob-icon:after{content:attr(title)}
+.ob-tool-card.ob-wide-tool{width:min(540px,calc(100% - 20px))}
+.ob-capture-canvas{width:100%;height:auto;max-height:55vh;object-fit:fill;border:1px solid #c0c9bf;touch-action:none;cursor:crosshair}
+.ob-subject-canvas{display:block;width:100%;max-height:34vh;object-fit:contain;border:1px solid #c6cdc1;background:#fffef9}
+.ob-subject-fields{width:100%;display:grid;gap:5px}.ob-subject-fields select{max-width:62%}
+.ob-periodic{display:grid;overflow-x:auto;width:100%;grid-template-columns:repeat(18,minmax(24px,1fr));gap:1px}
+.ob-board .ob-periodic button{min-width:0;min-height:24px;font-size:10px;padding:0;border-radius:2px;background:#e5ecdc}
+.ob-board .ob-periodic button[aria-pressed=true]{background:#356649;color:white}
+.ob-tool-body>.ob-subject-canvas ~ output{font-size:14px}
+.ob-nav-preview{display:block;width:100%;height:auto;max-height:190px;touch-action:none;border:1px solid #abb9a8;cursor:crosshair}
+
+.ob-math-tools{width:min(1100px,94vw);height:min(820px,90dvh);max-width:96vw;max-height:94dvh;border:1px solid #b5c5bc;border-radius:12px;padding:0;background:#fff;color:#203d36}
+.ob-math-tools[open]{display:flex;flex-direction:column}
+.ob-math-tools::backdrop{background:#12271f70}
+.ob-math-tools>header{display:flex;align-items:center;gap:10px;padding:8px 12px;flex-wrap:wrap;background:#f1f5f0}
+.ob-math-tools>header select{margin-right:auto;max-width:100%}
+.ob-math-tools>section{flex:1;min-height:0;overflow:auto}
+.ob-math-tools>section>.heading{display:none}
+.ob-math-tools iframe{display:block;width:100%;height:100%;min-height:0;border:0}

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 186" fill="none" role="img" aria-labelledby="title desc">
+<title id="title">Ray construction for a converging lens</title><desc id="desc">An object at twice the focal length forms an inverted image of equal height. Two principal rays meet at its tip.</desc><defs>
+<pattern id="small" width="13" height="13" patternUnits="userSpaceOnUse"><path d="M13 0H0v13" stroke="#38636a" opacity=".095" stroke-width=".65"/></pattern>
+<pattern id="large" width="65" height="65" patternUnits="userSpaceOnUse"><path d="M65 0H0v65" stroke="#38636a" opacity=".07"/></pattern>
+<pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse"><path d="m-1 1 2-2m-1 6 5-5m-1 6 2-2" stroke="#38636a" opacity=".35" stroke-width=".8"/></pattern></defs>
+<path fill="#dce9eb" d="M0 0h440v186H0z"/><path fill="url(#small)" d="M0 0h440v186H0z"/><path fill="url(#large)" d="M0 0h440v186H0z"/>
+<g stroke="#38636a" opacity=".38" stroke-width=".85"><path d="M16 23h10m-5-5v10m393-5h10m-5-5v10M16 163h10m-5-5v10m393-5h10m-5-5v10"/></g>
+<g stroke="#38636a" stroke-linejoin="round" stroke-linecap="round">
+<path d="M38 96h364" stroke-dasharray="7 4" opacity=".55"/><path d="M220 14c-18 40-18 123 0 158 17-37 17-118 0-158z" fill="#bddee0" stroke-width="1.6"/>
+<path d="M100 52H220l156 114.4M100 52l277 101.6" stroke="#b6744b" stroke-width="1.7"/><path d="m160 48 6 4-6 4m96 21 3 6-7-1m43 30 4 5-7 .4" fill="none" stroke="#b6744b" stroke-width="1.5"/>
+<g stroke-width="2"><path d="M100 96V52l-4 8m4-8 4 8M340 96v44l-4-8m4 8 4-8"/></g><g stroke-width="1.6"><path d="M100 93v7m60-7v7m120-7v7m60-7v7"/></g>
+<g fill="#38636a" stroke="none" font-family="Georgia,serif" font-style="italic" font-size="15"><text x="86" y="119">2F</text><text x="154" y="119">F</text><text x="272" y="119">F′</text><text x="345" y="91">2F′</text></g></g></svg>

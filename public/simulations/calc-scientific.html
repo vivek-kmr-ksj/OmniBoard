@@ -1,0 +1,607 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval'; style-src 'unsafe-inline'; img-src data:; font-src data:; form-action 'none'; base-uri 'none'"><!-- ============================================================
+     Desmos Scientific Calculator — WordPress HTML Block
+     Paste into: WordPress > Edit Page > + Add Block > Custom HTML
+     ============================================================ -->
+
+<style>
+.dsc-page{
+  font-family:'DM Sans',sans-serif;
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+  padding:40px 16px 60px;
+  background:linear-gradient(135deg,#e8edf5 0%,#dce4f0 40%,#e4e8f2 100%);
+  min-height:520px;
+  position:relative;
+  overflow:hidden;
+}
+.dsc-page::before{
+  content:'';
+  position:absolute;
+  width:600px;height:600px;
+  background:radial-gradient(circle,rgba(59,125,216,0.08) 0%,transparent 70%);
+  top:-100px;left:50%;transform:translateX(-50%);
+  pointer-events:none;
+}
+.dsc-page::after{
+  content:'';
+  position:absolute;
+  width:400px;height:400px;
+  background:radial-gradient(circle,rgba(100,150,255,0.06) 0%,transparent 70%);
+  bottom:-80px;right:10%;
+  pointer-events:none;
+}
+
+.dsc-shell{
+  width:100%;
+  max-width:560px;
+  position:relative;
+  z-index:2;
+}
+
+.dsc-label{
+  text-align:center;
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  color:#8a9bbf;
+  margin-bottom:14px;
+}
+
+.dsc-outer-shadow{
+  border-radius:20px;
+  padding:3px;
+  background:linear-gradient(145deg,rgba(255,255,255,0.9),rgba(200,215,240,0.6));
+  box-shadow:
+    0 2px 4px rgba(255,255,255,0.9),
+    0 20px 60px rgba(59,125,216,0.18),
+    0 8px 24px rgba(0,0,30,0.14),
+    0 2px 8px rgba(0,0,0,0.08);
+}
+
+.dsc-card{
+  background:#fff;
+  border-radius:18px;
+  overflow:hidden;
+  border:1px solid rgba(180,200,235,0.5);
+}
+
+/* Title bar */
+.dsc-titlebar{
+  background:linear-gradient(90deg,#f7f9fc,#eef2f9);
+  border-bottom:1px solid #e2e8f2;
+  padding:10px 16px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.dsc-title-text{
+  font-size:12px;
+  font-weight:600;
+  color:#5a6a8a;
+  letter-spacing:0.3px;
+}
+.dsc-close-btn{
+  width:12px;height:12px;border-radius:50%;
+  background:#ff5f57;border:none;cursor:pointer;
+  box-shadow:0 0 0 1px rgba(0,0,0,0.08);
+}
+.dsc-title-dots{display:flex;gap:6px;align-items:center;}
+.dsc-dot{width:12px;height:12px;border-radius:50%;border:none;}
+.dsc-dot-y{background:#febc2e;}
+.dsc-dot-g{background:#28c840;}
+.dsc-dot-r{background:#ff5f57;}
+
+/* Graph / history area */
+.dsc-graph{
+  background:#fff;
+  min-height:160px;
+  border-bottom:1.5px solid #dde4f0;
+  padding:8px 14px 4px;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-start;
+  gap:0;
+}
+.dsc-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid #f0f3f9;
+  padding:7px 2px;
+  font-size:14px;
+  cursor:pointer;
+  border-radius:4px;
+  transition:background .15s;
+}
+.dsc-row:hover{background:#f7f9fd;}
+.dsc-row:last-child{border-bottom:none;}
+.dsc-row.active-row{border-left:3px solid #3b7dd8;padding-left:6px;}
+.dsc-row-expr{color:#1a2540;font-family:'DM Mono',monospace;font-size:13px;}
+.dsc-row-val{color:#3b7dd8;font-family:'DM Mono',monospace;font-size:13px;font-weight:500;min-width:50px;text-align:right;}
+
+/* Input */
+.dsc-input-wrap{
+  position:relative;
+  border-bottom:1.5px solid #dde4f0;
+  background:#f9fbff;
+}
+.dsc-input-field{
+  width:100%;
+  border:none;
+  outline:none;
+  background:transparent;
+  padding:11px 90px 11px 14px;
+  font-size:15px;
+  font-family:'DM Mono',monospace;
+  color:#1a2540;
+  caret-color:#3b7dd8;
+}
+.dsc-input-field:focus{
+  background:#fff;
+}
+.dsc-input-hint{
+  position:absolute;
+  right:12px;top:50%;
+  transform:translateY(-50%);
+  color:#3b7dd8;
+  font-family:'DM Mono',monospace;
+  font-size:13px;
+  font-weight:500;
+  pointer-events:none;
+  opacity:0;
+  transition:opacity .2s;
+}
+.dsc-input-hint.show{opacity:1;}
+
+/* Controls bar */
+.dsc-controls{
+  display:flex;
+  align-items:center;
+  padding:7px 12px;
+  gap:5px;
+  background:linear-gradient(90deg,#f2f5fb,#edf1f8);
+  border-bottom:1px solid #dde4f0;
+  flex-wrap:wrap;
+}
+.dsc-tabs{display:flex;gap:0;}
+.dsc-tab{
+  padding:4px 12px;
+  font-size:12.5px;
+  color:#7a8aaa;
+  cursor:pointer;
+  border:none;
+  background:transparent;
+  font-family:'DM Sans',sans-serif;
+  font-weight:500;
+  border-bottom:2.5px solid transparent;
+  transition:all .15s;
+}
+.dsc-tab.active{color:#1a2540;font-weight:700;border-bottom:2.5px solid #1a2540;}
+.dsc-tab:hover:not(.active){color:#3b7dd8;}
+
+.dsc-angle-wrap{
+  display:flex;
+  background:#dde4f0;
+  border-radius:6px;
+  padding:2px;
+  margin-left:4px;
+}
+.dsc-angle-btn{
+  padding:3px 9px;
+  font-size:11px;
+  font-weight:700;
+  cursor:pointer;
+  border:none;
+  background:transparent;
+  color:#7a8aaa;
+  font-family:'DM Sans',sans-serif;
+  border-radius:4px;
+  transition:all .15s;
+}
+.dsc-angle-btn.active{background:#3b7dd8;color:#fff;box-shadow:0 1px 4px rgba(59,125,216,0.35);}
+
+.dsc-ctrl-right{display:flex;align-items:center;gap:6px;margin-left:auto;}
+.dsc-icon-btn{
+  background:transparent;
+  border:none;cursor:pointer;
+  color:#9aaac5;
+  font-size:16px;
+  padding:2px 5px;
+  border-radius:5px;
+  transition:all .15s;
+  font-family:'DM Sans',sans-serif;
+}
+.dsc-icon-btn:hover{background:#dde4f0;color:#3b7dd8;}
+.dsc-clearall{font-size:11px;font-weight:500;color:#9aaac5;padding:3px 7px;}
+.dsc-clearall:hover{background:#dde4f0;color:#3b7dd8;}
+
+/* Keypad */
+.dsc-keypad{
+  padding:10px;
+  background:linear-gradient(180deg,#eef1f8,#e8ecf5);
+}
+.dsc-panel{display:none;}
+.dsc-panel.vis{display:block;}
+.dsc-grid-main{display:grid;grid-template-columns:repeat(9,1fr);gap:5px;}
+.dsc-grid-abc{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;}
+.dsc-grid-func{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;}
+
+/* Keys */
+.dk{
+  border:none;
+  border-radius:9px;
+  font-family:'DM Sans',sans-serif;
+  font-size:13px;
+  cursor:pointer;
+  height:46px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition:all .1s;
+  position:relative;
+  font-weight:500;
+  letter-spacing:-0.2px;
+}
+.dk:active{transform:scale(0.93);}
+
+.dk.grey{
+  background:linear-gradient(180deg,#d4daea,#c8d0e0);
+  color:#1a2540;
+  box-shadow:0 2px 0 #b0bdd4,0 1px 4px rgba(0,0,40,0.1);
+}
+.dk.grey:hover{background:linear-gradient(180deg,#dce3ef,#d0d9e8);}
+
+.dk.white{
+  background:linear-gradient(180deg,#ffffff,#f2f5fb);
+  color:#1a2540;
+  border:1px solid #dde4f0;
+  box-shadow:0 2px 0 #c8d4e8,0 1px 4px rgba(0,0,40,0.07);
+}
+.dk.white:hover{background:linear-gradient(180deg,#f8faff,#edf1f8);}
+
+.dk.fn{
+  background:linear-gradient(180deg,#ffffff,#f2f5fb);
+  color:#1a2540;
+  border:1px solid #dde4f0;
+  box-shadow:0 2px 0 #c8d4e8,0 1px 4px rgba(0,0,40,0.07);
+  font-size:12px;
+  font-style:italic;
+}
+.dk.fn:hover{background:linear-gradient(180deg,#f5f8ff,#e8edf8);}
+
+.dk.blue{
+  background:linear-gradient(180deg,#4a8ee6,#3b7dd8);
+  color:#fff;
+  font-size:22px;
+  font-weight:700;
+  box-shadow:0 3px 0 #2460b0,0 2px 12px rgba(59,125,216,0.4);
+  border:none;
+}
+.dk.blue:hover{background:linear-gradient(180deg,#5596ec,#4587de);}
+.dk.blue:active{box-shadow:0 1px 0 #2460b0,0 1px 6px rgba(59,125,216,0.3);}
+
+.dk.del{
+  background:linear-gradient(180deg,#d4daea,#c8d0e0);
+  color:#5a6a8a;
+  font-size:17px;
+  box-shadow:0 2px 0 #b0bdd4,0 1px 4px rgba(0,0,40,0.1);
+}
+.dk.del:hover{background:linear-gradient(180deg,#dce3ef,#d0d9e8);}
+
+.dk.arrow{
+  background:linear-gradient(180deg,#d4daea,#c8d0e0);
+  color:#5a6a8a;
+  font-size:15px;
+  box-shadow:0 2px 0 #b0bdd4,0 1px 4px rgba(0,0,40,0.1);
+}
+
+/* Footer */
+.dsc-footer{
+  text-align:center;
+  margin-top:14px;
+  font-size:11px;
+  color:#9aaac5;
+  letter-spacing:0.5px;
+}
+</style>
+<div class="dsc-page">
+<div class="dsc-shell">
+<div class="dsc-label">Desmos Scientific Calculator</div>
+<div class="dsc-outer-shadow">
+<div class="dsc-card">
+<!-- Title bar -->
+<div class="dsc-titlebar">
+<div class="dsc-title-dots">
+<button class="dsc-dot dsc-dot-r" title="close"></button>
+<button class="dsc-dot dsc-dot-y" title="minimize"></button>
+<button class="dsc-dot dsc-dot-g" title="maximize"></button>
+</div>
+<div class="dsc-title-text">Scientific Calculator v1.6</div>
+<div style="width:52px;"></div>
+</div>
+<!-- History display -->
+<div class="dsc-graph" id="dsc-graph">
+<div class="dsc-row"><span class="dsc-row-expr" id="dsc-r0l"></span><span class="dsc-row-val" id="dsc-r0v"></span></div>
+<div class="dsc-row"><span class="dsc-row-expr" id="dsc-r1l"></span><span class="dsc-row-val" id="dsc-r1v"></span></div>
+<div class="dsc-row"><span class="dsc-row-expr" id="dsc-r2l"></span><span class="dsc-row-val" id="dsc-r2v"></span></div>
+<div class="dsc-row"><span class="dsc-row-expr" id="dsc-r3l"></span><span class="dsc-row-val" id="dsc-r3v"></span></div>
+</div>
+<!-- Input row -->
+<div class="dsc-input-wrap">
+<input autocomplete="off" class="dsc-input-field" id="dsc-input" placeholder="Type an expression..." spellcheck="false"/>
+<span class="dsc-input-hint" id="dsc-hint"></span>
+</div>
+<!-- Controls -->
+<div class="dsc-controls">
+<div class="dsc-tabs">
+<button class="dsc-tab active" id="dsc-tab-main" onclick="dscTab('main')">main</button>
+<button class="dsc-tab" id="dsc-tab-abc" onclick="dscTab('abc')">abc</button>
+<button class="dsc-tab" id="dsc-tab-func" onclick="dscTab('func')">func</button>
+</div>
+<div class="dsc-angle-wrap">
+<button class="dsc-angle-btn" id="dsc-rad" onclick="dscAngle('rad')">RAD</button>
+<button class="dsc-angle-btn active" id="dsc-deg" onclick="dscAngle('deg')">DEG</button>
+</div>
+<div class="dsc-ctrl-right">
+<button class="dsc-icon-btn" onclick="dscUndo()" title="Undo">↶</button>
+<button class="dsc-icon-btn" onclick="dscRedo()" title="Redo">↷</button>
+<button class="dsc-icon-btn dsc-clearall" onclick="dscClearAll()">clear all</button>
+<button class="dsc-icon-btn" title="Settings">⚙</button>
+</div>
+</div>
+<!-- Keypad -->
+<div class="dsc-keypad">
+<!-- MAIN panel -->
+<div class="dsc-panel vis" id="dsc-p-main">
+<div class="dsc-grid-main">
+<button class="dk fn" onclick="dki('(x)^2')">a²</button>
+<button class="dk fn" onclick="dki('^')">a<sup style="font-size:9px">b</sup></button>
+<button class="dk fn" onclick="dki('abs(')">|a|</button>
+<button class="dk grey" onclick="dki('7')">7</button>
+<button class="dk grey" onclick="dki('8')">8</button>
+<button class="dk grey" onclick="dki('9')">9</button>
+<button class="dk grey" onclick="dki('\u00F7')">÷</button>
+<button class="dk fn" onclick="dki('%')">%</button>
+<button class="dk fn" onclick="dki('frac(')"><span style="font-style:italic;font-size:11px">a/b</span></button>
+<button class="dk fn" onclick="dki('sqrt(')">√</button>
+<button class="dk fn" onclick="dki('nthroot(')"><sup style="font-size:9px">n</sup>√</button>
+<button class="dk fn" onclick="dki('\u03C0')">π</button>
+<button class="dk grey" onclick="dki('4')">4</button>
+<button class="dk grey" onclick="dki('5')">5</button>
+<button class="dk grey" onclick="dki('6')">6</button>
+<button class="dk grey" onclick="dki('\u00D7')">×</button>
+<button class="dk arrow" onclick="dkiLeft()">←</button>
+<button class="dk arrow" onclick="dkiRight()">→</button>
+<button class="dk fn" onclick="dki('sin(')">sin</button>
+<button class="dk fn" onclick="dki('cos(')">cos</button>
+<button class="dk fn" onclick="dki('tan(')">tan</button>
+<button class="dk grey" onclick="dki('1')">1</button>
+<button class="dk grey" onclick="dki('2')">2</button>
+<button class="dk grey" onclick="dki('3')">3</button>
+<button class="dk grey" onclick="dki('\u2212')">−</button>
+<button class="dk del" onclick="dkDel()">⌫</button>
+<button class="dk blue" onclick="dkCalc()" style="grid-row:span 2">↵</button>
+<button class="dk fn" onclick="dki('(')">(</button>
+<button class="dk fn" onclick="dki(')')">)</button>
+<button class="dk fn" onclick="dki(',')">,</button>
+<button class="dk grey" onclick="dki('0')">0</button>
+<button class="dk grey" onclick="dki('.')">.</button>
+<button class="dk fn" onclick="dki('ans')">ans</button>
+<button class="dk grey" onclick="dki('+')">+</button>
+</div>
+</div>
+<!-- ABC panel -->
+<div class="dsc-panel" id="dsc-p-abc">
+<div class="dsc-grid-abc">
+<button class="dk fn" onclick="dki('x')">x</button>
+<button class="dk fn" onclick="dki('y')">y</button>
+<button class="dk fn" onclick="dki('z')">z</button>
+<button class="dk fn" onclick="dki('t')">t</button>
+<button class="dk fn" onclick="dki('a')">a</button>
+<button class="dk fn" onclick="dki('b')">b</button>
+<button class="dk fn" onclick="dki('c')">c</button>
+<button class="dk fn" onclick="dki('e')">e</button>
+<button class="dk fn" onclick="dki('\u03C0')">π</button>
+<button class="dk fn" onclick="dki('\u03B8')">θ</button>
+<button class="dk fn" onclick="dki('i')">i</button>
+<button class="dk del" onclick="dkDel()">⌫</button>
+<button class="dk grey" onclick="dki('7')">7</button>
+<button class="dk grey" onclick="dki('8')">8</button>
+<button class="dk grey" onclick="dki('9')">9</button>
+<button class="dk grey" onclick="dki('\u00D7')">×</button>
+<button class="dk grey" onclick="dki('4')">4</button>
+<button class="dk grey" onclick="dki('5')">5</button>
+<button class="dk grey" onclick="dki('6')">6</button>
+<button class="dk grey" onclick="dki('\u00F7')">÷</button>
+<button class="dk grey" onclick="dki('1')">1</button>
+<button class="dk grey" onclick="dki('2')">2</button>
+<button class="dk grey" onclick="dki('3')">3</button>
+<button class="dk grey" onclick="dki('\u2212')">−</button>
+<button class="dk grey" onclick="dki('0')">0</button>
+<button class="dk grey" onclick="dki('.')">.</button>
+<button class="dk fn" onclick="dki('ans')">ans</button>
+<button class="dk grey" onclick="dki('+')">+</button>
+<button class="dk blue" onclick="dkCalc()" style="grid-column:span 2">↵</button>
+</div>
+</div>
+<!-- FUNC panel -->
+<div class="dsc-panel" id="dsc-p-func">
+<div class="dsc-grid-func">
+<button class="dk fn" onclick="dki('sin(')">sin</button>
+<button class="dk fn" onclick="dki('cos(')">cos</button>
+<button class="dk fn" onclick="dki('tan(')">tan</button>
+<button class="dk fn" onclick="dki('ln(')">ln</button>
+<button class="dk fn" onclick="dki('log(')">log</button>
+<button class="dk del" onclick="dkDel()">⌫</button>
+<button class="dk fn" onclick="dki('asin(')">sin<sup style="font-size:9px">-1</sup></button>
+<button class="dk fn" onclick="dki('acos(')">cos<sup style="font-size:9px">-1</sup></button>
+<button class="dk fn" onclick="dki('atan(')">tan<sup style="font-size:9px">-1</sup></button>
+<button class="dk fn" onclick="dki('exp(')">e<sup style="font-size:9px">x</sup></button>
+<button class="dk fn" onclick="dki('abs(')">abs</button>
+<button class="dk fn" onclick="dki('round(')">round</button>
+<button class="dk fn" onclick="dki('mean(')">mean</button>
+<button class="dk fn" onclick="dki('stdev(')">stdev</button>
+<button class="dk fn" onclick="dki('stdevp(')">stdevp</button>
+<button class="dk fn" onclick="dki('^')">a<sup style="font-size:9px">b</sup></button>
+<button class="dk fn" onclick="dki('sqrt(')">√</button>
+<button class="dk fn" onclick="dki('nthroot(')"><sup style="font-size:9px">n</sup>√</button>
+<button class="dk fn" onclick="dki('nPr(')">nPr</button>
+<button class="dk fn" onclick="dki('nCr(')">nCr</button>
+<button class="dk fn" onclick="dki('factorial(')">!</button>
+<button class="dk fn" onclick="dki('e')">e</button>
+<button class="dk fn" onclick="dki('\u03C0')">π</button>
+<button class="dk blue" onclick="dkCalc()">↵</button>
+</div>
+</div>
+</div><!-- /keypad -->
+</div><!-- /card -->
+</div><!-- /outer-shadow -->
+<div class="dsc-footer">Scientific Calculator • DEG / RAD • Full function support</div>
+</div>
+</div>
+<script>
+(function(){
+  var dscExpr='', dscAns=0, dscAngleMode='deg', dscUndoStack=[], dscRedoStack=[], dscHist=[];
+  var inp=document.getElementById('dsc-input');
+  var hint=document.getElementById('dsc-hint');
+
+  function dscTab(t){
+    ['main','abc','func'].forEach(function(n){
+      document.getElementById('dsc-tab-'+n).classList.toggle('active',n===t);
+      document.getElementById('dsc-p-'+n).classList.toggle('vis',n===t);
+    });
+  }
+  window.dscTab=dscTab;
+
+  function dscAngle(m){
+    dscAngleMode=m;
+    document.getElementById('dsc-rad').classList.toggle('active',m==='rad');
+    document.getElementById('dsc-deg').classList.toggle('active',m==='deg');
+    dscLiveEval();
+  }
+  window.dscAngle=dscAngle;
+
+  function dki(v){
+    dscUndoStack.push(inp.value); dscRedoStack=[];
+    var s=inp.value, p=inp.selectionStart||s.length;
+    var ins=(v==='(x)^2')?'^2':v;
+    inp.value=s.slice(0,p)+ins+s.slice(p);
+    var np=p+ins.length;
+    inp.focus();
+    setTimeout(function(){inp.setSelectionRange(np,np);},0);
+    dscLiveEval();
+  }
+  window.dki=dki;
+
+  function dkiLeft(){inp.focus();var p=inp.selectionStart;if(p>0){setTimeout(function(){inp.setSelectionRange(p-1,p-1);},0);}}
+  window.dkiLeft=dkiLeft;
+  function dkiRight(){inp.focus();var p=inp.selectionStart;setTimeout(function(){inp.setSelectionRange(p+1,p+1);},0);}
+  window.dkiRight=dkiRight;
+
+  function dkDel(){
+    dscUndoStack.push(inp.value); dscRedoStack=[];
+    var s=inp.value, p=inp.selectionStart||s.length;
+    if(p>0){inp.value=s.slice(0,p-1)+s.slice(p);}
+    var np=Math.max(0,p-1);
+    inp.focus();
+    setTimeout(function(){inp.setSelectionRange(np,np);},0);
+    dscLiveEval();
+  }
+  window.dkDel=dkDel;
+
+  function dscUndo(){if(dscUndoStack.length){dscRedoStack.push(inp.value);inp.value=dscUndoStack.pop();dscLiveEval();}}
+  window.dscUndo=dscUndo;
+  function dscRedo(){if(dscRedoStack.length){dscUndoStack.push(inp.value);inp.value=dscRedoStack.pop();dscLiveEval();}}
+  window.dscRedo=dscRedo;
+
+  function dscClearAll(){inp.value='';hint.textContent='';hint.classList.remove('show');dscHist=[];dscRenderHist();dscUndoStack=[];dscRedoStack=[];}
+  window.dscClearAll=dscClearAll;
+
+  function dscFact(n){if(n<0||!Number.isInteger(n))return NaN;if(n===0)return 1;var r=1;for(var i=2;i<=n;i++)r*=i;return r;}
+  function dscNpr(n,r){return dscFact(n)/dscFact(n-r);}
+  function dscNcr(n,r){return dscFact(n)/(dscFact(r)*dscFact(n-r));}
+
+  function dscParse(e){
+    e=e.replace(/ans/g,'('+dscAns+')');
+    e=e.replace(/\u03C0/g,'Math.PI').replace(/\u221E/g,'Infinity');
+    e=e.replace(/\u00D7/g,'*').replace(/\u00F7/g,'/').replace(/\u2212/g,'-');
+    e=e.replace(/\^/g,'**');
+    e=e.replace(/frac\(([^,]+),([^)]+)\)/g,'(($1)/($2))');
+    e=e.replace(/factorial\(([^)]+)\)/g,'dscFact($1)');
+    e=e.replace(/nPr\(([^,]+),([^)]+)\)/g,'dscNpr($1,$2)');
+    e=e.replace(/nCr\(([^,]+),([^)]+)\)/g,'dscNcr($1,$2)');
+    e=e.replace(/floor\(/g,'Math.floor(').replace(/ceil\(/g,'Math.ceil(').replace(/round\(/g,'Math.round(');
+    e=e.replace(/abs\(/g,'Math.abs(').replace(/sqrt\(/g,'Math.sqrt(').replace(/cbrt\(/g,'Math.cbrt(');
+    e=e.replace(/exp\(/g,'Math.exp(').replace(/log\(/g,'Math.log10(').replace(/ln\(/g,'Math.log(');
+    e=e.replace(/mean\(([^)]+)\)/g,function(m,a){var p=a.split(',');return '('+p.join('+')+')/'+p.length;});
+    e=e.replace(/stdev\([^)]+\)/g,function(m){return 'NaN';});
+    if(dscAngleMode==='deg'){
+      e=e.replace(/asin\(/g,'(180/Math.PI)*Math.asin(');
+      e=e.replace(/acos\(/g,'(180/Math.PI)*Math.acos(');
+      e=e.replace(/atan\(/g,'(180/Math.PI)*Math.atan(');
+      e=e.replace(/sin\(/g,'Math.sin(Math.PI/180*(');
+      e=e.replace(/cos\(/g,'Math.cos(Math.PI/180*(');
+      e=e.replace(/tan\(/g,'Math.tan(Math.PI/180*(');
+    } else {
+      e=e.replace(/asin\(/g,'Math.asin(').replace(/acos\(/g,'Math.acos(').replace(/atan\(/g,'Math.atan(');
+      e=e.replace(/sin\(/g,'Math.sin(').replace(/cos\(/g,'Math.cos(').replace(/tan\(/g,'Math.tan(');
+    }
+    return e;
+  }
+
+  function dscFmt(n){
+    if(typeof n!=='number')return String(n);
+    if(isNaN(n))return 'undefined';
+    if(!isFinite(n))return n>0?'\u221E':'-\u221E';
+    if(Math.abs(n)>1e10||(Math.abs(n)<1e-7&&n!==0))return n.toExponential(4);
+    return parseFloat(n.toPrecision(10));
+  }
+
+  function dscLiveEval(){
+    var raw=inp.value.trim();
+    if(!raw){hint.classList.remove('show');hint.textContent='';return;}
+    try{
+      var r=Function('dscFact','dscNpr','dscNcr','return '+dscParse(raw))(dscFact,dscNpr,dscNcr);
+      if(typeof r==='number'){hint.textContent='= '+dscFmt(r);hint.classList.add('show');}
+      else{hint.classList.remove('show');}
+    }catch(e){hint.classList.remove('show');}
+  }
+
+  function dkCalc(){
+    var raw=inp.value.trim();
+    if(!raw)return;
+    try{
+      var r=Function('dscFact','dscNpr','dscNcr','return '+dscParse(raw))(dscFact,dscNpr,dscNcr);
+      var disp=dscFmt(r);
+      if(typeof r==='number')dscAns=r;
+      dscHist.push({expr:raw,val:disp});
+      if(dscHist.length>4)dscHist.shift();
+      dscRenderHist();
+      inp.value='';hint.textContent='';hint.classList.remove('show');
+      dscUndoStack=[];dscRedoStack=[];
+    }catch(e){hint.textContent='Error';hint.classList.add('show');}
+  }
+  window.dkCalc=dkCalc;
+
+  function dscRenderHist(){
+    for(var i=0;i<4;i++){
+      var el=document.getElementById('dsc-r'+i+'l');
+      var ev=document.getElementById('dsc-r'+i+'v');
+      if(i<dscHist.length){el.textContent=dscHist[i].expr;ev.textContent='= '+dscHist[i].val;}
+      else{el.textContent='';ev.textContent='';}
+    }
+  }
+
+  inp.addEventListener('input',dscLiveEval);
+  inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();dkCalc();}});
+
+  document.addEventListener('keydown',function(e){
+    if(document.activeElement===inp)return;
+    if(/^[0-9+\-*\/().%]$/.test(e.key)){inp.focus();dki(e.key);}
+    else if(e.key==='Enter'){dkCalc();}
+    else if(e.key==='Backspace'){dkDel();}
+  });
+})();
+</script>

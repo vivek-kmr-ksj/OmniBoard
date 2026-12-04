@@ -1,0 +1,139 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval'; style-src 'unsafe-inline'; img-src data:; font-src data:; form-action 'none'; base-uri 'none'"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+.ti-outer{display:flex;flex-direction:column;align-items:center;padding:12px;background:#ffffff;font-family:'Share Tech Mono',monospace}
+.ti-zoom-bar{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.ti-zoom-btn{width:40px;height:40px;border-radius:50%;border:2px solid #999;background:#fff;font-size:24px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#333;user-select:none;line-height:1}
+.ti-zoom-btn:active{background:#ddd}
+.ti-calc{background:#111;border-radius:10px;padding:12px 12px 20px;width:100%;max-width:360px;box-shadow:0 8px 40px rgba(0,0,0,0.6);transition:transform 0.2s}
+ 
+/* Status */
+.ti-status{background:#1a1a1a;color:#5bc;font-size:9.5px;letter-spacing:0.8px;padding:5px 8px;border-radius:4px 4px 0 0;display:flex;justify-content:space-between;align-items:center;margin-bottom:0}
+.ti-batt{width:20px;height:11px;border:1.5px solid #4b4;border-radius:2px;display:inline-flex;align-items:center;padding:1px;position:relative}
+.ti-batt::after{content:'';position:absolute;right:-4px;top:3px;width:3px;height:5px;background:#4b4;border-radius:0 2px 2px 0}
+.ti-batt-fill{height:100%;width:72%;background:#4b4;border-radius:1px}
+ 
+/* Screen */
+.ti-screen-wrap{background:#fff;border:2px solid #bbb;margin-bottom:10px;padding:10px 14px 12px;min-height:160px;display:flex;flex-direction:column;justify-content:flex-end}
+.ti-hist{font-size:20px;color:#666;text-align:right;min-height:24px;word-break:break-all;margin-bottom:4px}
+.ti-expr-line{font-size:22px;color:#333;text-align:right;min-height:26px;word-break:break-all;opacity:.75;margin-bottom:6px}
+.ti-result{font-size:52px;color:#000;text-align:right;font-weight:bold;word-break:break-all;line-height:1.1;min-height:58px}
+.ti-result.err{font-size:22px;color:#c00}
+ 
+/* Rows */
+.ti-row{display:grid;gap:4px;margin-bottom:4px}
+.r5{grid-template-columns:repeat(5,1fr)}
+.r-last{grid-template-columns:1fr 1fr 1fr 1fr 2fr}
+ 
+/* Base button */
+.btn{border:none;border-radius:5px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3px 1px;min-height:52px;position:relative;transition:transform .07s,filter .07s;-webkit-tap-highlight-color:transparent;outline:none;font-family:'Share Tech Mono',monospace}
+.btn:active{transform:scale(0.91);filter:brightness(0.78)}
+.t{font-size:8px;position:absolute;top:4px;left:0;right:0;text-align:center;line-height:1;letter-spacing:.3px;pointer-events:none}
+.m{font-size:15px;font-weight:bold;line-height:1;margin-top:5px}
+.s{font-size:8px;margin-top:1px;line-height:1}
+ 
+/* Color schemes */
+.bk{background:#222;color:#fff;box-shadow:0 3px 0 #000,inset 0 1px 0 rgba(255,255,255,.07)}
+.bk .t{color:#4af}
+.bk .s{color:#8d8}
+.bb{background:#2c6ec4;color:#fff;box-shadow:0 3px 0 #0a2e6a}
+.bb .t{color:rgba(255,255,255,.55)}
+.bg{background:#2e8c2e;color:#fff;box-shadow:0 3px 0 #124012}
+.bg .t{color:rgba(255,255,255,.55)}
+.bw{background:#f0f0f0;color:#111;box-shadow:0 3px 0 #888,inset 0 1px 0 #fff;border:1px solid #ccc}
+.bw .t{color:#2a5ebf}
+.bw .s{color:#2e8c2e}
+.bw .m{font-size:14px}
+.bn{background:#3c3c3c;color:#fff;box-shadow:0 3px 0 #000}
+.bn .t{color:#4af;font-size:8px}
+.bn .m{font-size:22px}
+.bo{background:#222;color:#fff;box-shadow:0 3px 0 #000}
+.bo .t{color:#4af}
+.bo .m{font-size:22px}
+.br{background:#b00;color:#fff;box-shadow:0 3px 0 #600}
+.br .m{font-size:14px}
+ 
+/* D-pad section */
+.dpad-section{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:4px;margin-bottom:4px;align-items:start}
+.dpad-cols{display:flex;flex-direction:column;gap:4px}
+.dpad{width:104px;height:104px;position:relative;flex-shrink:0}
+.dc{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:36px;height:36px;background:#3a3a3a;border-radius:50%;z-index:2;border:3px solid #111}
+.db{position:absolute;background:#2e2e2e;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#bbb;font-size:12px;-webkit-tap-highlight-color:transparent}
+.db:active{background:#4a4a4a}
+.du{top:0;left:50%;transform:translateX(-50%);width:34px;height:34px;border-radius:4px 4px 0 0}
+.dd{bottom:0;left:50%;transform:translateX(-50%);width:34px;height:34px;border-radius:0 0 4px 4px}
+.dl{left:0;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:4px 0 0 4px}
+.dr{right:0;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:0 4px 4px 0}
+ 
+@media(max-width:360px){
+  .btn,.db{min-height:44px}
+  .bn .m{font-size:18px}
+  .bo .m{font-size:18px}
+  .ti-result{font-size:36px}
+  .ti-hist{font-size:14px}
+  .ti-expr-line{font-size:16px}
+  .dpad{width:88px;height:88px}
+  .dc{width:30px;height:30px}
+  .du,.dd,.dl,.dr{width:28px;height:28px}
+}</style><div class="ti-outer"><div class="ti-zoom-bar">
+<button class="ti-zoom-btn" onclick="tiZ(-0.1)">−</button>
+<span style="font-size:13px;color:#555;font-family:sans-serif">Zoom</span>
+<button class="ti-zoom-btn" onclick="tiZ(0.1)">+</button></div><div class="ti-calc" id="tiBody"><div style="display:flex;justify-content:space-between;align-items:center;padding:6px 4px 10px;">
+<span style="font-family:'Share Tech Mono',monospace;color:#5bc;font-size:11px;letter-spacing:2px;text-transform:uppercase;opacity:0.7">Texas Instruments</span>
+<span style="font-family:'Share Tech Mono',monospace;color:#fff;font-size:17px;font-weight:bold;letter-spacing:1.5px;">TI-84 Plus CE</span></div><div class="ti-status">
+<span>NORMAL   FLOAT   AUTO   REAL   RADIAN   MP</span>
+<span style="display:flex;align-items:center;gap:4px">
+<span class="ti-batt"><span class="ti-batt-fill"></span></span>
+</span></div><div class="ti-screen-wrap"><div class="ti-hist" id="tH"></div><div class="ti-expr-line" id="tE"></div><div class="ti-result" id="tR">0</div></div><div class="ti-row r5">
+<button class="btn bk" onclick="tI('Y=')"><span class="t">statplot f1</span><span class="m" style="font-size:12px">y=</span></button>
+<button class="btn bk" onclick="tI('WINDOW')"><span class="t">tblset f2</span><span class="m" style="font-size:11px">window</span></button>
+<button class="btn bk" onclick="tI('ZOOM')"><span class="t">format f3</span><span class="m" style="font-size:12px">zoom</span></button>
+<button class="btn bk" onclick="tI('TRACE')"><span class="t">calc f4</span><span class="m" style="font-size:12px">trace</span></button>
+<button class="btn bk" onclick="tI('GRAPH')"><span class="t">table f5</span><span class="m" style="font-size:12px">graph</span></button></div><div class="dpad-section"><div class="dpad-cols">
+<button class="btn bb" id="b2nd" onclick="t2()"><span class="t" style="color:rgba(255,255,255,.5)">quit</span><span class="m" style="font-size:14px">2nd</span></button>
+<button class="btn bg" onclick="tI('ALPHA')"><span class="t" style="color:rgba(255,255,255,.5)">A-lock</span><span class="m" style="font-size:12px">alpha</span></button></div><div class="dpad-cols">
+<button class="btn bk" onclick="tI('MODE')"><span class="t">quit</span><span class="m" style="font-size:12px">mode</span></button>
+<button class="btn bk" onclick="tI('XT')"><span class="t">link ▣</span><span class="m" style="font-size:10px">X,T,θ,n</span></button></div><div class="dpad-cols">
+<button class="btn bk" onclick="tDel()"><span class="t">ins</span><span class="m" style="font-size:13px">del</span></button>
+<button class="btn bk" onclick="tI('STAT')"><span class="t">list</span><span class="m" style="font-size:13px">stat</span></button></div><div style="display:flex;align-items:center;justify-content:center;padding:4px 0"><div class="dpad">
+<button class="db du" onclick="nH(-1)">▲</button>
+<button class="db dd" onclick="nH(1)">▼</button>
+<button class="db dl">◀</button>
+<button class="db dr">▶</button><div class="dc"></div></div></div></div><div class="ti-row r5">
+<button class="btn bw" onclick="tI('MATH')"><span class="t">test A</span><span class="m">math</span></button>
+<button class="btn bw" onclick="tI('APPS')"><span class="t">angle B</span><span class="m">apps</span></button>
+<button class="btn bw" onclick="tI('PRGM')"><span class="t">draw C</span><span class="m">prgm</span></button>
+<button class="btn bw" onclick="tI('VARS')"><span class="t">distr</span><span class="m">vars</span></button>
+<button class="btn br" onclick="tClr()"><span class="m">clear</span></button></div><div class="ti-row r5">
+<button class="btn bw" onclick="tInv()"><span class="t">matrix D</span><span class="m">x⁻¹</span></button>
+<button class="btn bw" onclick="tTrig('sin')"><span class="t">sin⁻¹ E</span><span class="m">sin</span></button>
+<button class="btn bw" onclick="tTrig('cos')"><span class="t">cos⁻¹ F</span><span class="m">cos</span></button>
+<button class="btn bw" onclick="tTrig('tan')"><span class="t">tan⁻¹ G</span><span class="m">tan</span></button>
+<button class="btn bw" onclick="tPow()"><span class="t">π   H</span><span class="m">^</span></button></div><div class="ti-row r5">
+<button class="btn bw" onclick="tSq()"><span class="t">√   I</span><span class="m">x²</span></button>
+<button class="btn bw" onclick="tA(',')"><span class="t">EE   J</span><span class="m">,</span></button>
+<button class="btn bw" onclick="tA('(')"><span class="t">{   K</span><span class="m">(</span></button>
+<button class="btn bw" onclick="tA(')')"><span class="t">}   L</span><span class="m">)</span></button>
+<button class="btn bo" onclick="tA('÷')"><span class="t">e   M</span><span class="m">÷</span></button></div><div class="ti-row r5">
+<button class="btn bw" onclick="tFn('log')"><span class="t">10ˣ N</span><span class="m">log</span></button>
+<button class="btn bn" onclick="tN('7')"><span class="t">u   O</span><span class="m">7</span></button>
+<button class="btn bn" onclick="tN('8')"><span class="t">v   P</span><span class="m">8</span></button>
+<button class="btn bn" onclick="tN('9')"><span class="t">w   Q</span><span class="m">9</span></button>
+<button class="btn bo" onclick="tA('×')"><span class="t">[   R</span><span class="m">×</span></button></div><div class="ti-row r5">
+<button class="btn bw" onclick="tFn('ln')"><span class="t">eˣ   S</span><span class="m">ln</span></button>
+<button class="btn bn" onclick="tN('4')"><span class="t">L4   T</span><span class="m">4</span></button>
+<button class="btn bn" onclick="tN('5')"><span class="t">L5   U</span><span class="m">5</span></button>
+<button class="btn bn" onclick="tN('6')"><span class="t">L6   V</span><span class="m">6</span></button>
+<button class="btn bo" onclick="tA('−')"><span class="t">]   W</span><span class="m">−</span></button></div><div class="ti-row r5">
+<button class="btn bw" onclick="tAns()"><span class="t">rcl   X</span><span class="m" style="font-size:11px">sto→</span></button>
+<button class="btn bn" onclick="tN('1')"><span class="t">L1   Y</span><span class="m">1</span></button>
+<button class="btn bn" onclick="tN('2')"><span class="t">L2   Z</span><span class="m">2</span></button>
+<button class="btn bn" onclick="tN('3')"><span class="t">L3   θ</span><span class="m">3</span></button>
+<button class="btn bo" onclick="tA('+')"><span class="t">mem   “</span><span class="m">+</span></button></div><div class="ti-row r-last">
+<button class="btn bk" onclick="tClr()"><span class="t" style="color:#4af">off</span><span class="m" style="font-size:12px">on</span></button>
+<button class="btn bn" onclick="tN('0')"><span class="t">catalog ↵</span><span class="m">0</span></button>
+<button class="btn bw" onclick="tDot()"><span class="t">i   :</span><span class="m">.</span></button>
+<button class="btn bw" onclick="tSgn()"><span class="t">ans   ?</span><span class="m" style="font-size:12px">(−)</span></button>
+<button class="btn bk" onclick="tCalc()"><span class="t" style="color:#4af">entry solve</span><span class="m" style="font-size:14px">enter</span></button></div></div></div><script>(function(){var expr='',lastA=0,hist=[],hIdx=-1;var R=document.getElementById('tR'),E=document.getElementById('tE'),H=document.getElementById('tH');var body=document.getElementById('tiBody'),sc=1;window.tiZ=function(d){sc=Math.min(1.6,Math.max(0.55,sc+d));body.style.transform='scale('+sc+')';body.style.transformOrigin='top center'};window.tiDownload=function(){var html=document.documentElement.outerHTML;var blob=new Blob([html],{type:'text/html'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='TI-84-Plus-CE-Calculator.html';document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(a.href)};function fmt(n){if(typeof n!=='number'||isNaN(n))return'ERR';if(!isFinite(n))return n>0?'1E99':'-1E99';var a=Math.abs(n);if(a!==0&&(a>=1e10||a<1e-9))return n.toExponential(6).replace(/\.?0+(e)/,'$1').replace('e+','E').replace(/e-/,'E-').replace(/e(?![+-])/,'E');return parseFloat(n.toPrecision(10)).toString()}
+function upd(){E.textContent=expr||'';if(!expr)R.textContent=fmt(lastA);}
+window.tN=function(d){expr+=d;upd()};window.tA=function(o){expr+=o;upd()};window.tDot=function(){var p=expr.split(/[\+\−\×\÷\^\(,]/);if(p[p.length-1].indexOf('.')<0)expr+='.';upd()};window.tDel=function(){expr=expr.slice(0,-1);upd()};window.tClr=function(){expr='';H.textContent='';R.className='ti-result';R.textContent='0';E.textContent='';lastA=0;hIdx=-1};window.tSgn=function(){if(!expr){expr='−';upd();return}if(expr.slice(-1)==='−'){expr=expr.slice(0,-1);upd();return}expr+='×(−1)';var r=ev(expr);if(r!==null)expr=String(r);upd()};window.tFn=function(f){expr+=f+'(';upd()};window.tTrig=function(f){expr+=f+'(';upd()};window.tSq=function(){if(expr)expr+='^2';upd()};window.tInv=function(){if(expr)expr+='^(−1)';upd()};window.tPow=function(){tA('^')};window.tAns=function(){expr+=String(lastA);upd()};window.nH=function(d){if(!hist.length)return;hIdx=Math.max(0,Math.min(hist.length-1,hIdx+d));expr=hist[hIdx]||'';upd()};window.t2=function(){var b=document.getElementById('b2nd');b.style.background=b.style.background==='rgb(14, 60, 110)'?'#2c6ec4':'rgb(14, 60, 110)'};window.tI=function(n){var o=R.textContent;R.className='ti-result err';R.textContent=n+': N/A';setTimeout(function(){R.className='ti-result';R.textContent=o},800)};function ev(raw){try{var e=raw.replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-').replace(/π/g,String(Math.PI)).replace(/\be\b/g,String(Math.E));e=e.replace(/sin\(/g,'(function(x){return Math.sin(x*Math.PI/180)})(');e=e.replace(/cos\(/g,'(function(x){return Math.cos(x*Math.PI/180)})(');e=e.replace(/tan\(/g,'(function(x){return Math.tan(x*Math.PI/180)})(');e=e.replace(/log\(/g,'Math.log10(');e=e.replace(/ln\(/g,'Math.log(');e=e.replace(/sqrt\(/g,'Math.sqrt(');e=e.replace(/abs\(/g,'Math.abs(');e=e.replace(/\^/g,'**');e=e.replace(/,/g,'');var chk=e.replace(/Math\.\w+/g,'X').replace(/function\(x\)\{[^}]+\}/g,'X').replace(/[0-9\+\-\*\/\.\(\)\s\%eX_]/g,'');if(chk.length>0)return null;var r=Function('"use strict";return ('+e+')')();return typeof r==='number'?r:null}catch(x){return null}}
+window.tCalc=function(){if(!expr.trim())return;var r=ev(expr);if(r===null||isNaN(r)){H.textContent=expr;R.className='ti-result err';R.textContent='ERR: SYNTAX';setTimeout(function(){R.className='ti-result'},1500)}else{H.textContent=expr+' =';lastA=r;hist.unshift(expr);hIdx=-1;expr='';E.textContent='';R.className='ti-result';R.textContent=fmt(r)}};document.addEventListener('keydown',function(e){var k=e.key;if(k>='0'&&k<='9')tN(k);else if(k==='+')tA('+');else if(k==='-')tA('−');else if(k==='*')tA('×');else if(k==='/'){e.preventDefault();tA('÷')}else if(k==='^')tA('^');else if(k==='(')tA('(');else if(k===')')tA(')');else if(k==='.')tDot();else if(k==='Enter')tCalc();else if(k==='Backspace')tDel();else if(k==='Escape')tClr();});upd()})()</script>

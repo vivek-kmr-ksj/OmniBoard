@@ -1,0 +1,671 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval'; style-src 'unsafe-inline'; img-src data:; font-src data:; form-action 'none'; base-uri 'none'"><!DOCTYPE html>
+
+<html lang="en">
+<head>
+
+
+<title>GPA Calculator Suite</title>
+
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0f2444;--navy2:#1a3a6b;--accent:#2563eb;--accent2:#3b82f6;
+  --gold:#f59e0b;--green:#10b981;--red:#ef4444;--orange:#f97316;
+  --bg:#f8faff;--card:#ffffff;--border:#e2e8f5;
+  --text1:#0f2444;--text2:#4a5568;--text3:#94a3b8;
+  --radius:12px;--radius-sm:8px;
+  --shadow:0 2px 16px rgba(15,36,68,0.08);
+  --shadow-lg:0 8px 40px rgba(15,36,68,0.13);
+}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);min-height:100vh;padding:32px 16px;color:var(--text1)}
+.gpa-suite{max-width:920px;margin:0 auto}
+
+/* HEADER */
+.gs-header{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);border-radius:var(--radius) var(--radius) 0 0;padding:32px 36px 28px;position:relative;overflow:hidden}
+.gs-header::before{content:'';position:absolute;top:-60px;right:-60px;width:200px;height:200px;border-radius:50%;background:rgba(37,99,235,0.18)}
+.gs-header::after{content:'';position:absolute;bottom:-40px;left:30%;width:140px;height:140px;border-radius:50%;background:rgba(245,158,11,0.10)}
+.gs-header h1{color:#fff;font-size:26px;font-weight:700;letter-spacing:-0.4px;margin-bottom:6px;position:relative}
+.gs-header p{color:rgba(255,255,255,0.6);font-size:14px;position:relative}
+
+/* TABS */
+.gs-tabs{display:flex;background:var(--navy);border-bottom:1px solid rgba(255,255,255,0.08)}
+.gs-tab{flex:1;padding:0;border:none;background:transparent;cursor:pointer;font-family:'DM Sans',sans-serif;transition:background 0.18s}
+.gs-tab-inner{padding:14px 12px;border-right:1px solid rgba(255,255,255,0.07);text-align:center}
+.gs-tab:last-child .gs-tab-inner{border-right:none}
+.gs-tab .tn{display:block;font-size:10px;font-weight:600;color:rgba(255,255,255,0.35);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:3px}
+.gs-tab .tl{display:block;font-size:13px;font-weight:600;color:rgba(255,255,255,0.55)}
+.gs-tab:hover .tl{color:rgba(255,255,255,0.85)}
+.gs-tab.active{background:rgba(37,99,235,0.22)}
+.gs-tab.active .tn{color:#93c5fd}
+.gs-tab.active .tl{color:#fff}
+
+/* BODY */
+.gs-body{background:var(--card);border-radius:0 0 var(--radius) var(--radius);box-shadow:var(--shadow-lg);padding:32px 36px}
+
+/* SECTION */
+.gs-sec{display:none}
+.gs-sec.vis{display:block}
+.sec-title{font-size:20px;font-weight:700;color:var(--text1);margin-bottom:4px}
+.sec-sub{font-size:13px;color:var(--text2);margin-bottom:22px;line-height:1.6}
+.sec-sub2{font-size:14px;font-weight:700;color:var(--text1);margin-bottom:4px;margin-top:22px}
+
+/* FORMULA BOX */
+.fbox{background:#f0f5ff;border-left:3px solid var(--accent);padding:12px 16px;border-radius:0 var(--radius-sm) var(--radius-sm) 0;font-size:13px;color:var(--navy2);margin-bottom:20px;line-height:1.8}
+
+/* TABLE */
+.twrap{border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin-bottom:14px}
+.twrap table{width:100%;border-collapse:collapse;table-layout:fixed}
+.twrap thead tr{background:#f4f7ff}
+.twrap th{font-size:11px;font-weight:700;color:var(--text3);padding:12px 14px;border-bottom:1px solid var(--border);text-transform:uppercase;letter-spacing:0.06em;text-align:left}
+.twrap td{padding:9px 12px;border-bottom:1px solid #f4f6fc;vertical-align:middle}
+.twrap tbody tr:last-child td{border-bottom:none}
+.twrap tbody tr:hover{background:#fafcff}
+.ni{width:100%;border:none;background:transparent;font-size:13px;color:var(--text1);font-family:'DM Sans',sans-serif;outline:none}
+.ni::placeholder{color:#c0cde0}
+.twrap input[type="number"],.twrap select{border:1px solid var(--border);border-radius:var(--radius-sm);background:#fff;color:var(--text1);font-size:13px;padding:6px 9px;font-family:'DM Sans',sans-serif;width:100%;outline:none;transition:border-color 0.15s,box-shadow 0.15s}
+.twrap input[type="number"]:focus,.twrap select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(37,99,235,0.10)}
+.empt{text-align:center;color:var(--text3);padding:24px;font-size:13px;font-style:italic}
+
+/* BUTTONS */
+.brow{display:flex;gap:10px;margin-bottom:18px;flex-wrap:wrap}
+.btn{border:1px solid var(--border);border-radius:var(--radius-sm);background:#fff;color:var(--text2);font-size:13px;padding:9px 18px;cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:600;transition:all 0.15s}
+.btn:hover{background:#f4f7ff;border-color:#b0c0de}
+.btn:active{transform:scale(0.97)}
+.btn-add{background:#eef4ff;border-color:var(--accent);color:var(--accent)}
+.btn-add:hover{background:#dce9ff}
+.btn-rm{border:1px solid #fde8e8;background:#fff8f8;color:#dc2626;padding:5px 11px;font-size:12px;border-radius:6px;cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:600;transition:all 0.15s}
+.btn-rm:hover{background:#fee2e2;border-color:#fca5a5}
+
+/* METRICS */
+.mgrid{display:grid;gap:12px;margin-bottom:16px}
+.m4{grid-template-columns:repeat(4,1fr)}
+.m3{grid-template-columns:repeat(3,1fr)}
+.m2{grid-template-columns:repeat(2,1fr)}
+.mc{background:#f8faff;border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px}
+.ml{font-size:11px;font-weight:700;color:var(--text3);margin-bottom:6px;text-transform:uppercase;letter-spacing:0.05em}
+.mv{font-size:26px;font-weight:700;color:var(--text1);line-height:1;font-family:'DM Mono',monospace}
+.mv.g{color:var(--green)}
+.mv.w{color:var(--gold)}
+.mv.d{color:var(--red)}
+
+/* BAR */
+.barw{margin-bottom:20px}
+.barh{display:flex;justify-content:space-between;font-size:12px;color:var(--text3);margin-bottom:7px;font-weight:500}
+.barbg{height:10px;background:#edf0f7;border-radius:5px;overflow:hidden}
+.barf{height:100%;border-radius:5px;background:var(--green);transition:width 0.45s cubic-bezier(.4,0,.2,1),background 0.3s;width:0%}
+
+/* LEGEND */
+.legbox{background:#f8faff;border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;margin-bottom:18px}
+.legt{font-size:11px;font-weight:700;color:var(--text3);margin-bottom:12px;text-transform:uppercase;letter-spacing:0.06em}
+.legg{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.legi{text-align:center;padding:7px 4px;background:#fff;border-radius:var(--radius-sm);border:1px solid var(--border)}
+.lgr{font-size:13px;font-weight:700;color:var(--navy)}
+.lpt{font-size:11px;color:var(--text3);margin-top:2px;font-family:'DM Mono',monospace}
+
+/* BANDS */
+.pbands{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.pband{font-size:12px;padding:6px 13px;border-radius:20px;font-weight:600}
+.pba{background:#d1fae5;color:#065f46}
+.pbb{background:#dbeafe;color:#1e40af}
+.pbc{background:#fef3c7;color:#92400e}
+.pbd{background:#fee2e2;color:#991b1b}
+
+/* DIVIDER */
+.divl{border:none;border-top:1px solid var(--border);margin:24px 0}
+
+/* QUICK CONVERT */
+.qrow{display:flex;gap:24px;align-items:flex-end;flex-wrap:wrap;margin-bottom:20px;padding:18px 20px;background:#f8faff;border:1px solid var(--border);border-radius:var(--radius)}
+.plbl{font-size:12px;font-weight:700;color:var(--text2);margin-bottom:6px}
+.pinp{border:1px solid var(--border);border-radius:var(--radius-sm);background:#fff;color:var(--text1);font-size:14px;padding:9px 13px;font-family:'DM Sans',sans-serif;outline:none;transition:border-color 0.15s,box-shadow 0.15s;width:170px}
+.pinp:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(37,99,235,0.10)}
+
+/* PLANNER */
+.tbox{background:#f8faff;border:1px solid var(--border);border-radius:var(--radius);padding:20px 22px;margin-bottom:18px}
+.tbhd{font-size:14px;font-weight:700;color:var(--text1);margin-bottom:16px}
+.tbgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.tinp{border:1px solid var(--border);border-radius:var(--radius-sm);background:#fff;color:var(--text1);font-size:14px;padding:9px 13px;font-family:'DM Sans',sans-serif;width:100%;outline:none;transition:border-color 0.15s,box-shadow 0.15s}
+.tinp:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(37,99,235,0.10)}
+
+/* RESULT CARD */
+.rcard{background:#fff;border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:var(--radius);padding:18px 22px;margin-bottom:18px}
+.rcth{font-size:14px;font-weight:700;color:var(--text1);margin-bottom:16px}
+.nbadge{display:inline-block;font-size:13px;padding:8px 16px;border-radius:var(--radius-sm);font-weight:600;margin-top:10px}
+.nbok{background:#d1fae5;color:#065f46}
+.nbwn{background:#fef3c7;color:#92400e}
+.nbbd{background:#fee2e2;color:#991b1b}
+
+@media(max-width:640px){
+  .gs-body{padding:20px 16px}
+  .gs-header{padding:24px 20px}
+  .m4{grid-template-columns:repeat(2,1fr)}
+  .m3{grid-template-columns:repeat(2,1fr)}
+  .tbgrid{grid-template-columns:1fr}
+  .legg{grid-template-columns:repeat(4,1fr)}
+  .gs-tab .tl{font-size:11px}
+  .mv{font-size:20px}
+  .sec-title{font-size:17px}
+}
+</style>
+</head>
+<body>
+<div class="gpa-suite">
+<div class="gs-header">
+<h1>GPA Calculator Suite</h1>
+<p>Three tools in one — GPA Calculator, CGPA + Percentage, and GPA Planner</p>
+</div>
+<div class="gs-tabs">
+<button class="gs-tab active" onclick="gpaSuite.sw(0)">
+<div class="gs-tab-inner"><span class="tn">Step 1</span><span class="tl">GPA Calculator</span></div>
+</button>
+<button class="gs-tab" onclick="gpaSuite.sw(1)">
+<div class="gs-tab-inner"><span class="tn">Step 2</span><span class="tl">CGPA + Percentage</span></div>
+</button>
+<button class="gs-tab" onclick="gpaSuite.sw(2)">
+<div class="gs-tab-inner"><span class="tn">Step 3</span><span class="tl">GPA Planner</span></div>
+</button>
+</div>
+<div class="gs-body">
+<!-- STEP 1 -->
+<div class="gs-sec vis" id="gpa-sec0">
+<div class="sec-title">GPA Calculator</div>
+<div class="sec-sub">Enter each course name, credit hours, and letter grade. Your semester GPA calculates instantly.</div>
+<div class="twrap">
+<table>
+<thead><tr>
+<th style="width:36%">Course Name</th>
+<th style="width:18%">Credits</th>
+<th style="width:32%">Grade</th>
+<th style="width:14%">Remove</th>
+</tr></thead>
+<tbody id="gpa-body1"></tbody>
+</table>
+</div>
+<div class="brow">
+<button class="btn btn-add" onclick="gpaSuite.r1add()">+ Add Course</button>
+<button class="btn" onclick="gpaSuite.r1clear()">Clear All</button>
+</div>
+<div class="mgrid m4">
+<div class="mc"><div class="ml">Semester GPA</div><div class="mv" id="gpa-v1gpa">—</div></div>
+<div class="mc"><div class="ml">Grade Points</div><div class="mv" id="gpa-v1pts">—</div></div>
+<div class="mc"><div class="ml">Total Credits</div><div class="mv" id="gpa-v1crd">0</div></div>
+<div class="mc"><div class="ml">Courses</div><div class="mv" id="gpa-v1cnt">0</div></div>
+</div>
+<div class="barw">
+<div class="barh"><span>GPA Progress (0.0 – 4.0 Scale)</span><span id="gpa-l1bar"></span></div>
+<div class="barbg"><div class="barf" id="gpa-bar1"></div></div>
+</div>
+<div class="legbox">
+<div class="legt">Grade Point Reference</div>
+<div class="legg">
+<div class="legi"><div class="lgr">A+ / A</div><div class="lpt">4.0</div></div>
+<div class="legi"><div class="lgr">A−</div><div class="lpt">3.7</div></div>
+<div class="legi"><div class="lgr">B+</div><div class="lpt">3.3</div></div>
+<div class="legi"><div class="lgr">B</div><div class="lpt">3.0</div></div>
+<div class="legi"><div class="lgr">B−</div><div class="lpt">2.7</div></div>
+<div class="legi"><div class="lgr">C+</div><div class="lpt">2.3</div></div>
+<div class="legi"><div class="lgr">C</div><div class="lpt">2.0</div></div>
+<div class="legi"><div class="lgr">C−</div><div class="lpt">1.7</div></div>
+<div class="legi"><div class="lgr">D+</div><div class="lpt">1.3</div></div>
+<div class="legi"><div class="lgr">D</div><div class="lpt">1.0</div></div>
+<div class="legi"><div class="lgr">D−</div><div class="lpt">0.7</div></div>
+<div class="legi"><div class="lgr">F</div><div class="lpt">0.0</div></div>
+</div>
+</div>
+</div>
+<!-- STEP 2 -->
+<div class="gs-sec" id="gpa-sec1">
+<div class="sec-title">CGPA + Percentage Calculator</div>
+<div class="sec-sub">Add each semester with credits earned and GPA. Cumulative GPA and percentage are calculated automatically.</div>
+<div class="fbox">
+<strong>CGPA Formula:</strong>  CGPA = Σ (Semester GPA × Credits) ÷ Total Credits<br/>
+<strong>Percentage Formula:</strong>  Percentage = CGPA × 9.5
+      </div>
+<div class="twrap">
+<table>
+<thead><tr>
+<th style="width:30%">Semester</th>
+<th style="width:25%">Credits Earned</th>
+<th style="width:25%">Semester GPA</th>
+<th style="width:20%">Remove</th>
+</tr></thead>
+<tbody id="gpa-body2"></tbody>
+</table>
+</div>
+<div class="brow">
+<button class="btn btn-add" onclick="gpaSuite.r2add()">+ Add Semester</button>
+<button class="btn" onclick="gpaSuite.r2clear()">Clear All</button>
+</div>
+<div class="mgrid m4">
+<div class="mc"><div class="ml">CGPA</div><div class="mv" id="gpa-v2cgpa">—</div></div>
+<div class="mc"><div class="ml">Percentage</div><div class="mv" id="gpa-v2pct">—</div></div>
+<div class="mc"><div class="ml">Total Credits</div><div class="mv" id="gpa-v2crd">0</div></div>
+<div class="mc"><div class="ml">Semesters</div><div class="mv" id="gpa-v2cnt">0</div></div>
+</div>
+<div class="barw">
+<div class="barh"><span>CGPA Progress (0.0 – 4.0)</span><span id="gpa-l2bar"></span></div>
+<div class="barbg"><div class="barf" id="gpa-bar2"></div></div>
+</div>
+<div class="legbox">
+<div class="legt">Percentage Grade Bands</div>
+<div class="pbands">
+<span class="pband pba">A — 90–100% (CGPA 3.6–4.0) Excellent</span>
+<span class="pband pbb">B — 75–89% (CGPA 2.5–3.5) Good</span>
+<span class="pband pbc">C — 60–74% (CGPA 1.7–2.4) Average</span>
+<span class="pband pbd">D — Below 60% (CGPA &lt;1.7) Needs Improvement</span>
+</div>
+</div>
+<hr class="divl"/>
+<div class="sec-sub2">Quick CGPA to Percentage Converter</div>
+<div class="sec-sub">Type any CGPA value between 0 and 4.0 to instantly see the equivalent percentage.</div>
+<div class="qrow">
+<div>
+<div class="plbl">Enter CGPA (0.00 – 4.00)</div>
+<input class="pinp" id="gpa-qinp" max="4" min="0" oninput="gpaSuite.qconv()" placeholder="e.g. 3.25" step="0.01" type="number"/>
+</div>
+<div>
+<div class="plbl">Equivalent Percentage</div>
+<div class="mv" id="gpa-qout" style="font-size:28px;color:var(--accent)">—</div>
+</div>
+<div style="align-self:center">
+<span id="gpa-qband" style="font-size:13px;color:var(--text2);font-weight:600"></span>
+</div>
+</div>
+</div>
+<!-- STEP 3 -->
+<div class="gs-sec" id="gpa-sec2">
+<div class="sec-title">GPA Planner</div>
+<div class="sec-sub">Enter your current academic standing and target CGPA to find out exactly what GPA you need in remaining courses.</div>
+<div class="tbox">
+<div class="tbhd">Your Current Academic Standing</div>
+<div class="tbgrid">
+<div>
+<div class="plbl">Current CGPA</div>
+<input class="tinp" id="gpa-pcu" max="4" min="0" oninput="gpaSuite.pcalc()" placeholder="e.g. 2.80" step="0.01" type="number"/>
+</div>
+<div>
+<div class="plbl">Credits Completed So Far</div>
+<input class="tinp" id="gpa-pcc" min="0" oninput="gpaSuite.pcalc()" placeholder="e.g. 60" step="1" type="number"/>
+</div>
+</div>
+<div class="tbgrid">
+<div>
+<div class="plbl">Target CGPA</div>
+<input class="tinp" id="gpa-ptg" max="4" min="0" oninput="gpaSuite.pcalc()" placeholder="e.g. 3.50" step="0.01" type="number"/>
+</div>
+<div>
+<div class="plbl">Remaining Credits to Complete</div>
+<input class="tinp" id="gpa-prc" min="0" oninput="gpaSuite.pcalc()" placeholder="e.g. 30" step="0.5" type="number"/>
+</div>
+</div>
+</div>
+<div class="rcard" id="gpa-pres" style="display:none">
+<div class="rcth">What You Need to Reach Your Goal</div>
+<div class="mgrid m3">
+<div class="mc"><div class="ml">Required GPA (Remaining)</div><div class="mv" id="gpa-pneed">—</div></div>
+<div class="mc"><div class="ml">Your Target CGPA</div><div class="mv" id="gpa-ptshow">—</div></div>
+<div class="mc"><div class="ml">Gap to Close</div><div class="mv" id="gpa-pgap">—</div></div>
+</div>
+<div id="gpa-pmsg"></div>
+</div>
+<hr class="divl"/>
+<div class="sec-sub2">Planned Upcoming Courses</div>
+<div class="sec-sub">Add courses you plan to take and choose your target grade to see the projected impact on your CGPA.</div>
+<div class="twrap">
+<table>
+<thead><tr>
+<th style="width:36%">Course Name</th>
+<th style="width:18%">Credits</th>
+<th style="width:32%">Target Grade</th>
+<th style="width:14%">Remove</th>
+</tr></thead>
+<tbody id="gpa-body3"></tbody>
+</table>
+</div>
+<div class="brow">
+<button class="btn btn-add" onclick="gpaSuite.r3add()">+ Add Course</button>
+<button class="btn" onclick="gpaSuite.r3clear()">Clear Planned</button>
+</div>
+<div class="mgrid m3">
+<div class="mc"><div class="ml">Projected CGPA</div><div class="mv" id="gpa-v3proj">—</div></div>
+<div class="mc"><div class="ml">Projected Percentage</div><div class="mv" id="gpa-v3pct">—</div></div>
+<div class="mc"><div class="ml">Planned Credits</div><div class="mv" id="gpa-v3crd">0</div></div>
+</div>
+<div class="barw">
+<div class="barh"><span>Projected CGPA (0.0 – 4.0)</span><span id="gpa-l3bar"></span></div>
+<div class="barbg"><div class="barf" id="gpa-bar3"></div></div>
+</div>
+</div>
+</div>
+</div>
+<script>
+window.gpaSuite = (function() {
+  "use strict";
+
+  var GR = {
+    "A+": 4.0, "A": 4.0, "A-": 3.7,
+    "B+": 3.3, "B": 3.0, "B-": 2.7,
+    "C+": 2.3, "C": 2.0, "C-": 1.7,
+    "D+": 1.3, "D": 1.0, "D-": 0.7,
+    "F": 0.0
+  };
+  var GK = Object.keys(GR);
+
+  function gOpts(sel) {
+    var s = "<option value=\"\">-- Select Grade --</option>";
+    for (var i = 0; i < GK.length; i++) {
+      var g = GK[i];
+      var pts = GR[g].toFixed(1);
+      var chosen = (sel === g) ? " selected" : "";
+      s += "<option value=\"" + g + "\"" + chosen + ">" + g + "  (" + pts + " pts)</option>";
+    }
+    return s;
+  }
+
+  function colorCls(v) {
+    return v >= 3.5 ? "g" : v >= 2.5 ? "w" : "d";
+  }
+
+  function el(id) { return document.getElementById(id); }
+
+  function setVal(id, txt, cls) {
+    var e = el(id);
+    if (!e) return;
+    e.textContent = txt;
+    if (cls !== undefined) {
+      e.className = cls ? "mv " + cls : "mv";
+    }
+  }
+
+  function setBar(barId, lblId, gpa) {
+    var bar = el(barId);
+    var lbl = el(lblId);
+    if (!bar) return;
+    if (gpa === null) {
+      bar.style.width = "0%";
+      bar.style.background = "#c0cde0";
+      if (lbl) lbl.textContent = "";
+    } else {
+      bar.style.width = (Math.min(gpa, 4) / 4 * 100).toFixed(1) + "%";
+      bar.style.background = gpa >= 3.5 ? "#10b981" : gpa >= 2.5 ? "#f59e0b" : "#ef4444";
+      if (lbl) lbl.textContent = gpa.toFixed(2) + " / 4.0";
+    }
+  }
+
+  /* ---- STEPPER ---- */
+  function sw(n) {
+    for (var i = 0; i < 3; i++) {
+      var sec = el("gpa-sec" + i);
+      var tabs = document.querySelectorAll(".gs-tab");
+      if (sec) sec.className = i === n ? "gs-sec vis" : "gs-sec";
+      if (tabs[i]) tabs[i].className = i === n ? "gs-tab active" : "gs-tab";
+    }
+  }
+
+  /* ---- STEP 1: GPA ---- */
+  var rows1 = [];
+  var nid1 = 0;
+
+  function r1add(nm, cr, gr) {
+    rows1.push({ id: nid1++, n: nm || "", c: (cr !== undefined ? cr : 3), g: gr || "" });
+    render1();
+  }
+
+  function r1clear() { rows1 = []; nid1 = 0; render1(); }
+
+  function r1remove(id) {
+    rows1 = rows1.filter(function(r) { return r.id !== id; });
+    render1();
+  }
+
+  function r1update(id, field, val) {
+    for (var i = 0; i < rows1.length; i++) {
+      if (rows1[i].id === id) { rows1[i][field] = val; break; }
+    }
+    calc1();
+  }
+
+  function render1() {
+    var tb = el("gpa-body1");
+    if (!tb) return;
+    if (rows1.length === 0) {
+      tb.innerHTML = "<tr><td colspan=\"4\" class=\"empt\">No courses added yet. Click &ldquo;+ Add Course&rdquo; to begin.</td></tr>";
+    } else {
+      var html = "";
+      for (var i = 0; i < rows1.length; i++) {
+        var r = rows1[i];
+        html += "<tr>"
+          + "<td><input class=\"ni\" type=\"text\" placeholder=\"e.g. Mathematics\" value=\"" + r.n.replace(/"/g, "&quot;") + "\" oninput=\"gpaSuite.r1update(" + r.id + ",'n',this.value)\"></td>"
+          + "<td><input type=\"number\" min=\"0.5\" max=\"6\" step=\"0.5\" value=\"" + r.c + "\" oninput=\"gpaSuite.r1update(" + r.id + ",'c',parseFloat(this.value)||0)\"></td>"
+          + "<td><select onchange=\"gpaSuite.r1update(" + r.id + ",'g',this.value)\">" + gOpts(r.g) + "</select></td>"
+          + "<td><button class=\"btn-rm\" onclick=\"gpaSuite.r1remove(" + r.id + ")\">Remove</button></td>"
+          + "</tr>";
+      }
+      tb.innerHTML = html;
+    }
+    calc1();
+  }
+
+  function calc1() {
+    var pts = 0, crd = 0;
+    for (var i = 0; i < rows1.length; i++) {
+      var r = rows1[i];
+      var c = parseFloat(r.c) || 0;
+      if (r.g !== "" && GR[r.g] !== undefined && c > 0) {
+        pts += GR[r.g] * c;
+        crd += c;
+      }
+    }
+    var gpa = crd > 0 ? pts / crd : null;
+    var cls = gpa !== null ? colorCls(gpa) : "";
+    setVal("gpa-v1gpa", gpa !== null ? gpa.toFixed(2) : "\u2014", cls);
+    setVal("gpa-v1pts", crd > 0 ? pts.toFixed(2) : "\u2014");
+    setVal("gpa-v1crd", crd % 1 === 0 ? String(crd) : crd.toFixed(1));
+    setVal("gpa-v1cnt", String(rows1.length));
+    setBar("gpa-bar1", "gpa-l1bar", gpa);
+  }
+
+  /* ---- STEP 2: CGPA ---- */
+  var rows2 = [];
+  var nid2 = 0;
+
+  function r2add(nm, cr, gp) {
+    rows2.push({ id: nid2++, n: nm || ("Semester " + (rows2.length + 1)), c: cr !== undefined ? cr : "", g: gp !== undefined ? gp : "" });
+    render2();
+  }
+
+  function r2clear() { rows2 = []; nid2 = 0; render2(); }
+
+  function r2remove(id) {
+    rows2 = rows2.filter(function(r) { return r.id !== id; });
+    render2();
+  }
+
+  function r2update(id, field, val) {
+    for (var i = 0; i < rows2.length; i++) {
+      if (rows2[i].id === id) { rows2[i][field] = val; break; }
+    }
+    calc2();
+  }
+
+  function render2() {
+    var tb = el("gpa-body2");
+    if (!tb) return;
+    if (rows2.length === 0) {
+      tb.innerHTML = "<tr><td colspan=\"4\" class=\"empt\">No semesters added yet. Click &ldquo;+ Add Semester&rdquo; to begin.</td></tr>";
+    } else {
+      var html = "";
+      for (var i = 0; i < rows2.length; i++) {
+        var r = rows2[i];
+        html += "<tr>"
+          + "<td><input class=\"ni\" type=\"text\" placeholder=\"e.g. Semester 1\" value=\"" + r.n.replace(/"/g, "&quot;") + "\" oninput=\"gpaSuite.r2update(" + r.id + ",'n',this.value)\"></td>"
+          + "<td><input type=\"number\" min=\"0\" step=\"0.5\" placeholder=\"Credits\" value=\"" + r.c + "\" oninput=\"gpaSuite.r2update(" + r.id + ",'c',parseFloat(this.value)||0)\"></td>"
+          + "<td><input type=\"number\" min=\"0\" max=\"4\" step=\"0.01\" placeholder=\"0.00 - 4.00\" value=\"" + r.g + "\" oninput=\"gpaSuite.r2update(" + r.id + ",'g',parseFloat(this.value)||0)\"></td>"
+          + "<td><button class=\"btn-rm\" onclick=\"gpaSuite.r2remove(" + r.id + ")\">Remove</button></td>"
+          + "</tr>";
+      }
+      tb.innerHTML = html;
+    }
+    calc2();
+  }
+
+  function calc2() {
+    var wt = 0, crd = 0;
+    for (var i = 0; i < rows2.length; i++) {
+      var r = rows2[i];
+      var c = parseFloat(r.c) || 0;
+      var g = parseFloat(r.g);
+      if (!isNaN(g) && c > 0) { wt += g * c; crd += c; }
+    }
+    var cgpa = crd > 0 ? wt / crd : null;
+    var pct = cgpa !== null ? cgpa * 9.5 : null;
+    var cls = cgpa !== null ? colorCls(cgpa) : "";
+    setVal("gpa-v2cgpa", cgpa !== null ? cgpa.toFixed(2) : "\u2014", cls);
+    setVal("gpa-v2pct", pct !== null ? pct.toFixed(2) + "%" : "\u2014");
+    setVal("gpa-v2crd", crd % 1 === 0 ? String(crd) : crd.toFixed(1));
+    setVal("gpa-v2cnt", String(rows2.length));
+    setBar("gpa-bar2", "gpa-l2bar", cgpa);
+  }
+
+  function qconv() {
+    var inp = el("gpa-qinp");
+    if (!inp) return;
+    var v = parseFloat(inp.value);
+    var qout = el("gpa-qout");
+    var qb = el("gpa-qband");
+    if (isNaN(v) || v < 0 || v > 4) {
+      if (qout) { qout.textContent = "\u2014"; qout.className = "mv"; }
+      if (qb) qb.textContent = "";
+      return;
+    }
+    var pct = (v * 9.5).toFixed(2);
+    if (qout) {
+      qout.textContent = pct + "%";
+      qout.className = "mv " + colorCls(v);
+      qout.style.fontSize = "28px";
+    }
+    var band = v >= 3.6 ? "A - Excellent" : v >= 2.5 ? "B - Good" : v >= 1.7 ? "C - Average" : "D - Needs Improvement";
+    if (qb) qb.textContent = band;
+  }
+
+  /* ---- STEP 3: PLANNER ---- */
+  function pcalc() {
+    var cu = parseFloat((el("gpa-pcu") || {}).value);
+    var cc = parseFloat((el("gpa-pcc") || {}).value);
+    var tg = parseFloat((el("gpa-ptg") || {}).value);
+    var rc = parseFloat((el("gpa-prc") || {}).value);
+    var pres = el("gpa-pres");
+    if (!pres) return;
+    if (isNaN(cu) || isNaN(cc) || isNaN(tg) || isNaN(rc) || rc <= 0) {
+      pres.style.display = "none";
+      calc3();
+      return;
+    }
+    var need = ((tg * (cc + rc)) - (cu * cc)) / rc;
+    var gap = Math.abs(tg - cu).toFixed(2);
+    pres.style.display = "block";
+    setVal("gpa-pneed", need.toFixed(2), colorCls(Math.min(Math.max(need, 0), 4)));
+    setVal("gpa-ptshow", tg.toFixed(2));
+    setVal("gpa-pgap", gap);
+    var pmsg = el("gpa-pmsg");
+    if (pmsg) {
+      if (need > 4.0) {
+        pmsg.innerHTML = "<span class=\"nbadge nbbd\">Not achievable &mdash; required GPA exceeds 4.0. Consider adjusting your target or extending your program.</span>";
+      } else if (need < 0) {
+        pmsg.innerHTML = "<span class=\"nbadge nbok\">You have already exceeded your target CGPA! Keep up the great work.</span>";
+      } else if (need >= 3.5) {
+        pmsg.innerHTML = "<span class=\"nbadge nbwn\">Challenging &mdash; you need a " + need.toFixed(2) + " GPA in remaining courses. Aim high!</span>";
+      } else {
+        pmsg.innerHTML = "<span class=\"nbadge nbok\">Achievable &mdash; maintain a " + need.toFixed(2) + " GPA in your remaining " + rc + " credits.</span>";
+      }
+    }
+    calc3();
+  }
+
+  var rows3 = [];
+  var nid3 = 0;
+
+  function r3add(nm, cr, gr) {
+    rows3.push({ id: nid3++, n: nm || "", c: (cr !== undefined ? cr : 3), g: gr || "" });
+    render3();
+  }
+
+  function r3clear() { rows3 = []; nid3 = 0; render3(); }
+
+  function r3remove(id) {
+    rows3 = rows3.filter(function(r) { return r.id !== id; });
+    render3();
+  }
+
+  function r3update(id, field, val) {
+    for (var i = 0; i < rows3.length; i++) {
+      if (rows3[i].id === id) { rows3[i][field] = val; break; }
+    }
+    calc3();
+  }
+
+  function render3() {
+    var tb = el("gpa-body3");
+    if (!tb) return;
+    if (rows3.length === 0) {
+      tb.innerHTML = "<tr><td colspan=\"4\" class=\"empt\">No planned courses yet. Click &ldquo;+ Add Course&rdquo; to begin.</td></tr>";
+    } else {
+      var html = "";
+      for (var i = 0; i < rows3.length; i++) {
+        var r = rows3[i];
+        html += "<tr>"
+          + "<td><input class=\"ni\" type=\"text\" placeholder=\"e.g. Physics\" value=\"" + r.n.replace(/"/g, "&quot;") + "\" oninput=\"gpaSuite.r3update(" + r.id + ",'n',this.value)\"></td>"
+          + "<td><input type=\"number\" min=\"0.5\" max=\"6\" step=\"0.5\" value=\"" + r.c + "\" oninput=\"gpaSuite.r3update(" + r.id + ",'c',parseFloat(this.value)||0)\"></td>"
+          + "<td><select onchange=\"gpaSuite.r3update(" + r.id + ",'g',this.value)\">" + gOpts(r.g) + "</select></td>"
+          + "<td><button class=\"btn-rm\" onclick=\"gpaSuite.r3remove(" + r.id + ")\">Remove</button></td>"
+          + "</tr>";
+      }
+      tb.innerHTML = html;
+    }
+    calc3();
+  }
+
+  function calc3() {
+    var cu = parseFloat((el("gpa-pcu") || {}).value) || 0;
+    var cc = parseFloat((el("gpa-pcc") || {}).value) || 0;
+    var planPts = 0, planCrd = 0;
+    for (var i = 0; i < rows3.length; i++) {
+      var r = rows3[i];
+      var c = parseFloat(r.c) || 0;
+      if (r.g !== "" && GR[r.g] !== undefined && c > 0) {
+        planPts += GR[r.g] * c;
+        planCrd += c;
+      }
+    }
+    setVal("gpa-v3crd", planCrd % 1 === 0 ? String(planCrd) : planCrd.toFixed(1));
+    if (planCrd === 0) {
+      setVal("gpa-v3proj", "\u2014");
+      setVal("gpa-v3pct", "\u2014");
+      setBar("gpa-bar3", "gpa-l3bar", null);
+      return;
+    }
+    var existPts = cu * cc;
+    var totCrd = cc + planCrd;
+    var proj = (existPts + planPts) / totCrd;
+    var projPct = proj * 9.5;
+    setVal("gpa-v3proj", proj.toFixed(2), colorCls(proj));
+    setVal("gpa-v3pct", projPct.toFixed(2) + "%");
+    setBar("gpa-bar3", "gpa-l3bar", proj);
+  }
+
+  /* ---- INIT ---- */
+  r1add("", 3, "");
+  r2add("Semester 1", "", "");
+  r3add("", 3, "");
+
+  return {
+    sw: sw,
+    r1add: r1add, r1clear: r1clear, r1remove: r1remove, r1update: r1update,
+    r2add: r2add, r2clear: r2clear, r2remove: r2remove, r2update: r2update,
+    qconv: qconv,
+    pcalc: pcalc,
+    r3add: r3add, r3clear: r3clear, r3remove: r3remove, r3update: r3update
+  };
+})();
+</script>
+</body>
+</html>

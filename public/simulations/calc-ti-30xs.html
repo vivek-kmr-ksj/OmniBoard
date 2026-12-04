@@ -1,0 +1,707 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval'; style-src 'unsafe-inline'; img-src data:; font-src data:; form-action 'none'; base-uri 'none'"><!DOCTYPE html>
+
+<html lang="en">
+<head>
+
+
+<title>TI-30XS MultiView Calculator Online</title>
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #ffffff;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Poppins', sans-serif;
+    padding: 36px 16px 60px;
+  }
+
+  .calc-page-wrapper {
+    width: 100%;
+    max-width: 480px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    margin: 0 auto;
+  }
+
+  /* Title */
+  .calc-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.55rem;
+    font-weight: 900;
+    color: #1a2a4a;
+    text-align: center;
+    letter-spacing: 0.5px;
+    line-height: 1.3;
+  }
+  .calc-title span { color: #1565C0; }
+
+  /* Size controls */
+  .size-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .size-btn {
+    width: 34px; height: 34px;
+    border-radius: 8px;
+    border: 2px solid #1565C0;
+    background: #fff;
+    color: #1565C0;
+    font-size: 1.2rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.15s;
+    box-shadow: 0 2px 8px rgba(21,101,192,0.15);
+  }
+  .size-btn:hover { background: #1565C0; color: #fff; }
+  .size-btn:active { transform: scale(0.93); }
+  .size-label {
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.85rem;
+    color: #1565C0;
+    font-weight: 600;
+    min-width: 76px;
+    text-align: center;
+  }
+
+  /* ===== CALCULATOR SHELL ===== */
+  .calculator {
+    width: 100%;
+    background: linear-gradient(170deg, #1565C0 0%, #0D47A1 55%, #0a3880 100%);
+    border-radius: 26px;
+    padding: 22px 18px 26px;
+    box-shadow:
+      0 0 0 3px rgba(21,101,192,0.18),
+      0 10px 40px rgba(13,71,161,0.35),
+      0 30px 70px rgba(0,0,0,0.18),
+      inset 0 2px 0 rgba(255,255,255,0.12);
+  }
+
+  /* Brand header */
+  .calc-brand {
+    text-align: center;
+    margin-bottom: 16px;
+  }
+  .calc-brand .ti-brand {
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.65rem;
+    color: rgba(255,255,255,0.7);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+  .calc-brand .ti-model {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 900;
+    color: #ffffff;
+    letter-spacing: 3px;
+    line-height: 1.1;
+  }
+  .calc-brand .ti-sub {
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.6rem;
+    color: #90CAF9;
+    letter-spacing: 4px;
+    font-weight: 600;
+    margin-top: 2px;
+  }
+
+  /* ===== DISPLAY ===== */
+  .display-wrapper {
+    background: linear-gradient(180deg, #c8dba0 0%, #b8cc88 100%);
+    border-radius: 10px;
+    padding: 12px 14px 10px;
+    margin-bottom: 18px;
+    box-shadow:
+      inset 0 4px 12px rgba(0,0,0,0.28),
+      inset 0 1px 3px rgba(0,0,0,0.15),
+      0 2px 6px rgba(0,0,0,0.25);
+    min-height: 84px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+  }
+  .display-wrapper::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: rgba(255,255,255,0.35);
+    border-radius: 10px 10px 0 0;
+  }
+  .display-secondary {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.78rem;
+    color: #2d4a10;
+    text-align: right;
+    min-height: 16px;
+    opacity: 0.75;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .display-primary {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 1.9rem;
+    color: #162800;
+    text-align: right;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    min-height: 44px;
+  }
+  .display-cursor {
+    display: inline-block;
+    width: 2px; height: 1.6rem;
+    background: #162800;
+    margin-left: 2px;
+    animation: blink 1s infinite;
+    vertical-align: middle;
+  }
+  @keyframes blink { 0%,49%{opacity:1} 50%,100%{opacity:0} }
+
+  /* ===== BUTTON ROWS ===== */
+  .arrow-row {
+    display: grid;
+    grid-template-columns: repeat(5,1fr);
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+  .arrow-center {
+    grid-column: 4 / span 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 5px;
+  }
+  .btn-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+  }
+
+  /* ===== BASE BUTTON ===== */
+  .btn {
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 3px 7px;
+    transition: transform 0.07s, filter 0.07s;
+    user-select: none;
+    min-height: 50px;
+    outline: none;
+  }
+  .btn:active { transform: scale(0.91) translateY(2px); filter: brightness(0.88); }
+
+  .btn .top-label {
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.48rem;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 2px;
+    letter-spacing: 0.2px;
+  }
+  .btn .main-label {
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    line-height: 1.15;
+    text-align: center;
+  }
+  .btn .sub-label {
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.46rem;
+    font-weight: 600;
+    margin-top: 1px;
+    text-align: center;
+  }
+
+  /* Light gray — function keys */
+  .btn-gray {
+    background: #ECEFF1;
+    box-shadow: 0 4px 0 #78909C, 0 5px 10px rgba(0,0,0,0.22);
+    border: 1.5px solid #B0BEC5;
+  }
+  .btn-gray .top-label  { color: #1565C0; }
+  .btn-gray .main-label { color: #0D1B2A; font-weight: 700; }
+  .btn-gray .sub-label  { color: #37474F; }
+  .btn-gray:hover { background: #F5F7FA; }
+  .btn-gray:active { box-shadow: 0 1px 0 #78909C; }
+
+  /* Blue operators */
+  .btn-blue {
+    background: linear-gradient(180deg, #42A5F5 0%, #1976D2 100%);
+    box-shadow: 0 4px 0 #0D47A1, 0 5px 10px rgba(0,0,0,0.3);
+    border: 1px solid #1565C0;
+  }
+  .btn-blue .main-label { color: #ffffff; font-size: 1.05rem; font-weight: 800; }
+  .btn-blue:hover { background: linear-gradient(180deg, #64B5F6 0%, #2196F3 100%); }
+  .btn-blue:active { box-shadow: 0 1px 0 #0D47A1; }
+
+  /* 2nd — green */
+  .btn-2nd {
+    background: linear-gradient(180deg, #66BB6A 0%, #388E3C 100%);
+    box-shadow: 0 4px 0 #1B5E20, 0 5px 10px rgba(0,0,0,0.28);
+    border: 1px solid #2E7D32;
+  }
+  .btn-2nd .main-label { color: #ffffff; font-size: 0.88rem; font-weight: 800; }
+  .btn-2nd:hover { background: linear-gradient(180deg, #81C784 0%, #43A047 100%); }
+  .btn-2nd:active { box-shadow: 0 1px 0 #1B5E20; }
+
+  /* Enter */
+  .btn-enter {
+    background: linear-gradient(180deg, #1E88E5 0%, #1565C0 100%);
+    box-shadow: 0 4px 0 #0D47A1, 0 5px 10px rgba(0,0,0,0.3);
+    border: 1px solid #0D47A1;
+  }
+  .btn-enter .main-label { color: #ffffff; font-size: 0.88rem; font-weight: 800; }
+  .btn-enter:hover { background: linear-gradient(180deg, #42A5F5 0%, #1976D2 100%); }
+  .btn-enter:active { box-shadow: 0 1px 0 #0D47A1; }
+
+  /* Dark navy */
+  .btn-dark {
+    background: linear-gradient(180deg, #455A64 0%, #263238 100%);
+    box-shadow: 0 4px 0 #102027, 0 5px 10px rgba(0,0,0,0.35);
+    border: 1px solid #37474F;
+  }
+  .btn-dark .top-label  { color: #90CAF9; }
+  .btn-dark .main-label { color: #FFFFFF; font-size: 0.78rem; font-weight: 700; }
+  .btn-dark:hover { background: linear-gradient(180deg, #546E7A 0%, #37474F 100%); }
+  .btn-dark:active { box-shadow: 0 1px 0 #102027; }
+
+  /* Arrow keys */
+  .btn-arrow {
+    background: linear-gradient(180deg, #37474F 0%, #263238 100%);
+    box-shadow: 0 3px 0 #102027, 0 4px 7px rgba(0,0,0,0.3);
+    border: 1px solid #455A64;
+    min-height: 38px;
+    border-radius: 7px;
+  }
+  .btn-arrow .main-label { color: #E3F2FD; font-size: 0.88rem; font-weight: 700; }
+  .btn-arrow:active { box-shadow: 0 1px 0 #102027; }
+
+  /* Number buttons */
+  .btn-num {
+    background: #FFFFFF;
+    box-shadow: 0 4px 0 #78909C, 0 5px 10px rgba(0,0,0,0.2);
+    border: 1.5px solid #B0BEC5;
+  }
+  .btn-num .main-label { color: #0A0F1E; font-size: 1.2rem; font-weight: 800; }
+  .btn-num:hover { background: #EBF3FF; border-color: #1565C0; }
+  .btn-num:active { box-shadow: 0 1px 0 #78909C; }
+
+  /* Clear — red */
+  .btn-clear {
+    background: linear-gradient(180deg, #EF5350 0%, #C62828 100%);
+    box-shadow: 0 4px 0 #7f0000, 0 5px 10px rgba(0,0,0,0.3);
+    border: 1px solid #B71C1C;
+  }
+  .btn-clear .main-label { color: #ffffff; font-weight: 800; }
+  .btn-clear:hover { background: linear-gradient(180deg, #F44336 0%, #D32F2F 100%); }
+  .btn-clear:active { box-shadow: 0 1px 0 #7f0000; }
+
+  /* ON/OFF */
+  .btn-on {
+    background: linear-gradient(180deg, #1a3a60 0%, #0f2540 100%);
+    box-shadow: 0 4px 0 #05111e, 0 5px 8px rgba(0,0,0,0.4);
+    border: 1px solid rgba(144,202,249,0.25);
+  }
+  .btn-on .top-label  { color: #EF9A9A; font-size: 0.46rem; }
+  .btn-on .main-label { color: #90CAF9; font-size: 0.75rem; font-weight: 700; }
+  .btn-on:active { box-shadow: 0 1px 0 #05111e; }
+
+  /* Error animation */
+  @keyframes errFlash {
+    0%   { background: linear-gradient(180deg,#EF5350,#C62828); }
+    60%  { background: linear-gradient(180deg,#FFCDD2,#EF9A9A); }
+    100% { background: linear-gradient(180deg,#c8dba0,#b8cc88); }
+  }
+  .display-wrapper.error { animation: errFlash 0.5s ease forwards; }
+
+  .calc-footnote {
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.7rem;
+    color: #90A4AE;
+    text-align: center;
+  }
+
+  @media (max-width: 400px) {
+    .calculator { padding: 16px 12px 20px; }
+    .btn { min-height: 44px; }
+    .btn .main-label { font-size: 0.72rem; }
+    .btn-num .main-label { font-size: 1rem; }
+    .display-primary { font-size: 1.6rem; }
+    .btn-grid, .arrow-row { gap: 5px; }
+  }
+</style>
+</head>
+<body>
+<div class="calc-page-wrapper">
+<h1 class="calc-title"><span>TI‑30XS</span> MultiView™<br/>Calculator Online</h1>
+<div class="size-controls">
+<button class="size-btn" id="sizeDown">−</button>
+<span class="size-label" id="sizeLabel">Size: 100%</span>
+<button class="size-btn" id="sizeUp">+</button>
+</div>
+<div class="calculator" id="calculator">
+<div class="calc-brand">
+<div class="ti-brand">Texas Instruments</div>
+<div class="ti-model">TI‑30XS</div>
+<div class="ti-sub">MultiView™</div>
+</div>
+<div class="display-wrapper" id="displayWrapper">
+<div class="display-secondary" id="displaySecondary"> </div>
+<div class="display-primary">
+<span id="displayValue">0</span><span class="display-cursor"></span>
+</div>
+</div>
+<!-- Arrow row -->
+<div class="arrow-row">
+<button class="btn btn-2nd" onclick="toggle2nd()">
+<span class="main-label">2nd</span>
+</button>
+<button class="btn btn-dark" onclick="inputMode()">
+<span class="top-label">quit</span>
+<span class="main-label">mode</span>
+</button>
+<button class="btn btn-dark" onclick="insertDelete()">
+<span class="top-label">insert</span>
+<span class="main-label">delete</span>
+</button>
+<div class="arrow-center">
+<button class="btn btn-arrow" onclick="arrowUp()" style="grid-column:1/3;border-radius:7px 7px 2px 2px;">
+<span class="main-label">▲</span>
+</button>
+<button class="btn btn-arrow" onclick="arrowLeft()" style="border-radius:2px 0 0 7px;">
+<span class="main-label">◀</span>
+</button>
+<button class="btn btn-arrow" onclick="arrowRight()" style="border-radius:0 2px 7px 0;">
+<span class="main-label">▶</span>
+</button>
+</div>
+</div>
+<!-- Main grid -->
+<div class="btn-grid">
+<button class="btn btn-gray" onclick="calcFn('log')">
+<span class="top-label">10ˣ</span>
+<span class="main-label">log</span>
+</button>
+<button class="btn btn-gray" onclick="calcFn('angle')" style="grid-column:span 2;">
+<span class="top-label">angle</span>
+<span class="main-label">prb</span>
+</button>
+<button class="btn btn-gray" onclick="toggleStat()" style="grid-column:span 2;">
+<span class="top-label">stat</span>
+<span class="main-label">data</span>
+</button>
+<button class="btn btn-gray" onclick="calcFn('ln')">
+<span class="top-label">eˣ</span>
+<span class="main-label">ln</span>
+</button>
+<button class="btn btn-gray" onclick="inputFrac()">
+<span class="top-label">U</span>
+<span class="main-label">n/d</span>
+</button>
+<button class="btn btn-gray" onclick="sciNotation()">
+<span class="top-label">1↔U/d</span>
+<span class="main-label">×10ⁿ</span>
+</button>
+<button class="btn btn-gray" onclick="calcFn('table')">
+<span class="top-label">f↔d</span>
+<span class="main-label">table</span>
+</button>
+<button class="btn btn-clear" onclick="clearEntry()">
+<span class="main-label">clear</span>
+</button>
+<button class="btn btn-gray" onclick="inputConst('π')">
+<span class="top-label">hyp</span>
+<span class="main-label">π</span>
+</button>
+<button class="btn btn-gray" onclick="calcTrig('sin')">
+<span class="top-label">sin⁻¹</span>
+<span class="main-label">sin</span>
+</button>
+<button class="btn btn-gray" onclick="calcTrig('cos')">
+<span class="top-label">cos⁻¹</span>
+<span class="main-label">cos</span>
+</button>
+<button class="btn btn-gray" onclick="calcTrig('tan')">
+<span class="top-label">tan⁻¹</span>
+<span class="main-label">tan</span>
+</button>
+<button class="btn btn-blue" onclick="inputOp('÷')">
+<span class="main-label">÷</span>
+</button>
+<button class="btn btn-gray" onclick="inputOp('^')">
+<span class="top-label">x√y</span>
+<span class="main-label">^</span>
+</button>
+<button class="btn btn-gray" onclick="calcInverse()">
+<span class="main-label">x⁻¹</span>
+</button>
+<button class="btn btn-gray" onclick="inputOp('%')">
+<span class="top-label">►%</span>
+<span class="main-label">%</span>
+</button>
+<button class="btn btn-gray" onclick="inputChar(')')">
+<span class="top-label">◄</span>
+<span class="main-label">)</span>
+</button>
+<button class="btn btn-blue" onclick="inputOp('×')">
+<span class="main-label">×</span>
+</button>
+<button class="btn btn-gray" onclick="calcSquare()">
+<span class="main-label">x²</span>
+</button>
+<button class="btn btn-num" onclick="inputNum('7')"><span class="main-label">7</span></button>
+<button class="btn btn-num" onclick="inputNum('8')"><span class="main-label">8</span></button>
+<button class="btn btn-num" onclick="inputNum('9')"><span class="main-label">9</span></button>
+<button class="btn btn-blue" onclick="inputOp('−')">
+<span class="main-label">−</span>
+</button>
+<button class="btn btn-dark" onclick="clearVar()">
+<span class="top-label">clr var</span>
+<span class="main-label" style="font-size:0.55rem;">x,y,z,t,a,b,c</span>
+</button>
+<button class="btn btn-num" onclick="inputNum('4')"><span class="main-label">4</span></button>
+<button class="btn btn-num" onclick="inputNum('5')"><span class="main-label">5</span></button>
+<button class="btn btn-num" onclick="inputNum('6')"><span class="main-label">6</span></button>
+<button class="btn btn-blue" onclick="inputOp('+')">
+<span class="main-label">+</span>
+</button>
+<button class="btn btn-dark" onclick="recallSto()">
+<span class="top-label">recall</span>
+<span class="main-label">sto→</span>
+</button>
+<button class="btn btn-num" onclick="inputNum('1')"><span class="main-label">1</span></button>
+<button class="btn btn-num" onclick="inputNum('2')"><span class="main-label">2</span></button>
+<button class="btn btn-num" onclick="inputNum('3')"><span class="main-label">3</span></button>
+<button class="btn btn-dark" onclick="backspace()">
+<span class="main-label">⌫</span>
+</button>
+<button class="btn btn-on" onclick="powerOn()">
+<span class="top-label">off</span>
+<span class="main-label">on</span>
+</button>
+<button class="btn btn-num" onclick="inputNum('0')"><span class="main-label">0</span></button>
+<button class="btn btn-num" onclick="inputDot()"><span class="main-label">.</span></button>
+<button class="btn btn-gray" onclick="negateNum()">
+<span class="main-label">(−)</span>
+</button>
+<button class="btn btn-enter" onclick="calculate()">
+<span class="main-label">enter</span>
+</button>
+</div>
+</div>
+<p class="calc-footnote">TI-30XS MultiView™ — Simulated Calculator · For Educational Use</p>
+</div>
+<script>
+let state = {
+  current: '0', previous: '', operator: null,
+  justEvaluated: false, secondMode: false, memory: {}
+};
+const DEG = Math.PI / 180;
+const $val  = () => document.getElementById('displayValue');
+const $sec  = () => document.getElementById('displaySecondary');
+const $wrap = () => document.getElementById('displayWrapper');
+
+function updateDisplay(val, sec) {
+  $val().textContent = val !== undefined ? val : state.current;
+  $sec().textContent = sec !== undefined ? (sec || '\u00a0') : '\u00a0';
+}
+function flashError(msg) {
+  $wrap().classList.add('error');
+  $val().textContent = msg || 'ERROR';
+  setTimeout(() => {
+    $wrap().classList.remove('error');
+    state = { current:'0', previous:'', operator:null, justEvaluated:false, secondMode:false, memory:{} };
+    updateDisplay('0', '\u00a0');
+  }, 1300);
+}
+function inputNum(n) {
+  if (state.justEvaluated) { state.current = n; state.justEvaluated = false; }
+  else state.current = (state.current === '0' && n !== '.') ? n : state.current + n;
+  updateDisplay();
+}
+function inputDot() {
+  if (state.justEvaluated) { state.current = '0.'; state.justEvaluated = false; }
+  else if (!state.current.includes('.')) state.current += '.';
+  updateDisplay();
+}
+function inputOp(op) {
+  if (state.operator && !state.justEvaluated) { doCalc(); if (!state.justEvaluated) return; }
+  state.previous = state.current;
+  state.operator = op;
+  state.justEvaluated = true;
+  updateDisplay(state.current, state.current + ' ' + op);
+}
+function inputChar(ch) {
+  if (state.justEvaluated) { state.current = ch; state.justEvaluated = false; }
+  else state.current += ch;
+  updateDisplay();
+}
+function inputConst(ch) {
+  if (state.justEvaluated || state.current === '0') { state.current = ch; state.justEvaluated = false; }
+  else state.current += ch;
+  updateDisplay();
+}
+function negateNum() {
+  if (state.current.startsWith('-')) state.current = state.current.slice(1);
+  else if (state.current !== '0') state.current = '-' + state.current;
+  updateDisplay();
+}
+function backspace() {
+  state.current = state.current.length > 1 ? state.current.slice(0,-1) : '0';
+  updateDisplay();
+}
+function clearEntry() {
+  state.current='0'; state.previous=''; state.operator=null; state.justEvaluated=false;
+  updateDisplay('0', '\u00a0');
+}
+function clearVar()   { state.memory={}; updateDisplay(state.current,'VAR CLEARED'); setTimeout(()=>updateDisplay(state.current,'\u00a0'),1200); }
+function recallSto()  { updateDisplay(state.current,'STO / RECALL'); setTimeout(()=>updateDisplay(state.current,'\u00a0'),1200); }
+function powerOn()    { clearEntry(); updateDisplay('0','MEMORY CLEARED'); setTimeout(()=>updateDisplay('0','\u00a0'),1400); }
+function inputMode()  { updateDisplay(state.current,'MODE: NORMAL'); setTimeout(()=>updateDisplay(state.current,'\u00a0'),1300); }
+function insertDelete(){ backspace(); }
+function toggleStat() { updateDisplay(state.current,'STAT MODE'); setTimeout(()=>updateDisplay(state.current,'\u00a0'),1300); }
+function arrowUp()    {}
+function arrowLeft()  { backspace(); }
+function arrowRight() {}
+function inputFrac()  { if(!state.current.includes('/')) { state.current+='/'; updateDisplay(); } }
+function sciNotation(){ state.current+='e'; updateDisplay(); }
+function toggle2nd()  {
+  state.secondMode = !state.secondMode;
+  updateDisplay(state.current, state.secondMode ? '[ 2ND MODE ON ]' : '\u00a0');
+}
+function fmt(n) {
+  if (Math.abs(n) >= 1e10 || (Math.abs(n) < 1e-4 && n !== 0))
+    return n.toExponential(6).replace(/\.?0+(e)/,'$1');
+  return parseFloat(n.toPrecision(10)).toString();
+}
+function doCalc() {
+  if (!state.operator) return;
+  let a = parseFloat(state.previous), b = parseFloat(state.current), r;
+  switch(state.operator) {
+    case '+': r = a + b; break;
+    case '−': r = a - b; break;
+    case '×': r = a * b; break;
+    case '÷': if(b===0){flashError('DIVIDE BY 0');return;} r = a/b; break;
+    case '^': r = Math.pow(a,b); break;
+    case '%': r = a*b/100; break;
+    default:  r = b;
+  }
+  if (isNaN(r)||!isFinite(r)) { flashError('ERROR'); return; }
+  state.previous=''; state.operator=null;
+  state.current = fmt(r); state.justEvaluated = true;
+}
+function calculate() {
+  if (state.operator) {
+    let sec = state.previous+' '+state.operator+' '+state.current+' =';
+    doCalc();
+    if (state.justEvaluated) updateDisplay(state.current, sec);
+  } else {
+    let expr = state.current.replace(/π/g,String(Math.PI)).replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-');
+    try {
+      let r = Function('"use strict";return('+expr+')')();
+      if (isNaN(r)||!isFinite(r)) { flashError('SYNTAX ERROR'); return; }
+      updateDisplay(fmt(r), expr+' =');
+      state.current = fmt(r); state.justEvaluated = true;
+    } catch(e) { flashError('SYNTAX ERROR'); }
+  }
+}
+function calcFn(fn) {
+  let n = parseFloat(state.current.replace(/π/g,Math.PI));
+  if (isNaN(n)) { flashError('ERROR'); return; }
+  let r, lbl;
+  if      (fn==='log')   { if(n<=0){flashError('DOMAIN ERR');return;} r=Math.log10(n); lbl='log('+state.current+')'; }
+  else if (fn==='ln')    { if(n<=0){flashError('DOMAIN ERR');return;} r=Math.log(n);   lbl='ln('+state.current+')';  }
+  else if (fn==='table') { updateDisplay(state.current,'TABLE FUNCTION'); setTimeout(()=>updateDisplay(state.current,'\u00a0'),1300); return; }
+  else if (fn==='angle') { updateDisplay(state.current,'ANGLE: DEGREE MODE'); setTimeout(()=>updateDisplay(state.current,'\u00a0'),1300); return; }
+  else { r=n; lbl=fn+'('+state.current+')'; }
+  if (r===undefined||isNaN(r)||!isFinite(r)) { flashError('ERROR'); return; }
+  state.current = fmt(r); state.justEvaluated = true;
+  updateDisplay(state.current, lbl+' =');
+}
+function calcTrig(fn) {
+  let n = parseFloat(state.current.replace(/π/g,Math.PI));
+  if (isNaN(n)) { flashError('ERROR'); return; }
+  let r, lbl;
+  if (state.secondMode) {
+    if (fn==='sin') { r=Math.asin(n)/DEG; lbl='sin⁻¹('+state.current+')'; }
+    if (fn==='cos') { r=Math.acos(n)/DEG; lbl='cos⁻¹('+state.current+')'; }
+    if (fn==='tan') { r=Math.atan(n)/DEG; lbl='tan⁻¹('+state.current+')'; }
+    state.secondMode = false;
+  } else {
+    if (fn==='sin') { r=Math.sin(n*DEG); lbl='sin('+state.current+'°)'; }
+    if (fn==='cos') { r=Math.cos(n*DEG); lbl='cos('+state.current+'°)'; }
+    if (fn==='tan') { r=Math.tan(n*DEG); lbl='tan('+state.current+'°)'; }
+  }
+  if (r===undefined||isNaN(r)||!isFinite(r)) { flashError('DOMAIN ERR'); return; }
+  state.current = fmt(r); state.justEvaluated = true;
+  updateDisplay(state.current, lbl+' =');
+}
+function calcInverse() {
+  let n = parseFloat(state.current);
+  if (n===0) { flashError('DIVIDE BY 0'); return; }
+  state.current = fmt(1/n); state.justEvaluated = true;
+  updateDisplay(state.current, '1/'+n+' =');
+}
+function calcSquare() {
+  let n = parseFloat(state.current);
+  state.current = fmt(n*n); state.justEvaluated = true;
+  updateDisplay(state.current, '('+n+')² =');
+}
+
+document.addEventListener('keydown', e => {
+  if (e.metaKey || e.ctrlKey) return;
+  const k = e.key;
+  if (k>='0'&&k<='9') inputNum(k);
+  else if (k==='.') inputDot();
+  else if (k==='+') inputOp('+');
+  else if (k==='-') inputOp('−');
+  else if (k==='*') inputOp('×');
+  else if (k==='/') { e.preventDefault(); inputOp('÷'); }
+  else if (k==='Enter'||k==='=') calculate();
+  else if (k==='Backspace') backspace();
+  else if (k==='Escape') clearEntry();
+  else if (k==='^') inputOp('^');
+  else if (k==='%') inputOp('%');
+});
+
+let scale = 1.0;
+const calcEl = document.getElementById('calculator');
+document.getElementById('sizeUp').onclick = () => {
+  scale = Math.min(1.4, scale+0.1);
+  calcEl.style.transform = `scale(${scale})`;
+  calcEl.style.transformOrigin = 'top center';
+  document.getElementById('sizeLabel').textContent = `Size: ${Math.round(scale*100)}%`;
+};
+document.getElementById('sizeDown').onclick = () => {
+  scale = Math.max(0.6, scale-0.1);
+  calcEl.style.transform = `scale(${scale})`;
+  calcEl.style.transformOrigin = 'top center';
+  document.getElementById('sizeLabel').textContent = `Size: ${Math.round(scale*100)}%`;
+};
+
+updateDisplay('0', '\u00a0');
+</script>
+</body>
+</html>

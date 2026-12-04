@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 186" fill="none" role="img" aria-labelledby="title desc">
+<title id="title">A series circuit with a voltmeter</title><desc id="desc">The ammeter is in series with a resistor and battery. A voltmeter is connected across the resistor.</desc><defs>
+<pattern id="small" width="13" height="13" patternUnits="userSpaceOnUse"><path d="M13 0H0v13" stroke="#38614c" opacity=".095" stroke-width=".65"/></pattern>
+<pattern id="large" width="65" height="65" patternUnits="userSpaceOnUse"><path d="M65 0H0v65" stroke="#38614c" opacity=".07"/></pattern>
+<pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse"><path d="m-1 1 2-2m-1 6 5-5m-1 6 2-2" stroke="#38614c" opacity=".35" stroke-width=".8"/></pattern></defs>
+<path fill="#dce9dc" d="M0 0h440v186H0z"/><path fill="url(#small)" d="M0 0h440v186H0z"/><path fill="url(#large)" d="M0 0h440v186H0z"/>
+<g stroke="#38614c" opacity=".38" stroke-width=".85"><path d="M16 23h10m-5-5v10m393-5h10m-5-5v10M16 163h10m-5-5v10m393-5h10m-5-5v10"/></g>
+<g stroke="#38614c" stroke-linejoin="round" stroke-linecap="round">
+<g stroke-width="2"><path d="M105 66h51l4-7 6 14 6-14 6 14 6-14 6 14 5-7h70m37 0h31v76H225m-15 0H105V66"/><circle cx="283.5" cy="66" r="18.5" fill="#dce9dc"/><path d="M136 66V33h25m30 0h27v33" stroke-width="1.5"/><circle cx="176" cy="33" r="15" fill="#dce9dc"/><path d="M225 131v22m-5-15v9m-5-16v22m-5-15v9" stroke-width="2.5"/></g>
+<g fill="#38614c" stroke="none" font-family="Georgia,serif" text-anchor="middle"><text x="176" y="39" font-size="17">V</text><text x="283.5" y="73" font-size="21">A</text><text x="176" y="99" font-size="18" font-style="italic">R</text></g><g fill="#38614c"><circle cx="136" cy="66" r="2.9"/><circle cx="218" cy="66" r="2.9"/></g>
+<g stroke="#be835b" stroke-width="1.8"><path d="M333 109V89m-3 5 3-5 3 5M232 133h7m-3.5-3.5v7m-39-3h7"/></g><text x="346" y="105" stroke="none" fill="#be835b" font-family="Georgia,serif" font-size="18" font-style="italic">I</text>
+</g></svg>
