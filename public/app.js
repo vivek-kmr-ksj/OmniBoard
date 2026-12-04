@@ -170,6 +170,7 @@ async function render(){
  case 'simulations':document.title='Omni Physics Lab · OmniBoard';shell.querySelector('#crumb').textContent='Omni Physics Lab';await (await import('./phet-library.js')).mountSimLibrary(region,id,store);break;
  case 'customize':document.title='Customize simulations · OmniBoard';shell.querySelector('#crumb').textContent='Customize simulations';result=await (await import('./simulation-studio.js')).simulationStudio(region,id,store);break;
  case 'anatomy':document.title='Anatomy explorer · OmniBoard';shell.querySelector('#crumb').textContent='Anatomy explorer';result=await (await import('./anatomy.js')).mountAnatomy(region,id,store);break;
+ case 'structures':document.title='Molecular structures · OmniBoard';shell.querySelector('#crumb').textContent='Molecular structures';(await import('./structure-viewer.js')).mountStructures(region);break;
  case 'chemstudio':document.title='Chemistry laboratory · OmniBoard';shell.querySelector('#crumb').textContent='Chemistry laboratory';result=await (await import('./chem-bench.js')).mountChemBench(region,store,id,await listLabs());break;
  case 'labs':{if(id){const experiments=await listLabs();const ex=experiments.find(x=>x.id===id);if(!ex)throw Error('Experiment not found.');await track(ex.title,'labs/'+id,'Experiment');region.innerHTML='<a class="textlink" href="#labs">‹ Experiment library</a>';const c=document.createElement('div');region.append(c);result=await (await import('./labs.js')).mountLab(c,{id,save:store.save,load:store.load});}
  else{

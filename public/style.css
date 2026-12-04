@@ -76,3 +76,5 @@ dialog.reading-pdf{width:min(960px,96vw);max-width:96vw}
  .atlas-grid article,.chem-cards>button{transition:transform .16s ease,box-shadow .16s ease}
  .atlas-grid article:hover,.chem-cards>button:hover{transform:perspective(900px) rotateX(1.5deg) translateY(-2px);box-shadow:0 8px 20px #23453120}
 }
+
+.structure-figure svg { display: block; width: min(100%, 420px); height: 280px; margin: 1rem auto; background: white; border-radius: 8px; }
