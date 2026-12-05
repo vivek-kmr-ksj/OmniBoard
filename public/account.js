@@ -7,8 +7,16 @@ export function auth(mode='login'){
  (register?field('Full name','name','text','','required maxlength="80" autocomplete="name"'):'')+field('Email','email','email','','required autocomplete="email"')+(forgot?'':password(register))+
  (register?'<label class="field">Workspace role<select name="role"><option value="student">Student</option><option value="teacher">Teacher</option></select></label>':'')+
  (!forgot?'<label class="check"><input type="checkbox" name="remember"> Remember me on this device</label>':'')+
- '<button class="primary">'+(register?'Create account':forgot?'Send recovery link':'Sign in')+'</button></form><div class="row section"><button data-mode="'+(register||forgot?'login':'register')+'">'+(register||forgot?'Back to sign in':'Create account')+'</button>'+(!register&&!forgot?'<button data-mode="forgot">Forgot password?</button>':'')+'</div>');
- d.querySelectorAll('[data-mode]').forEach(el=>el.onclick=()=>auth(el.dataset.mode));bindForm(d.querySelector('form'),async b=>{await api(mode,'POST',b);if(forgot){d.close();toast('If the account exists, check your email.');return;}sessionStorage.removeItem('offline-user');location.hash=register?'settings':'overview';location.reload();});
+ '<button class="primary">'+(register?'Create account':forgot?'Send recovery link':'Sign in')+'</button><p data-auth-error role="alert" hidden></p></form><div class="row section"><button data-mode="'+(register||forgot?'login':'register')+'">'+(register||forgot?'Back to sign in':'Create account')+'</button>'+(!register&&!forgot?'<button data-mode="forgot">Forgot password?</button>':'')+'</div>');
+ d.querySelectorAll('[data-mode]').forEach(el=>el.onclick=()=>auth(el.dataset.mode));bindForm(d.querySelector('form'),async b=>{
+  const error=d.querySelector('[data-auth-error]');error.hidden=true;
+  try{await api(mode,'POST',b);}
+  catch(e){
+   const local=['127.0.0.1','localhost'].includes(location.hostname);
+   error.textContent=e instanceof TypeError&&local?'OmniBoard server is offline. Open Start OmniBoard.command on this Mac, then sign in in the window it opens.':e.message;
+   error.hidden=false;return;
+  }
+  if(forgot){d.close();toast('If the account exists, check your email.');return;}sessionStorage.removeItem('offline-user');location.hash=register?'settings':'overview';location.reload();});
 }
 export function accountToken(main,route,token){
  main.innerHTML='<section class="pane"><h2>'+(route==='reset'?'Choose a new password':'Verify email address')+'</h2><form>'+(route==='reset'?password(true):'')+'<button class="primary">Continue</button></form></section>';
