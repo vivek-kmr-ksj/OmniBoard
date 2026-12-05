@@ -13,7 +13,7 @@ for(const type of ['click','auxclick'])document.addEventListener(type,keepNaviga
 const pages=[
  ['overview','Overview','home'],['board','Whiteboard','board'],['labs','Virtual labs','lab'],['models','3D model library','cube'],['math','Mathematics','chart'],['notebooks','My notebooks','book'],['classrooms','Classrooms','class'],['curriculum','Curriculum','layers'],['assistant','AI tutor','tutor'],['progress','Learning progress','activity'],['settings','Settings','settings']
 ];
-const studios=[['math3d','3D graphing','chart'],['geometry','Geometry tools','pencil'],['calculators','Calculators','grid'],['simulations','Omni Physics Lab','activity'],['chemstudio','Chemistry bench','lab'],['anatomy','Anatomy explorer','science']];
+const studios=[['graphing','2D graphing','chart'],['geometry','Geometry tools','pencil'],['calculators','Calculators','grid'],['simulations','Omni Physics Lab','activity'],['chemstudio','Chemistry bench','lab'],['anatomy','Anatomy explorer','science']];
 let user=null,store,cleanup,serial=0,online=true;
 window.addEventListener('unhandledrejection',e=>{toast(e.reason?.message||'This operation could not be completed.');});
 try{({user}=await api('me'));if(user)sessionStorage.setItem('offline-user',JSON.stringify(user));else sessionStorage.removeItem('offline-user');}catch{online=false;user=JSON.parse(sessionStorage.getItem('offline-user')||'null');}
@@ -128,7 +128,7 @@ async function tutor(body){
   entry.innerHTML='<strong>'+esc(question)+'</strong><p class="message">'+esc(r.answer)+'</p>'+(r.route?'<a class="textlink" href="#'+esc(r.route)+'">Open '+esc(r.title)+'</a>':'');history.append(entry);form.reset();
  }
  form.onsubmit=e=>{e.preventDefault();const question=form.querySelector('input').value.trim();if(question)answer(question);};
- for(const prompt of ['How do I pour a liquid?','Where is the AKTU syllabus?','How do I graph a surface?']){
+ for(const prompt of ['How do I pour a liquid?','Where is the AKTU syllabus?','How do I graph a function?']){
   const btn=document.createElement('button');btn.textContent=prompt;btn.onclick=()=>answer(prompt);body.querySelector('[data-prompts]').append(btn);
  }
 }
@@ -162,7 +162,7 @@ async function curriculum(body,id='cbse'){
 }
 async function progress(body){const history=await recent(),notes=await noteList(),labs=[...store.entries('lab-'),...store.entries('chembench-')].filter(([,value])=>value);body.innerHTML='<div class="quickgrid">'+[[notes.length,'Notebooks'],[labs.length,'Saved lab setups'],[history.filter(e=>e.type==='Experiment').length,'Experiments opened']].map(([n,t])=>'<div class="pane"><div class="stats">'+n+'</div><span class="meta">'+t+'</span></div>').join('')+'</div>'+sect('Activity history','<div class="pane">'+(history.map(activityRow).join('')||'<p class="empty">Your saved activity appears here as you work.</p>')+'</div>');}
 async function render(){
- const seq=++serial;if(typeof cleanup==='function'){cleanup();cleanup=null;}closeNav();const hash=location.hash.slice(1)||'overview',[path,query]=hash.split('?'),[page,id]=path.split('/'),label=[...pages,...studios].find(p=>p[0]===page)?.[1]||'Account';
+ const seq=++serial;if(typeof cleanup==='function'){cleanup();cleanup=null;}closeNav();const hash=location.hash.slice(1)||'overview',[path,query]=hash.split('?'),[rawPage,id]=path.split('/'),page=rawPage==='math3d'?'graphing':rawPage,label=[...pages,...studios].find(p=>p[0]===page)?.[1]||'Account';
  shell.querySelectorAll('.navlink').forEach(el=>{el.classList.toggle('active',el.dataset.page===page);if(el.dataset.page===page)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current');});
  shell.querySelector('#crumb').textContent=label;document.title=label+' · OmniBoard';const main=shell.querySelector('main');const region=document.createElement('div');main.replaceChildren(region);window.scrollTo(0,0);const sub=(msg='')=>{region.innerHTML=heading(label,msg);const c=document.createElement('div');region.append(c);return c;};
  let result;
@@ -191,7 +191,7 @@ async function render(){
  const shelf=document.createElement('div');region.append(shelf);const stopModels=result;
  const stopShelf=await (await import('./model-shelf.js')).mountModelShelf(shelf,user);
  result=()=>{stopModels?.();stopShelf?.();};break;}
- case 'math3d':case 'geometry':result=await (await import('./studio-player.js')).mountStudio(region,page,store);break;
+ case 'math3d':case 'graphing':case 'geometry':result=await (await import('./studio-player.js')).mountStudio(region,page,store);break;
  case 'calculators':(await import('./calculators.js')).mountCalculators(region,id);break;
  case 'math':result=await (await import('./math.js')).mountMath(sub('Evaluate expressions and explore their graphs.'));break;
  case 'classrooms':result=await (await import('./classes.js')).classrooms(sub(),user,id);break;

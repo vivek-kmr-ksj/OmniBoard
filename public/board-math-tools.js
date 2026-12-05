@@ -9,7 +9,7 @@ export function boardMathTools(root,store,insertImage){
   dialog.innerHTML='<header><img src="/icon.svg" alt="" width="32" height="32"><strong>OmniBoard Maths</strong><select aria-label="Maths tool"></select><button type="button" data-insert>Insert geometry on board</button><button type="button" data-close>Back to board</button></header>'
   const select=dialog.querySelector('select'),panes=new Map(),cleanups=[]
   let disposed=false
-  const choices=[['geometry','Geometry tools'],['math3d','3D graphing'],['worksheet','Graph and matrix worksheet'],...calculators]
+  const choices=[['geometry','Geometry tools'],['graphing','2D graphing'],['worksheet','Graph and matrix worksheet'],...calculators.filter(([id])=>id!=='graphing')]
   choices.forEach(([id,title])=>select.add(new Option(title,id)))
   const insert=dialog.querySelector('[data-insert]')
   insert.onclick=()=>panes.get('geometry')?.querySelector('iframe')?.contentWindow.postMessage({type:'omniGeometrySnapshot'},'*')
@@ -31,7 +31,7 @@ export function boardMathTools(root,store,insertImage){
     const pane=document.createElement('section')
     panes.set(id,pane);dialog.append(pane)
     try{
-      if(id==='geometry'||id==='math3d'){
+      if(id==='geometry'||id==='graphing'){
         const stop=await mountStudio(pane,id,store)
         if(disposed)stop();else cleanups.push(stop)
       }else if(id==='worksheet')mountMath(pane)

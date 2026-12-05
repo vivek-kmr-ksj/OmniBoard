@@ -82,3 +82,7 @@ dialog.reading-pdf{width:min(960px,96vw);max-width:96vw}
 .omni-builder{display:block;width:100%;max-height:48vh;min-height:180px;background:#eef4f2;border-radius:12px;margin:12px 0;touch-action:none;user-select:none}.omni-builder text{pointer-events:none;font:bold 16px system-ui}.simlib [data-kit] button{touch-action:none;min-width:44px}.simlib [data-kit] button[aria-pressed=true]{outline:2px solid currentColor}
 
 .omni-plot{display:block;width:100%;max-height:280px;margin:12px auto}
+
+.graph-work{display:grid;grid-template-columns:minmax(175px,28%) 1fr;min-height:380px;height:70vh;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:white}
+.graph-work aside{overflow:auto;padding:12px;background:#f6f8f8}.graph-work h2{font-size:1rem;margin:0 0 12px}.graph-work section{position:relative;min-width:0;min-height:0}.graph-work svg{display:block;width:100%;height:100%;touch-action:none;cursor:grab}.graph-work svg text{font:11px system-ui;fill:#465456}.graph-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px;margin-bottom:8px}.graph-row input{width:100%;border-left:4px solid}.graph-row small{grid-column:1/-1;color:#ac3138}.graph-zoom{position:absolute;right:10px;top:10px;display:flex;gap:3px}.studio-expanded .graph-work{flex:1}.graph-work button{min-height:34px}
+@media(max-width:650px){.graph-work{grid-template-columns:1fr;grid-template-rows:minmax(100px,29%) 1fr}}
