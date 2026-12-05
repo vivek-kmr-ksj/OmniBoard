@@ -5,24 +5,26 @@ export async function mountSimLibrary(host,id,store){
  const all=await response.json();host.className='simlib';const q=s=>host.querySelector(s)
  if(id){
   const sim=all.find(s=>s.id===id);if(!sim)throw Error('Unknown simulation.')
+  document.title=sim.title+' · Omni Lab';
+  if(id==='build-a-molecule'&&!location.hash.endsWith('?edition=classic')){
+   (await import('./molecule.js')).mountMoleculeBuilder(host);return
+  }
+  if(quantitativeLabs[id]&&!location.hash.endsWith('?edition=classic')){
+   mountMeasurement(host,sim,quantitativeLabs[id]);return
+  }
   if(sim.format==='Java'){
-   host.innerHTML='<a class="textlink" href="#simulations">‹ Omni Physics Lab</a><h1>'+esc(sim.title)+'</h1><button data-native>Launch on this Mac</button><p role="status"></p><p>Alternatively, open the <strong>Legacy Labs</strong> folder inside OmniBoard and double-click <strong>'+esc(id)+'.command</strong>. The included Java player runs this experiment offline in its own window.</p><small>Simulation by PhET Interactive Simulations, University of Colorado Boulder · '+esc(sim.license)+'</small>'
-   q('[data-native]').onclick=async()=>{const status=q('[role=status]');try{const r=await fetch('/api/desktop-labs',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id})});if(!r.ok){const data=await r.json();throw Error(r.status===500?'The Mac player could not open a window. Use the launcher in Legacy Labs.':data.error||'Use the local launcher below.')}status.textContent='Desktop player started.'}catch(err){status.textContent=err.message||'Use the local launcher below.'}}
+   host.innerHTML='<a class="textlink" href="#simulations">‹ Omni Lab</a><h1>'+esc(sim.title)+'</h1><button data-native>Launch on this Mac</button><p role="status"></p><p>Alternatively, open the <strong>Legacy Labs</strong> folder inside OmniBoard and double-click <strong>'+esc(id)+'.command</strong>. The included Java player runs this experiment offline in its own window.</p><small>Simulation by PhET Interactive Simulations, University of Colorado Boulder · '+esc(sim.license)+'</small>'
+   q('[data-native]').onclick=async()=>{const status=q('[role=status]');try{const r=await fetch('/api/desktop-labs',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id})});if(!r.ok){const data=await r.json();throw Error(r.status===500?'The Mac player could not open a window. Use the launcher in Legacy Labs.':data.error||'Use the local launcher below.')}status.textContent='Omni Lab · Desktop player started.'}catch(err){status.textContent=err.message||'Use the local launcher below.'}}
    return
   }
   const saved=await store.load('phet-options-'+id)||{}
-  host.innerHTML='<a class="textlink" href="#simulations">‹ Omni Physics Lab</a><div class="heading"><h1>'+esc(sim.title)+'</h1></div><div class="sim-options"><label>Sound <select name="sound"><option value="enabled">Enabled</option><option value="muted">Start muted</option><option value="disabled">Disabled</option></select></label><label><input type="checkbox"> First screen only</label><button>Apply and restart</button><button data-save>Save launch settings</button><span role="status"></span></div><button data-standalone>Expand experiment</button><div data-player></div><details class="sim-credits"><summary>Simulation credits</summary><small>Simulation by PhET Interactive Simulations, University of Colorado Boulder, licensed under '+esc(sim.license)+'.</small></details>'
+  host.innerHTML='<a class="textlink" href="#simulations">‹ Omni Lab</a><div class="heading"><h1>'+esc(sim.title)+'</h1></div><div class="sim-options"><label>Sound <select name="sound"><option value="enabled">Enabled</option><option value="muted">Start muted</option><option value="disabled">Disabled</option></select></label><label><input type="checkbox"> First screen only</label><button>Apply and restart</button><button data-save>Save launch settings</button><span role="status"></span></div><button data-standalone>Expand experiment</button><div data-player></div><details class="sim-credits"><summary>Simulation credits</summary><small>Simulation by PhET Interactive Simulations, University of Colorado Boulder, licensed under '+esc(sim.license)+'.</small></details>'
   if(sim.format==='Flash'||sim.original)q('.sim-options').style.display='none'
   if(sim.original)q('.sim-credits small').textContent='OmniBoard classroom adaptation.'
   const sound=q('select'),first=q('[type=checkbox]');sound.value=saved.sound||'enabled';first.checked=saved.first===true
-  let launchVersion=0
-  async function play(){const version=++launchVersion;const options=new URLSearchParams({audio:sound.value,allowLinks:'false'});if(first.checked)options.set('screens','1');const source=sim.format==='Flash'?'/simulations/classic-player.html?sim='+id:'/simulations/'+id+'.html?'+options;q('[data-standalone]').onclick=()=>{const expanded=host.classList.toggle('studio-expanded');q('[data-standalone]').textContent=expanded?'Return to workspace':'Expand experiment';};
-   try{await fetch('/api/me',{method:'HEAD',cache:'no-store'})}catch{
-    if(version===launchVersion){q('[data-player]').replaceChildren();q('[role=status]').textContent='Offline mode. Open the full-screen experiment to start.'}
-    return
-   }
-   if(version!==launchVersion)return
-   const frame=document.createElement('iframe');frame.setAttribute('sandbox','allow-scripts');frame.allowFullscreen=true;frame.title=sim.title;frame.src=source;q('[data-player]').replaceChildren(frame)}
+  function play(){const options=new URLSearchParams({audio:sound.value,allowLinks:'false'});if(first.checked)options.set('screens','1');const source=sim.format==='Flash'?'/simulations/classic-player.html?sim='+id:'/simulations/'+id+'.html?'+options;q('[data-standalone]').onclick=()=>{const expanded=host.classList.toggle('studio-expanded');q('[data-standalone]').textContent=expanded?'Return to workspace':'Expand experiment';};
+   const player=q('[data-player]'),loading=document.createElement('p');loading.setAttribute('role','status');loading.textContent='Omni Lab · Loading '+sim.title+'…';
+   const frame=document.createElement('iframe');frame.addEventListener('load',()=>loading.remove(),{once:true});frame.setAttribute('sandbox','allow-scripts');frame.allowFullscreen=true;frame.title=sim.title;frame.src=source;player.replaceChildren(loading,frame)}
   q('button').onclick=play;q('[data-save]').onclick=async()=>{try{await store.save('phet-options-'+id,{sound:sound.value,first:first.checked});play();q('[role=status]').textContent='Settings saved.'}catch(e){q('[role=status]').textContent=e.message}};play();return
  }
  const input=(group,label)=>'<label><input type="checkbox" data-group="'+group+'" value="'+esc(label)+'">'+esc(label)+'</label>'
@@ -51,4 +53,43 @@ export async function mountSimLibrary(host,id,store){
  for(const b of host.querySelectorAll('[data-tab]'))b.onclick=()=>{host.querySelectorAll('[data-tab]').forEach(t=>t.setAttribute('aria-pressed',String(t===b)));q('.sim-body').classList.toggle('browse',b.dataset.tab==='browse');if(b.dataset.tab==='browse')q('[data-clear]').click();if(b.dataset.tab==='filter')q('details').open=true}
  for(const b of host.querySelectorAll('[data-grid],[data-list]'))b.onclick=()=>{cards.classList.toggle('as-list',b.hasAttribute('data-list'));q('[data-grid]').setAttribute('aria-pressed',String(b===q('[data-grid]')));q('[data-list]').setAttribute('aria-pressed',String(b===q('[data-list]')))}
  render()
+}
+
+const quantitativeLabs = {
+ 'ohms-law': {formula:'I = V / R',inputs:[['Voltage','V',0,12,.1,6],['Resistance','Ω',1,100,1,10]],output:['Current','A'],measure:(v,r)=>v/r},
+ 'resistance-in-a-wire': {formula:'R = ρL / A',inputs:[['Length','m',.1,10,.1,2],['Area','mm²',.1,3,.1,1],['Resistivity','Ω·mm²/m',.01,1,.01,.02]],output:['Resistance','Ω'],measure:(l,a,rho)=>rho*l/a},
+ 'hookes-law': {formula:'F = kx (applied force at equilibrium)',inputs:[['Extension','m',0,.4,.01,.1],['Spring constant','N/m',10,300,1,50]],output:['Applied force','N'],measure:(x,k)=>x*k},
+ 'molarity': {formula:'c = n / V (ideal dissolved solute)',inputs:[['Amount dissolved','mol',0,1,.01,.25],['Solution volume','L',.1,2,.01,1]],output:['Molarity','mol/L'],measure:(n,v)=>n/v},
+ 'pendulum-lab': {formula:'T = 2π√(L / g) (small swings)',inputs:[['Length','m',.1,3,.01,1],['Gravity','m/s²',1,25,.01,9.81]],output:['Period','s'],measure:(l,g)=>2*Math.PI*Math.sqrt(l/g)},
+ 'under-pressure': {formula:'p = ρgh (gauge pressure)',inputs:[['Depth','m',0,10,.1,2],['Fluid density','kg/m³',700,1400,10,1000],['Gravity','m/s²',1,20,.01,9.81]],output:['Pressure','kPa'],measure:(h,rho,g)=>rho*g*h/1000}
+};
+
+function mountMeasurement(host,sim,lab){
+ host.innerHTML='<a href="#simulations">‹ Omni Lab</a><h1>'+esc(sim.title)+'</h1><section class="pane"><p></p><div data-controls></div><h2 data-reading></h2><svg class="omni-plot" viewBox="0 0 400 170" role="img"></svg><div class="row"><button data-record>Record reading</button><button data-reset>Reset</button></div><ol></ol></section><a href="#simulations/'+sim.id+'?edition=classic">Open full reference simulation</a>';
+ const q=s=>host.querySelector(s),controls=q('[data-controls]'),plot=q('svg'),values=lab.inputs.map(input=>input[5]);
+ q('p').textContent=lab.formula;
+ const fmt=n=>Number(n.toPrecision(4)).toString();
+ const fields=lab.inputs.map(([name,unit,min,max,step,initial],i)=>{
+   const label=document.createElement('label');label.className='field';label.append(name+' ('+unit+') ');
+   const reading=document.createElement('output'),range=document.createElement('input');
+   range.type='range';range.min=min;range.max=max;range.step=step;range.value=initial;range.setAttribute('aria-label',name);
+   label.append(reading,range);controls.append(label);
+   range.oninput=()=>{values[i]=range.valueAsNumber;render();};
+   return {range,reading};
+ });
+ function render(){
+   fields.forEach(({reading},i)=>reading.textContent=fmt(values[i]));
+   const [xName,xUnit,min,max]=lab.inputs[0],[yName,yUnit]=lab.output;
+   const result=lab.measure(...values);q('[data-reading]').textContent=yName+' · '+fmt(result)+' '+yUnit;
+   const samples=Array.from({length:65},(_,i)=>lab.measure(min+(max-min)*i/64,...values.slice(1)));
+   const peak=Math.max(...samples,1e-12),y=v=>125-100*v/peak;
+   const points=samples.map((v,i)=>(58+312*i/64)+','+y(v)).join(' ');
+   plot.setAttribute('aria-label',yName+' versus '+xName+'. Current reading '+fmt(result)+' '+yUnit);
+   plot.innerHTML=`<path d="M58 20 V125 H370" fill="none" stroke="currentColor"/><polyline points="${points}" fill="none" stroke="#187b71" stroke-width="3"/><circle cx="${58+(values[0]-min)*312/(max-min)}" cy="${y(result)}" r="5" fill="#bd5525"/><g fill="currentColor" font-size="11"><text x="58" y="14">${yName} (${yUnit})</text><text text-anchor="end" x="54" y="29">${fmt(peak)}</text><text x="58" y="141">${min}</text><text text-anchor="end" x="370" y="141">${max}</text><text text-anchor="middle" x="214" y="158">${xName} (${xUnit})</text></g>`;
+ }
+ q('[data-record]').onclick=()=>{
+   const li=document.createElement('li');li.textContent=lab.inputs.map(([name,unit],i)=>name+' '+fmt(values[i])+' '+unit).join(', ')+' → '+q('[data-reading]').textContent;q('ol').append(li);
+ };
+ q('[data-reset]').onclick=()=>{fields.forEach(({range},i)=>{values[i]=lab.inputs[i][5];range.value=values[i];});q('ol').replaceChildren();render();};
+ render();
 }

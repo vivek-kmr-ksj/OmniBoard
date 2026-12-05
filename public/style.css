@@ -78,3 +78,7 @@ dialog.reading-pdf{width:min(960px,96vw);max-width:96vw}
 }
 
 .structure-figure svg { display: block; width: min(100%, 420px); height: 280px; margin: 1rem auto; background: white; border-radius: 8px; }
+
+.omni-builder{display:block;width:100%;max-height:48vh;min-height:180px;background:#eef4f2;border-radius:12px;margin:12px 0;touch-action:none;user-select:none}.omni-builder text{pointer-events:none;font:bold 16px system-ui}.simlib [data-kit] button{touch-action:none;min-width:44px}.simlib [data-kit] button[aria-pressed=true]{outline:2px solid currentColor}
+
+.omni-plot{display:block;width:100%;max-height:280px;margin:12px auto}
