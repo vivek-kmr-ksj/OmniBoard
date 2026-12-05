@@ -659,6 +659,39 @@ export async function mountBoard(container,{key='board',save,load}) {
   })
   surface.addEventListener('pointerdown',down)
   surface.addEventListener('pointermove',move)
+  if (new URLSearchParams(location.search).has('touch-test')) {
+    const meter = el('output', {class:'ob-touch-test'})
+    meter.textContent = 'Draw one continuous stroke to measure input-to-frame delay.'
+    root.append(meter)
+    let times = [], pendingFrame = 0, activePointer = null
+    surface.addEventListener('pointerdown', event => {
+      cancelAnimationFrame(pendingFrame)
+      pendingFrame = 0
+      activePointer = event.pointerId
+      times = []
+    })
+    surface.addEventListener('pointermove', event => {
+      if (event.pointerId !== activePointer || pendingFrame) return
+      const start = event.timeStamp
+      pendingFrame = requestAnimationFrame(() => {
+        pendingFrame = 0
+        const elapsed = performance.now() - start
+        if (elapsed >= 0 && Number.isFinite(elapsed)) times.push(elapsed)
+      })
+    })
+    function finish(event) {
+      if (event.pointerId !== activePointer) return
+      activePointer = null
+      cancelAnimationFrame(pendingFrame)
+      pendingFrame = 0
+      if (!times.length) return
+      times.sort((a,b) => a-b)
+      const percentile = p => Math.round(times[Math.ceil(p * times.length)-1])
+      meter.textContent = event.pointerType + ' · Median ' + percentile(.5) + ' ms · P95 ' + percentile(.95) + ' ms · ' + times.length + ' frames'
+    }
+    surface.addEventListener('pointerup',finish)
+    surface.addEventListener('pointercancel',finish)
+  }
   surface.addEventListener('pointerup',up)
   surface.addEventListener('pointercancel',up)
   surface.addEventListener('pointerleave',()=>{if(!gesture) effects.replaceChildren()})

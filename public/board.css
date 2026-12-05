@@ -128,3 +128,5 @@
 .ob-math-tools>section{flex:1;min-height:0;overflow:auto}
 .ob-math-tools>section>.heading{display:none}
 .ob-math-tools iframe{display:block;width:100%;height:100%;min-height:0;border:0}
+
+.ob-touch-test{position:absolute;top:8px;left:8px;max-width:65%;background:#fff;color:#172521;padding:5px 8px;border-radius:4px;font:12px system-ui;pointer-events:none}
