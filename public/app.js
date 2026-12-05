@@ -13,7 +13,7 @@ for(const type of ['click','auxclick'])document.addEventListener(type,keepNaviga
 const pages=[
  ['overview','Overview','home'],['board','Whiteboard','board'],['labs','Virtual labs','lab'],['models','3D model library','cube'],['math','Mathematics','chart'],['notebooks','My notebooks','book'],['classrooms','Classrooms','class'],['curriculum','Curriculum','layers'],['assistant','AI tutor','tutor'],['progress','Learning progress','activity'],['settings','Settings','settings']
 ];
-const studios=[['graphing','2D graphing','chart'],['geometry','Geometry tools','pencil'],['calculators','Calculators','grid'],['simulations','Omni Physics Lab','activity'],['chemstudio','Chemistry bench','lab'],['anatomy','Anatomy explorer','science']];
+const studios=[['graphing','2D graphing','chart'],['graph3d','3D graphing','cube'],['geometry','Geometry tools','pencil'],['calculators','Calculators','grid'],['simulations','Omni Physics Lab','activity'],['chemstudio','Chemistry bench','lab'],['anatomy','Anatomy explorer','science']];
 let user=null,store,cleanup,serial=0,online=true;
 window.addEventListener('unhandledrejection',e=>{toast(e.reason?.message||'This operation could not be completed.');});
 try{({user}=await api('me'));if(user)sessionStorage.setItem('offline-user',JSON.stringify(user));else sessionStorage.removeItem('offline-user');}catch{online=false;user=JSON.parse(sessionStorage.getItem('offline-user')||'null');}
@@ -191,7 +191,7 @@ async function render(){
  const shelf=document.createElement('div');region.append(shelf);const stopModels=result;
  const stopShelf=await (await import('./model-shelf.js')).mountModelShelf(shelf,user);
  result=()=>{stopModels?.();stopShelf?.();};break;}
- case 'math3d':case 'graphing':case 'geometry':result=await (await import('./studio-player.js')).mountStudio(region,page,store);break;
+ case 'graph3d':case 'graphing':case 'geometry':result=await (await import('./studio-player.js')).mountStudio(region,page,store);break;
  case 'calculators':(await import('./calculators.js')).mountCalculators(region,id);break;
  case 'math':result=await (await import('./math.js')).mountMath(sub('Evaluate expressions and explore their graphs.'));break;
  case 'classrooms':result=await (await import('./classes.js')).classrooms(sub(),user,id);break;

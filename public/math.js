@@ -6,7 +6,7 @@ const functions = new Map(Object.entries({
 }));
 
 // The parser accepts only this closed arithmetic language. Names are resolved once at parse time.
-export function compileExpression(source) {
+export function compileExpression(source, variables) {
   if (typeof source !== 'string' || source.length > 256) throw Error('Use an expression of up to 256 characters.');
   const pattern = /\s+|(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?|[A-Za-z][A-Za-z0-9]*|[+\-*/^()]/gy;
   const tokens = [];
@@ -36,7 +36,9 @@ export function compileExpression(source) {
     } else if (token === '(') {
       left = expression();
       closing();
-    } else if (token === 'x') {
+    } else if (variables && variables.includes(token)) {
+      left = scope => scope[token];
+    } else if (!variables && token === 'x') {
       left = x => x;
     } else if (functions.has(token)) {
       if (tokens[position++] !== '(') throw Error('Put the function argument in parentheses.');
