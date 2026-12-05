@@ -10,7 +10,7 @@ const button=(key,label)=>'<button type="button" data-action="'+key+'">'+label+'
 const opt=(values,selected)=>values.map(v=>'<option '+(v===selected?'selected':'')+'>'+esc(v)+'</option>').join('')
 const cellArt=()=>'<svg viewBox="0 0 260 154" aria-label="Zinc–copper galvanic cell"><g fill="none" stroke="#cadbe4" stroke-width="3"><path d="M12 84v55h82V84m65 0v55h82V84"/><path d="M40 80V28h73m33 0h64v52"/><circle cx="130" cy="28" r="17"/></g><path d="M14 102h78v35H14zm147 0h78v35h-78z" fill="#61b4cc" opacity=".65"/><path d="M36 62h9v61h-9z" fill="#bec4c7"/><path d="M205 62h9v61h-9z" fill="#d69a6c"/><g fill="#eff7fa" font-size="13" font-family="system-ui"><text x="125" y="33">V</text><text x="49" y="77">Zn</text><text x="213" y="77">Cu</text></g></svg>'
 export async function mountChemBench(region,store,id,experiments){
- const records=()=>store.entries().filter(([k])=>k.startsWith('chembench-')).map(([,v])=>v).filter(v=>v?.id)
+ const records=()=>store.entries('chembench-').map(([,v])=>v).filter(v=>v?.id)
  const go=s=>location.hash='chemstudio/'+s.id
  async function create(module,title,station){const s=newExperiment(module,station||title==='Water boiling'?'Blank bench':title);if(title==='Water boiling'){s.title=title;const cup=vessel('Beaker (100 mL)',48,46);dispense(cup,'water',40);s.items.push(cup)}if(station){s.title=title;s.station=makeStation(station)}await store.save('chembench-'+s.id,s);go(s)}
  region.className='chem-host'

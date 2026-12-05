@@ -568,9 +568,9 @@ export async function mountBoard(container,{key='board',save,load}) {
     if(gesture?.id===e.pointerId&&gesture.o?.kind==='ink'){
       sampleInk(gesture.o,e);frameObject(gesture.o);return
     }
+    if(!gesture){if(tool==='Erase')measureErase(position(e));return}
     const point=position(e),[x,y]=point
     if(gesture?.type==='palm'&&gesture.id===e.pointerId){page().objects=page().objects.flatMap(o=>o.kind==='ink'?eraseInk(o,x,y,eraserSize*2):[o]);redrawSoon();return}
-    if(!gesture){if(tool==='Erase') measureErase(point);return}
     if(gesture.type==='pinch'){
       if(activeTouches.size!==2) return
       const [a,b]=[...activeTouches.values()],dist=Math.hypot(a[0]-b[0],a[1]-b[1])

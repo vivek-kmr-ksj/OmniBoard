@@ -11,10 +11,24 @@ export function workspace(user){
  catch(e){if(e.status===409){const backup='recovered-'+Date.now()+'-'+k;await put(backup,{...r,revision:0,dirty:true});await put(k,{...r,dirty:false});await pull();toast('Conflicting edits saved as a recovery copy in Settings.');}else if(e.status)toast(e.message);}
  }
  const sync=()=>serial(async()=>{await pull();for(const k of rows.keys())await push(k);});
- return {async init(){const keys=await op('readonly',s=>s.getAllKeys());for(const k of keys.filter(x=>x.startsWith(prefix)))rows.set(k.slice(prefix.length),await op('readonly',s=>s.get(k)));if(user)await sync().catch(()=>{});},
+ return {async init(){
+   // All workspace keys begin with the account ID followed by '/'.
+   const range=IDBKeyRange.bound(prefix,prefix.slice(0,-1)+'0',false,true);
+   await op('readonly',store=>{
+     const request=store.openCursor(range);
+     request.onsuccess=()=>{
+       const cursor=request.result;
+       if(!cursor)return;
+       rows.set(cursor.key.slice(prefix.length),cursor.value);
+       cursor.continue();
+     };
+     return request;
+   });
+   if(user)await sync().catch(()=>{});
+ },
  load:async k=>structuredClone(rows.get(k)?.value??null),
  save:(k,value)=>serial(async()=>{await put(k,{value:structuredClone(value),revision:rows.get(k)?.revision||0,dirty:true});}).then(()=>{if(user)serial(()=>push(k)).catch(e=>toast(e.message));}),
- entries:()=>[...rows].map(([k,r])=>[k,structuredClone(r.value)]),sync,
+ entries:(startsWith='')=>[...rows].filter(([key])=>key.startsWith(startsWith)).map(([k,r])=>[k,structuredClone(r.value)]),sync,
  async clear(){await serial(async()=>{for(const k of rows.keys())await op('readwrite',s=>s.delete(prefix+k));rows.clear();});}
  };
 }
