@@ -57,7 +57,7 @@ export function readings(v){
  const excess=water?((v.contents.acid||0)-(v.contents.base||0))*.01/water:0
  const ion=(Math.abs(excess)+Math.hypot(excess,2e-7))/2
  return {total,oil,water,pH:water>1e-8?(excess>=0?-Math.log10(ion):14+Math.log10(ion)):null,
-   salt:water>1e-8?((v.contents.saline||0)*10+(v.saltGrams||0)*1000)/water:null}
+   salt:water>1e-8?((v.contents.saline||0)*10+(v.saltGrams||0)*1000+Math.min(v.contents.acid||0,v.contents.base||0)*.01*58.44)/water:null}
 }
 export function cellVoltage(zinc,copper){
  if(!(zinc>0&&copper>0))throw Error('Ion concentrations must be positive.')

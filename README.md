@@ -50,3 +50,10 @@ Start with .env.example. Set APP_ORIGIN to the exact public HTTPS origin and con
 | Reporting and administration | Activity, saved setup and notebook counts use real records. Teacher roster and marks are available in each classroom. Advanced analytics, institution tenancy, content approval and curriculum authoring remain open. |
 
 The browser smoke test in tests/screens.mjs opens twelve primary routes and checks a mobile dashboard width. For browser tests install Playwright separately or set PLAYWRIGHT_MODULE to its entry module and CHROME_PATH to a Chromium executable. The original technical illustrations and procedural models are produced for this project. Curriculum references link to their respective publishers. This build has not undergone independent accessibility, load, privacy or production acceptance review.
+
+
+## Workspace backups
+
+Run `node tools/backup-workspace.mjs /private/backup/folder/omniboard.sqlite` against the workspace's `DATA_DIR`. Choose a new file each time. The command makes a consistent SQLite backup, checks its integrity, and gives the file owner-only permissions. Store backups on encrypted media outside the served directory.
+
+To rehearse restore, copy a backup into an empty temporary data directory as `workspace.sqlite`. Start a separate local server pointed at that directory and verify accounts and workspace records. Restore a hosted database only through an authorized maintenance window and the host's supported volume or backup workflow.

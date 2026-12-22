@@ -24,7 +24,7 @@ export function teachingTools({stage,surface,button,el,insert,notify,snapshot}){
     }else if(['Screenshot','Writing board'].includes(name)){
       card.classList.add('ob-wide-tool');cleanup=captureTools({name,contents,el,button,insert,close,notify,snapshot})
     }else if(name==='Workspace library'){
-      for(const [label,route] of [['Virtual labs','labs'],['3D models','models'],['Curriculum','curriculum']])contents.append(button(label,()=>{close();location.hash=route}))
+      for(const [label,route] of [['Virtual labs','labs'],['Curriculum','curriculum']])contents.append(button(label,()=>{close();location.hash=route}))
     }else if(['Clock','Timer','Stopwatch'].includes(name)){
       const duration=el('input',{type:'number',value:5,min:0.05,max:1440,step:'any','aria-label':'Minutes'})
       let remaining=300000,elapsed=0,start=null

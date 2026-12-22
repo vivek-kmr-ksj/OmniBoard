@@ -1,0 +1,108 @@
+import sharp from 'sharp';
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtemp,rm,writeFile,readFile} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {once} from 'node:events';
+import {openDB,credential,hash} from '../server/core.js';
+
+test('hosted workspaces require a live session and preserve a 30-day sign-in',async t=>{
+ const dir=await mkdtemp(join(tmpdir(),'omni-hosted-test-'));
+ const file=join(dir,'workspace.sqlite'),password='hosted-sample-password';
+ const fixture=openDB(file);
+ fixture.prepare('INSERT INTO users(id,name,email,password,role) VALUES(?,?,?,?,?)')
+  .run('test-owner','Test Owner','owner@example.org',await credential(password),'admin');
+ fixture.prepare('INSERT INTO users(id,name,email,password,role,verified) VALUES(?,?,?,?,?,1)')
+  .run('test-teacher','Another Teacher','teacher@gmail.com',await credential(password),'teacher');
+ fixture.close();
+ Object.assign(process.env,{DATA_DIR:dir,PORT:'0',HOST:'127.0.0.1',OMNI_REQUIRE_LOGIN:'1'});
+ delete process.env.GMAIL_APP_PASSWORD;
+ const capture=join(dir,'capture-mail');
+ await writeFile(capture,'#!/bin/sh\ncat > "$DATA_DIR/test-email"\n',{mode:0o700});
+ Object.assign(process.env,{SENDMAIL_PATH:capture,APP_ORIGIN:'http://localhost'});
+ const {server}=await import('../server/main.js');
+ if(!server.listening)await once(server,'listening');
+ t.after(async()=>{server.closeAllConnections();await new Promise(resolve=>server.close(resolve));await rm(dir,{recursive:true,force:true});});
+ const base='http://127.0.0.1:'+server.address().port;
+ const request=(path,{method='GET',cookie='',body}={})=>fetch(base+path,{method,redirect:'manual',headers:{cookie,'Content-Type':'application/json'},body:body&&JSON.stringify(body)});
+ for(const action of ['register','login']){
+  const response=await request('/api/'+action,{method:'POST',body:{method:'mobile',phone:'+919000000001',password}});
+  assert.equal(response.status,400);
+ }
+ const direct=await request('/overview');
+ assert.equal(direct.status,302);
+ assert.equal(direct.headers.get('location'),'/#overview');
+ const home=await request('/');
+ assert.equal(home.status,200);
+ assert.match(home.headers.get('permissions-policy'),/geolocation=\(\)/);
+ assert.equal((await request('/privacy.html')).status,200);
+ assert.equal((await request('/app.js')).status,200);
+ assert.equal((await request('/labs.js')).status,401);
+ assert.equal((await request('/api/feedback')).status,401);
+ const login=await request('/api/login',{method:'POST',body:{email:'owner@example.org',password}});
+ assert.equal(login.status,200);
+ assert.equal((await login.json()).user.role,'admin');
+ const setCookie=login.headers.get('set-cookie'),cookie=setCookie.split(';')[0];
+ assert.match(setCookie,/Max-Age=2592000/);
+ assert.equal((await request('/labs.js',{cookie})).status,200);
+ const me=await (await request('/api/me',{cookie})).json();
+ assert.equal(me.user.id,'test-owner');
+ assert.ok(Math.abs(me.sessionExpiresAt-Date.now()-2592000000)<5000);
+ const admin=await (await request('/api/admin',{cookie})).json();
+ assert.ok(admin.users.some(user=>user.email==='owner@example.org'));
+ assert.equal(Object.hasOwn(admin.users[0],'password'),false);
+ assert.equal(Object.hasOwn(admin.users[0],'hasPhoto'),true);
+ const registration={name:'Another Teacher',email:'pending.teacher@gmail.com',password};
+ assert.equal((await request('/api/register',{method:'POST',body:registration})).status,400);
+ const {nonce}=await (await request('/api/signup-challenge')).json();
+ let proof=0;
+ while(!hash(nonce+':'+proof).startsWith('000'))proof++;
+ const teacher=await request('/api/register',{method:'POST',body:{...registration,nonce,proof}});
+ assert.equal(teacher.status,503);
+ assert.equal(teacher.headers.get('set-cookie'),null);
+ assert.equal((await request('/api/register',{method:'POST',body:{...registration,email:'replay@gmail.com',nonce,proof}})).status,400);
+ assert.equal((await request('/api/login',{method:'POST',body:{email:registration.email,password}})).status,401);
+ const verified=await request('/api/login',{method:'POST',body:{email:'teacher@gmail.com',password}});
+ const teacherCookie=verified.headers.get('set-cookie').split(';')[0],account=(await verified.json()).user;
+ const profile=await request('/api/profile',{method:'PUT',cookie:teacherCookie,body:{subject:'Physics'}});
+ assert.equal(profile.status,200);
+ const jpg=await sharp({create:{width:32,height:32,channels:3,background:'#266b64'}}).withMetadata({orientation:1}).jpeg().toBuffer();
+ assert.equal((await request('/api/profile/photo',{method:'PUT',cookie:teacherCookie,body:{jpeg:'/9j/2Q=='}})).status,400);
+ assert.equal((await request('/api/profile/photo',{method:'PUT',cookie:teacherCookie,body:{jpeg:jpg.toString('base64')}})).status,200);
+ assert.equal((await request('/api/admin',{cookie:teacherCookie})).status,403);
+ assert.equal((await request('/api/admin/profile-photo/'+account.id,{cookie:teacherCookie})).status,403);
+ const photo=await request('/api/admin/profile-photo/'+account.id,{cookie});
+ assert.equal(photo.headers.get('content-type'),'image/jpeg');
+ const received=await sharp(Buffer.from(await photo.arrayBuffer())).metadata();
+ assert.equal(received.width,32);
+ assert.equal(received.orientation,undefined);
+ const roster=await (await request('/api/admin',{cookie})).json();
+ assert.equal(roster.users.find(user=>user.id===account.id).profile.subject,'Physics');
+
+ const sorted=await (await request('/api/admin?sort=nameDesc',{cookie})).json();
+ assert.deepEqual(sorted.users.map(row=>row.name),['Test Owner','Another Teacher']);
+ const filtered=await (await request('/api/admin?role=teacher&sort=nameAsc',{cookie})).json();
+ assert.deepEqual(filtered.users.map(row=>row.id),['test-teacher']);
+ const resetRequest=(endpoint,body)=>request('/api/'+endpoint,{method:'POST',body});
+ assert.equal((await resetRequest('forgot',{email:account.email})).status,200);
+ let resetToken;
+ for(let i=0;i<50&&!resetToken;i++){
+  const message=await readFile(join(dir,'test-email'),'utf8').catch(()=>'');
+  resetToken=message.match(/#reset\?token=([A-Za-z0-9_-]+)/)?.[1];
+  if(!resetToken)await new Promise(resolve=>setTimeout(resolve,20));
+ }
+ assert.ok(resetToken);
+ const nextPassword='new-sample-password';
+ assert.equal((await resetRequest('reset',{token:resetToken,password:nextPassword})).status,200);
+ assert.equal((await resetRequest('reset',{token:resetToken,password:nextPassword})).status,400);
+ assert.equal((await (await request('/api/me',{cookie:teacherCookie})).json()).user,null);
+ assert.equal((await resetRequest('login',{email:account.email,password})).status,401);
+ assert.equal((await resetRequest('login',{email:account.email,password:nextPassword})).status,200);
+ const db=openDB(file);
+ db.prepare('UPDATE tokens SET expires=? WHERE hash=?').run(Date.now()-1,hash(cookie.slice(5)));
+ db.close();
+ assert.equal((await (await request('/api/me',{cookie})).json()).user,null);
+ assert.equal((await request('/api/admin',{cookie})).status,401);
+ assert.equal((await request('/labs.js',{cookie})).status,401);
+});

@@ -31,7 +31,15 @@ export function updatePen(group,o,from=0){
     else {const path=svg('path',{d,fill:o.color});if(part)part.replaceWith(path);else group.append(path)}
   }
 }
-export function renderObject(o) {
+export function updateModelNode(group,o) {
+  group.setAttribute('transform',`translate(${o.x} ${o.y}) rotate(${o.angle})`)
+  group.setAttribute('opacity',o.opacity)
+  for(const node of group.children){
+    node.setAttribute('width',o.w)
+    node.setAttribute('height',o.h)
+  }
+}
+export function renderObject(o,liveModel=false) {
   const group = svg('g', { 'data-object':o.id, transform:`translate(${o.x} ${o.y}) rotate(${o.angle})`, opacity:o.opacity })
   if (o.kind === 'ink') {
     const points = o.points
@@ -62,11 +70,32 @@ export function renderObject(o) {
     }
   } else if (o.kind === 'shape') {
     group.append(svg('path',{d:shapePath(o.tool,o.w,o.h),fill:['Line','Arrow','Double arrow'].includes(o.tool)?'none':o.fill,stroke:o.color,'stroke-width':o.width,'stroke-linecap':'round','stroke-linejoin':'round','stroke-dasharray':o.dash==='dashed'?'12 8':(o.dash==='dotted'||o.tool==='Dotted rubber band')?'1 7':undefined}))
+  } else if (o.kind==='model') {
+    group.append(svg('rect',{width:o.w,height:o.h,fill:'#192c37',rx:3}))
+    if(liveModel===true){
+      group.dataset.modelUid=o.modelId
+      group.append(svg('foreignObject',{class:'ob-model-viewer',width:o.w,height:o.h}))
+    }else{
+      group.append(svg('title',{},[o.title]),svg('svg',{width:o.w,height:o.h},[
+        svg('text',{x:12,y:25,fill:'#ffffff','font-family':'sans-serif','font-size':15},['3D model · '+o.title])
+      ]))
+    }
   } else if (o.kind==='image') {
+    if(o.fill&&o.fill!=='none')group.append(svg('rect',{width:o.w,height:o.h,fill:o.fill}))
     group.append(svg('image',{href:o.src,width:o.w,height:o.h,preserveAspectRatio:'none'}))
+    for(const [name,mask,color] of [['fill',o.fillMask,o.geometryFill],['ink',o.inkMask,o.geometryInk]]){
+      if(!mask||!color)continue
+      const key='ob-mask-'+name+'-'+Array.from(o.id,c=>c.codePointAt(0).toString(36)).join('-')
+      group.append(svg('defs',{},[svg('mask',{id:key,x:0,y:0,width:o.w,height:o.h,maskUnits:'userSpaceOnUse','mask-type':'alpha'},[
+        svg('image',{href:mask,width:o.w,height:o.h,preserveAspectRatio:'none'})
+      ])]),svg('rect',{width:o.w,height:o.h,fill:color,mask:'url(#'+key+')','pointer-events':'none'}))
+    }
+    if(o.border)group.append(svg('rect',{width:o.w,height:o.h,fill:'none',stroke:o.color,'stroke-width':o.width,'pointer-events':'none'}))
+
   } else if (o.kind==='text') {
-    const label=svg('text',{fill:o.color,'font-size':o.fontSize,'font-family':o.font,'font-weight':o.bold?'bold':'normal','font-style':o.italic?'italic':'normal','text-decoration':[o.underline?'underline':'',o.strikethrough?'line-through':''].filter(Boolean).join(' ')||undefined,'letter-spacing':o.tracking??0,'text-anchor':o.align==='center'?'middle':o.align==='right'?'end':'start','xml:space':'preserve'})
-    o.value.split('\n').forEach((line,i)=>label.append(svg('tspan',{x:o.align==='center'?o.w/2:o.align==='right'?o.w:0,y:(i+1)*o.fontSize*(o.leading??1.25)},[line])))
+    const stretch=o.stretch??1
+    const label=svg('text',{transform:stretch===1?undefined:`scale(${stretch} 1)`,fill:o.color,'font-size':o.fontSize,'font-family':o.font,'font-weight':o.bold?'bold':'normal','font-style':o.italic?'italic':'normal','text-decoration':[o.underline?'underline':'',o.strikethrough?'line-through':''].filter(Boolean).join(' ')||undefined,'letter-spacing':o.tracking??0,'text-anchor':o.align==='center'?'middle':o.align==='right'?'end':'start','xml:space':'preserve'})
+    o.value.split('\n').forEach((line,i)=>label.append(svg('tspan',{x:o.align==='center'?o.w/(2*stretch):o.align==='right'?o.w/stretch:0,y:(i+1)*o.fontSize*(o.leading??1.25)},[line])))
     group.append(label)
   }
   return group
@@ -99,14 +128,28 @@ export function paper(page, box, id) {
 }
 export function pageSVG(page, id, box = worldBounds(page.objects)) {
   const output=svg('svg',{xmlns:'http://www.w3.org/2000/svg',viewBox:box.join(' '),width:box[2],height:box[3]})
-  output.append(paper(page,box,id),...page.objects.map(renderObject))
+  output.append(paper(page,box,id),...page.objects.map(o=>renderObject(o)))
   return output
 }
-export function selectionOutline(o) {
+export function selectionOutline(o,handles,unit=1) {
   const [x,y,w,h]=bounds(o)
-  return svg('g',{transform:`translate(${o.x} ${o.y}) rotate(${o.angle})`,'pointer-events':'none'},[
-    svg('rect',{x:x-5,y:y-5,width:w+10,height:h+10,fill:'none',stroke:'#0c7768','stroke-dasharray':'5 4','vector-effect':'non-scaling-stroke'})
-  ])
+  const group=svg('g',{transform:`translate(${o.x} ${o.y}) rotate(${o.angle})`,'pointer-events':'none'})
+  const center=x+w/2,middle=y+h/2
+  const halfWidth=Math.max(w/2+6*unit,22*unit),halfHeight=Math.max(h/2+6*unit,22*unit)
+  const left=center-halfWidth,right=center+halfWidth,top=middle-halfHeight,bottom=middle+halfHeight
+  group.append(svg('rect',{x:left,y:top,width:halfWidth*2,height:halfHeight*2,fill:'none',stroke:'#0c7768','stroke-dasharray':'5 4','vector-effect':'non-scaling-stroke'}))
+  if(handles&&!o.locked){
+    const style={r:8*unit,fill:'#fffefa',stroke:'#0c7768','stroke-width':2,'vector-effect':'non-scaling-stroke','pointer-events':'all'}
+    const handleY=top-27*unit
+    group.append(svg('line',{x1:center,y1:top,x2:center,y2:handleY,stroke:'#0c7768','vector-effect':'non-scaling-stroke'}),
+      svg('circle',{...style,cx:center,cy:handleY,'data-transform':'rotate'},[svg('title',{},['Rotate object'])]))
+    for(const [direction,label,cx,cy] of [
+      ['nw','top left',left,top],['n','top',center,top],['ne','top right',right,top],
+      ['w','left',left,middle],['e','right',right,middle],['sw','bottom left',left,bottom],
+      ['s','bottom',center,bottom],['se','bottom right',right,bottom]
+    ])group.append(svg('circle',{...style,cx,cy,'data-transform':'resize','data-edge':direction},[svg('title',{},['Resize from '+label])]))
+  }
+  return group
 }
 
 // Dimensions are board units. Forty board units represent one centimetre on the drawing.

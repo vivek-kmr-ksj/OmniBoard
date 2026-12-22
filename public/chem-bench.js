@@ -1,33 +1,73 @@
 import {gravity,profiles} from './glass-physics.js'
-import {stations,makeStation,stationReading,stationArt} from './chem-stations.js'
+import {stations,stationReading,stationArt} from './chem-stations.js'
 import {esc,icon,download} from './ui.js'
 import {benchPhoto} from './bench-photo.js'
 import {heatWater,bottomOutlet,modules,vessels,liquids,vessel,volume,dispense,addSalt,transfer,readings,cellVoltage,newExperiment} from './chem-bench-model.js'
 import {glass} from './chem-glass.js'
-const templates=[['Salt dilution',0,'Beaker (250 mL)'],['Neutralisation',0,'Erlenmeyer flask'],['Oil and water',1,'Separatory funnel'],['Zinc–copper cell',2,null]]
 const fmt=n=>Number(n.toFixed(2))
 const button=(key,label)=>'<button type="button" data-action="'+key+'">'+label+'</button>'
 const opt=(values,selected)=>values.map(v=>'<option '+(v===selected?'selected':'')+'>'+esc(v)+'</option>').join('')
 const cellArt=()=>'<svg viewBox="0 0 260 154" aria-label="Zinc–copper galvanic cell"><g fill="none" stroke="#cadbe4" stroke-width="3"><path d="M12 84v55h82V84m65 0v55h82V84"/><path d="M40 80V28h73m33 0h64v52"/><circle cx="130" cy="28" r="17"/></g><path d="M14 102h78v35H14zm147 0h78v35h-78z" fill="#61b4cc" opacity=".65"/><path d="M36 62h9v61h-9z" fill="#bec4c7"/><path d="M205 62h9v61h-9z" fill="#d69a6c"/><g fill="#eff7fa" font-size="13" font-family="system-ui"><text x="125" y="33">V</text><text x="49" y="77">Zn</text><text x="213" y="77">Cu</text></g></svg>'
-export async function mountChemBench(region,store,id,experiments){
+export async function mountChemBench(region,store,id){
+ if(!id)await store.sync?.('chembench-').catch(()=>{});
  const records=()=>store.entries('chembench-').map(([,v])=>v).filter(v=>v?.id)
  const go=s=>location.hash='chemstudio/'+s.id
- async function create(module,title,station){const s=newExperiment(module,station||title==='Water boiling'?'Blank bench':title);if(title==='Water boiling'){s.title=title;const cup=vessel('Beaker (100 mL)',48,46);dispense(cup,'water',40);s.items.push(cup)}if(station){s.title=title;s.station=makeStation(station)}await store.save('chembench-'+s.id,s);go(s)}
+ async function create(module){const s=newExperiment(module);await store.save('chembench-'+s.id,s);go(s)}
  region.className='chem-host'
+ if(id==='nobook'){
+  region.innerHTML='<section class="chem-library"><header><a href="#chemstudio">‹ Offline chemistry bench</a><h1>Omni Lab</h1><button data-reload>Reload editor</button><button type="button" data-fullscreen aria-pressed="false">Full screen</button></header><p role="status" hidden></p><div data-editor></div></section>'
+  const status=region.querySelector('[role=status]'),player=region.querySelector('[data-editor]')
+  const panel=player.parentElement
+  const fullscreen=region.querySelector('[data-fullscreen]')
+  function updateFullscreen(){
+   const expanded=document.fullscreenElement===panel || panel.classList.contains('chem-expanded')
+   fullscreen.textContent=expanded?'Exit full screen':'Full screen'
+   fullscreen.setAttribute('aria-pressed',String(expanded))
+  }
+  panel.addEventListener('fullscreenchange',updateFullscreen)
+  fullscreen.onclick=async()=>{
+   if(document.fullscreenElement===panel) await document.exitFullscreen()
+   else if(panel.classList.contains('chem-expanded')) panel.classList.remove('chem-expanded')
+   else {
+    try {await panel.requestFullscreen()}
+    catch {panel.classList.add('chem-expanded')}
+   }
+   updateFullscreen()
+  }
+  panel.addEventListener('keydown',event=>{
+   if(event.key==='Escape' && panel.classList.contains('chem-expanded')){
+    panel.classList.remove('chem-expanded')
+    updateFullscreen()
+   }
+  })
+  function loadEditor(){
+   if(!navigator.onLine){status.hidden=false;status.textContent='This NOBOOK editor needs internet. The offline chemistry bench is available above.';return}
+   status.hidden=true;status.textContent=''
+   const frame=document.createElement('iframe')
+   frame.className='nobook-editor';frame.title='NOBOOK chemistry editor'
+   frame.sandbox='allow-scripts allow-same-origin allow-forms allow-downloads'
+   frame.allowFullscreen=true;frame.referrerPolicy='no-referrer'
+   frame.src='https://chemistry-en.nobook.com/chemical/new?moduleId=9'
+   player.replaceChildren(frame)
+  }
+  region.querySelector('[data-reload]').onclick=loadEditor;loadEditor();return
+ }
+ if(id==='library'){
+  const response=await fetch('/simulations/library.json')
+  if(!response.ok)throw Error('Could not open the local experiment catalogue.')
+  const lessons=(await response.json()).filter(s=>s.format==='HTML5'&&s.subjects.includes('Chemistry'))
+  region.innerHTML='<section class="chem-library"><header><a href="#chemstudio">‹ Chemistry bench</a><h1>Offline chemistry experiments</h1></header><p>Bundled PhET simulations</p><div class="expgrid">'+lessons.map(s=>'<a class="experiment" href="#simulations/'+esc(s.id)+'?edition=classic"><img loading="lazy" src="/simulations/'+esc(s.id)+'.png" alt=""><strong>'+esc(s.title)+'</strong></a>').join('')+'</div></section>'
+  return
+ }
  if(!id){
-  region.innerHTML='<div class="chem-library"><header><a href="#labs">‹ Virtual labs</a><h1>Chemistry laboratory</h1><a href="#structures">Molecular structures</a><a href="#assistant">Lab tutor</a></header><div class="chem-libtools"><div><button data-tab="templates" aria-pressed="true">Experiment library</button> <button data-tab="mine">My experiments</button></div><input type="search" aria-label="Search experiments" placeholder="Search experiments"></div><div class="chem-new"><select aria-label="Experiment module">'+opt(modules,modules[0])+'</select>'+button('new','＋ New experiment')+'</div><div class="chem-cards"></div></div>'
-  let tab='templates'
+  region.innerHTML='<div class="chem-library"><header><a href="#labs">‹ Virtual labs</a><h1>Chemistry laboratory</h1><a class="btn" href="#chemstudio/library">Offline chemistry experiments</a><a href="#chemstudio/nobook">Omni Lab</a><a href="#structures">Molecular structures</a><a href="#assistant">Lab tutor</a></header><div class="chem-libtools"><h2>My experiments</h2><input type="search" aria-label="Search experiments" placeholder="Search experiments"></div><div class="chem-new"><select aria-label="Experiment module">'+opt(modules,modules[0])+'</select>'+button('new','＋ New experiment')+'</div><div class="chem-cards"></div></div>'
   const q=s=>region.querySelector(s)
   function list(){const term=q('input').value.trim().toLowerCase(),grid=q('.chem-cards');grid.replaceChildren()
    function card(title,caption,art,open){if(!(title+' '+caption).toLowerCase().includes(term))return;const b=document.createElement('button');b.innerHTML='<span class="chem-art">'+art+'</span><small>'+esc(caption)+'</small><strong>'+esc(title)+'</strong>';b.onclick=open;grid.append(b)}
-   if(tab==='mine'){for(const s of records())card(s.title,s.module,s.station?stationArt(s.station):s.cell?cellArt():glass(s.items[0]?.type||'Beaker (100 mL)',s.items[0]),()=>go(s))}
-   else{card('Water boiling',modules[0],glass('Beaker (100 mL)',{contents:{water:40}}),()=>create(modules[0],'Water boiling'));for(const [title,m,type] of templates)card(title,modules[m],type?glass(type,newExperiment(modules[m],title).items[0]):cellArt(),()=>create(modules[m],title))
-    for(const [key,station] of Object.entries(stations))card(station.title,modules[station.module],stationArt(makeStation(key)),()=>create(modules[station.module],station.title,key))
-   }
-   if(!grid.children.length)grid.textContent=tab==='mine'?'No matching saved experiments.':'No matching experiments.'
+   for(const s of records())card(s.title,s.module,s.station?stationArt(s.station):s.cell?cellArt():glass(s.items[0]?.type||'Beaker (100 mL)',s.items[0]),()=>go(s))
+   if(!grid.children.length)grid.textContent=term?'No matching saved experiments.':'Create a blank experiment to set up your own bench.'
   }
   q('[data-action=new]').onclick=()=>create(q('select').value)
-  region.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;region.querySelectorAll('[data-tab]').forEach(t=>t.setAttribute('aria-pressed',String(t===b)));list()})
   q('input').oninput=list;list();return
  }
  const s=await store.load('chembench-'+id)

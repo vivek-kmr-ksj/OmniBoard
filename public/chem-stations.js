@@ -1,5 +1,13 @@
 // Each station has its own model and controls. Values shown are idealised classroom estimates.
+import {readings} from './chem-bench-model.js'
+const titrationPH=({acid,base})=>readings({contents:{acid,base}}).pH
 export const stations={
+ titration:{
+  title:'Strong acid–base titration',module:0,art:'beaker',
+  description:'Add 0.01 M sodium hydroxide to 0.01 M hydrochloric acid. At 25 °C, equal volumes reach equivalence. The colour represents an approximate universal indicator.',
+  fields:[['acid','Initial acid volume (mL)',1,50,.1,25],['base','Base delivered (mL)',0,60,.1,0]],
+  solve:v=>[['pH',titrationPH(v),''],['Equivalence volume',v.acid,'mL'],['Salt formed',Math.min(v.acid,v.base)*.01,'mmol']]
+ },
  fizz:{
   title:'Effervescence in an open beaker',module:0,art:'beaker',
   description:'Acetic acid reacts with bicarbonate to release CO₂. The maximum gas yield follows the limiting reactant at 25 °C and 1 atm. The animation illustrates bubbling; it does not predict reaction time.',
@@ -42,7 +50,11 @@ export const stationReading=st=>stations[st.key].solve(st.values).map(([label,v,
 export function stationArt(st){
  const {key,values:v}=st
  let art
- if(key==='fizz'){
+ if(key==='titration'){
+  const ph=titrationPH(v),colour=ph<4?'#f07857':ph<6?'#e1b747':ph<=8?'#70b574':ph<10?'#528ec7':'#8c70be';
+  const top=96-60*(v.acid+v.base)/110;
+  art='<path d="M78 20v79h86V20" fill="none" stroke="#c7dce1" stroke-width="3"/><rect x="80" y="'+top+'" width="82" height="'+(97-top)+'" fill="'+colour+'"/><path d="M119 2v16l4 6 4-6V2" fill="#98bdca"/>';
+ }else if(key==='fizz'){
   const count=Math.ceil(Math.min(v.acid,v.bicarbonate)*6)
   art='<path d="M77 24v78h86V24" fill="#81b9ca" fill-opacity=".22" stroke="#cadce3" stroke-width="2"/><rect x="79" y="57" width="82" height="43" fill="#65abc0" opacity=".7"/>'
   for(let i=0;i<count;i++){const cx=87+(i*17)%66;art+='<circle class="chem-fizz-bubble" style="animation-delay:-'+((i*.38)%2)+'s" cx="'+cx+'" cy="96" r="'+(1.7+i%3*.6)+'" fill="#c9f3ff" stroke="#effaff" stroke-width=".6"/>'}

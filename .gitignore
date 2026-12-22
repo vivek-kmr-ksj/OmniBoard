@@ -2,3 +2,14 @@ data/
 .env
 node_modules/
 .DS_Store
+
+# Private pre-launch audit
+/AUDIT.md
+
+.env.*
+!.env.example
+*.sqlite*
+*.db
+*.db-wal
+*.db-shm
+*.pem

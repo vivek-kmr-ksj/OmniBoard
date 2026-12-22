@@ -1,3 +1,4 @@
+import {isModelId} from './model-embed.js';
 import { workspaceId } from './workspace-id.js';
 export const pageColors = { Classroom: '#9bc457', Music: '#fffefa', Handwriting: '#fffefa', 'Character grid': '#fffefa', Paper: '#fffefa', Dots: '#fffefa', Grid: '#fffefa', Ruled: '#fffefa', Chalk: '#21483d', Black: '#202328', Isometric: '#fffefa' }
 export const shapes = ['Line', 'Arrow', 'Double arrow', 'Rectangle', 'Square', 'Ellipse', 'Circle', 'Triangle', 'Diamond', 'Pentagon', 'Hexagon', 'Octagon', 'Star', 'Parallelogram', 'Trapezium', 'Semicircle', 'Heart','Right triangle','Cube','Cylinder','Cone','Pyramid','Sphere','Wave','Triangular pyramid','Truncated cone','Hemisphere','Dihedron','Rubber band','Dotted rubber band']
@@ -19,9 +20,15 @@ export function validNotebook(doc) {
     if(o.tool==='Image pen'&&!(typeof o.brushImage==='string'&&o.brushImage.length<200000&&/^data:image\/png;base64,[a-z0-9+/=]+$/i.test(o.brushImage)))return false
     if (o.kind === 'ink') return pens.includes(o.tool) && Array.isArray(o.points) && o.points.length > 0 && o.points.length <= 200000 && o.points.every(point)
     if (!finite(o.w) || !finite(o.h)) return false
+    if (o.kind === 'model') return o.w > 0 && o.h > 0 && isModelId(o.modelId) && text(o.title, 200) && (o.creator===undefined || text(o.creator,100))
     if (o.kind === 'shape') return shapes.includes(o.tool) && (o.fill === 'none' || color(o.fill)) && ['solid', 'dashed', 'dotted'].includes(o.dash)
-    if (o.kind === 'text') return text(o.value, 25000) && finite(o.fontSize) && o.fontSize >= 6 && o.fontSize <= 256 && ['sans-serif', 'serif', 'monospace'].includes(o.font)
-    if (o.kind === 'image') return text(o.src, 6e6) && /^data:image\/(?:png|jpeg|webp);base64,[a-z0-9+/=]+$/i.test(o.src)
+    if (o.kind === 'text') return (o.stretch===undefined||finite(o.stretch)&&o.stretch>=.05&&o.stretch<=20) && text(o.value, 25000) && finite(o.fontSize) && o.fontSize >= 6 && o.fontSize <= 256 && ['sans-serif', 'serif', 'monospace'].includes(o.font)
+    if (o.kind === 'image') {
+      const mask=value=>value===undefined||text(value,2e6)&&/^data:image\/png;base64,[a-z0-9+/=]+$/i.test(value)
+      return (o.border===undefined||typeof o.border==='boolean')&&(o.fill===undefined||o.fill==='none'||color(o.fill))&&
+        mask(o.inkMask)&&mask(o.fillMask)&&(o.geometryInk===undefined||color(o.geometryInk))&&(o.geometryFill===undefined||color(o.geometryFill))&&
+        text(o.src,6e6)&&/^data:image\/(?:png|jpeg|webp);base64,[a-z0-9+/=]+$/i.test(o.src)
+    }
     return false
   }
   return doc.pages.every(p => p && text(p.name, 120) && text(p.id, 100) && Object.hasOwn(pageColors, p.background) && finite(p.spacing) && p.spacing >= 8 && p.spacing <= 100 && Array.isArray(p.objects) && p.objects.length <= 30000 && p.objects.every(validObject) && ids(p.objects)) && ids(doc.pages)
@@ -39,6 +46,41 @@ export function bounds(o) {
   }
   return [x0, y0, x1 - x0, y1 - y0]
 }
+const resizeDirections={nw:[-1,-1],n:[0,-1],ne:[1,-1],e:[1,0],se:[1,1],s:[0,1],sw:[-1,1],w:[-1,0]}
+export function resizeAnchor(o,direction){
+  const [x,y,w,h]=bounds(o),[dx,dy]=resizeDirections[direction]
+  return [x+(1-dx)*w/2,y+(1-dy)*h/2]
+}
+export function resizeFactors(direction,start,point,pivot,angle,proportional){
+  const [vx,vy]=rotatePoint(start[0]-pivot[0],start[1]-pivot[1],-angle)
+  const [px,py]=rotatePoint(point[0]-pivot[0],point[1]-pivot[1],-angle)
+  const [dx,dy]=resizeDirections[direction]
+  const clamp=value=>Math.min(8,Math.max(.12,value))
+  if(proportional&&dx&&dy){
+    const ratio=clamp((vx*px+vy*py)/(vx*vx+vy*vy||1))
+    return [ratio,ratio]
+  }
+  return [dx&&Math.abs(vx)>.001?clamp(px/vx):1,dy&&Math.abs(vy)>.001?clamp(py/vy):1]
+}
+// Keep the opposite edge or corner fixed in board coordinates.
+export function resizeObject(o, original, sx, [x,y], sy=sx) {
+  if(original.kind==='text'){
+    sy=Math.max(6/original.fontSize,Math.min(256/original.fontSize,sy))
+    const stretch=original.stretch??1
+    o.stretch=Math.max(.05,Math.min(20,stretch*sx/sy))
+    sx=sy*o.stretch/stretch
+    o.fontSize=original.fontSize*sy
+    if(original.tracking!==undefined)o.tracking=original.tracking*sy
+  }
+  const [dx,dy]=rotatePoint(x*(1-sx),y*(1-sy),original.angle)
+  o.x=original.x+dx; o.y=original.y+dy
+  if(original.kind==='ink')o.points=original.points.map(([a,b,p])=>p===undefined?[a*sx,b*sy]:[a*sx,b*sy,p])
+  else {o.w=original.w*sx;o.h=original.h*sy}
+}
+export function rotateObject(o, original, angle, [x,y]){
+  const [a,b]=rotatePoint(x,y,original.angle),[c,d]=rotatePoint(x,y,angle)
+  o.x=original.x+a-c; o.y=original.y+b-d; o.angle=((angle%360)+360)%360
+}
 export function worldBounds(objects) {
   if (!objects.length) return [0, 0, 1200, 720]
   let left = Infinity, top = Infinity, right = -Infinity, bottom = -Infinity
@@ -51,6 +93,19 @@ export function worldBounds(objects) {
     }
   }
   return [left - 24, top - 24, right-left+48, bottom-top+48]
+}
+
+export function inkHit(o,x,y,tolerance){
+  const [px,py]=rotatePoint(x-o.x,y-o.y,-o.angle)
+  const radius=(tolerance+o.width/2)**2
+  let [ax,ay]=o.points[0]
+  for(const [bx,by] of o.points){
+    const dx=bx-ax,dy=by-ay
+    const t=Math.max(0,Math.min(1,((px-ax)*dx+(py-ay)*dy)/(dx*dx+dy*dy||1)))
+    if((px-ax-t*dx)**2+(py-ay-t*dy)**2<=radius)return true
+    ax=bx;ay=by
+  }
+  return false
 }
 
 // Clip each line segment at its intersections with the eraser circle.

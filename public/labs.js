@@ -1,3 +1,4 @@
+import {fullscreenButton,fullscreenControl} from './viewer-controls.js';
 import {labActions} from './lab-actions.js';
 import {experiments,defaults,validParameters} from './science.js';
 import {scene} from './apparatus.js';
@@ -5,10 +6,15 @@ export {experiments};
 
 const html = value=>String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const format=(v,d)=>Number(v).toLocaleString('en-US',{useGrouping:false,minimumFractionDigits:d,maximumFractionDigits:d});
-const cameraControls='<div class="lab-camera"><span>Drag to orbit</span><button type="button" data-pan aria-pressed="false">Pan</button><button type="button" data-cam="turn" aria-label="Rotate apparatus">↻</button><button type="button" data-cam="minus" aria-label="Zoom out">−</button><button type="button" data-cam="plus" aria-label="Zoom in">+</button><button type="button" data-cam="reset">Reset view</button></div>';
+const cameraControls='<div class="lab-camera" role="group" aria-label="Apparatus view controls"><small data-camera-hint>Drag to orbit</small><button type="button" data-pan aria-pressed="false">Pan</button><button type="button" data-cam="turn">Rotate</button><button type="button" data-cam="above">View from above</button><button type="button" data-cam="below">View from below</button><button type="button" data-cam="minus">Zoom out</button><button type="button" data-cam="plus">Zoom in</button><button type="button" data-cam="reset">Reset view</button>'+fullscreenButton+'</div>';
 function attachCamera(host,viewer){
-  const pan=host.querySelector('[data-pan]');pan.setAttribute('aria-pressed','false');pan.onclick=()=>{const enabled=pan.getAttribute('aria-pressed')!=='true';pan.setAttribute('aria-pressed',String(enabled));viewer.setPan(enabled);host.querySelector('.lab-camera span').textContent=enabled?'Drag to pan':'Drag to orbit';};
-  for(const b of host.querySelectorAll('[data-cam]')) b.onclick=()=>({turn:()=>viewer.turn(),minus:()=>viewer.zoom(-.12),plus:()=>viewer.zoom(.12),reset:()=>viewer.reset()})[b.dataset.cam]();
+ const pan=host.querySelector('[data-pan]'),hint=host.querySelector('[data-camera-hint]');
+ const toggle=enabled=>{pan.setAttribute('aria-pressed',String(enabled));viewer.setPan(enabled);hint.textContent=enabled?'Drag or use arrow keys to pan':'Drag to orbit';};
+ toggle(false);
+ pan.onclick=()=>toggle(pan.getAttribute('aria-pressed')!=='true');
+ const actions={turn:()=>viewer.turn(),above:()=>viewer.tilt(1),below:()=>viewer.tilt(-1),minus:()=>viewer.zoom(-.2),plus:()=>viewer.zoom(.2),reset:()=>{viewer.reset();toggle(false);}};
+ for(const button of host.querySelectorAll('[data-cam]'))button.onclick=actions[button.dataset.cam];
+ return fullscreenControl(host,host.querySelector('[data-view-fullscreen]'));
 }
 function makeGraph(exp,rows,xKey,yKey){
   if(!rows.length)return '<p class="lab-muted">Record a reading to plot your first point.</p>';
@@ -74,7 +80,7 @@ export async function mountLab(container,{id,save,load}) {
   const q=selector=>host.querySelector(selector),action=name=>q('[data-action="'+name+'"]');
   q('textarea').value=notes;q('[data-axis="x"]').value=xKey;q('[data-axis="y"]').value=yKey;
   const viewer=scene(q('canvas'),id,()=>({params,readings:exp.solve(params)}));
-  attachCamera(host,viewer);
+  const closeCamera=attachCamera(host,viewer);
   function refresh(){
     const computed=exp.solve(params);
     for(const p of exp.parameters)q('[data-param="'+p.key+'"]').textContent=params[p.key]+' '+p.unit;
@@ -115,20 +121,20 @@ export async function mountLab(container,{id,save,load}) {
   };
   action('report').onclick=()=>download(id+'-report.html',labReport(exp,rows,xKey,yKey,notes),'text/html;charset=utf-8');
   q('.lab-status').textContent=loadError;refresh();observations();
-  return ()=>viewer.dispose();
+  return ()=>{closeCamera();viewer.dispose();};
 }
 
 export function mountModels(container){
   const host=document.createElement('section');host.className='ob-lab';container.replaceChildren(host);
   host.innerHTML='<header class="lab-title"><div><h1>Apparatus library</h1><p>Inspect the equipment used in each virtual experiment.</p></div></header><label class="lab-model-picker">Subject <select data-subject><option value="">All subjects</option></select></label><label class="lab-model-picker">Apparatus <select data-apparatus>'+experiments.map(e=>'<option value="'+e.id+'">'+html(e.apparatus)+'</option>').join('')+'</select></label><div class="lab-stage"><canvas tabindex="0" aria-label="Three-dimensional apparatus. Use the arrow keys to orbit and plus or minus to zoom."></canvas>'+cameraControls+'</div><p class="lab-model-info"></p>';
-  let viewer;
+  let viewer,closeCamera;
   function select(){
-    viewer?.dispose();const exp=experiments.find(e=>e.id===host.querySelector('[data-apparatus]').value),params=defaults(exp);
+    closeCamera?.();viewer?.dispose();const exp=experiments.find(e=>e.id===host.querySelector('[data-apparatus]').value),params=defaults(exp);
     host.querySelector('.lab-model-info').textContent=exp.title+' · '+exp.description;
-    viewer=scene(host.querySelector('canvas'),exp.id,()=>({params,readings:exp.solve(params)}));attachCamera(host,viewer);
+    viewer=scene(host.querySelector('canvas'),exp.id,()=>({params,readings:exp.solve(params)}));closeCamera=attachCamera(host,viewer);
   }
   const subjects=host.querySelector('[data-subject]'),apparatus=host.querySelector('[data-apparatus]');
   for(const subject of new Set(experiments.map(e=>e.subject)))subjects.add(new Option(subject,subject));
   subjects.onchange=()=>{apparatus.replaceChildren(...experiments.filter(e=>!subjects.value||e.subject===subjects.value).map(e=>new Option(e.apparatus,e.id)));select();};
-  apparatus.onchange=select;select();return ()=>viewer?.dispose();
+  apparatus.onchange=select;select();return ()=>{closeCamera?.();viewer?.dispose();};
 }

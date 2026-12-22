@@ -16,17 +16,8 @@ test('zero voltage dissipates no power and 6 V across 100 Ω gives 60 mA',()=>{
 test('spring extension includes gram and millimetre conversions',()=>{
   const p=solve('spring',{mass:100,stiffness:20});near(p.extension,49.05);near(p.force,.981);
 });
-test('dilution conserves solute and doubled volume halves concentration',()=>{
-  for(const water of [0,50,150]){
-    const result=solve('dilution',{water,stock:5});
-    near(result.concentration*result.volume,250);
-  }
-  near(solve('dilution',{water:50,stock:5}).concentration,2.5);
-});
-test('strong acid and base reproduce the OpenStax table to its printed precision',()=>{
-  for(const [base,expected] of [[0,1],[5,1.18],[15,1.60],[24.9,3.70],[25,7],[25.1,10.30],[30,11.96]]){
-    near(solve('titration',{base,acid:25}).ph,expected,.005);
-  }
+test('native experiment catalogue excludes chemistry lessons',()=>{
+  assert.ok(experiments.every(e=>e.subject!=='Chemistry'));
 });
 test('beam has zero deflection at zero load, symmetric reactions and cubic span response',()=>{
   near(solve('beam',{load:0,span:1}).deflection,0);

@@ -36,6 +36,6 @@ export function labActions(host,exp,rows,save,load,report){
     d.querySelector('form').onsubmit=async e=>{e.preventDefault();const b=d.querySelector('.primary'),out=d.querySelector('.message');b.disabled=true;out.textContent='Reading the lab guide…';try{const message='Explain these simulated measurements in '+d.querySelector('select').value+'. Quote only supplied measurements. State limitations. '+JSON.stringify({experiment:exp.title,equation:exp.formula,assumptions:exp.assumption,trials:values});const r=await api('assistant','POST',{messages:[{role:'user',content:message}]});out.textContent=r.answer;}catch(err){out.textContent=err.message;}finally{b.disabled=false;}};
   };
   const guide=host.querySelector('.lab-guide');guide.insertAdjacentHTML('beforeend','<h3>Viva questions</h3><ol><li>How does '+esc(exp.parameters[0].label)+' enter the model equation?</li><li>Which assumption limits your interpretation of '+esc(exp.outputs[0].label)+'?</li></ol>');
-  const full=document.createElement('button');full.textContent='Fullscreen';full.onclick=()=>document.fullscreenElement?document.exitFullscreen():host.requestFullscreen();if(host.requestFullscreen)host.querySelector('.lab-camera').append(full);
+
   return ()=>controls.querySelectorAll('button').forEach(b=>b.disabled=!rows().length);
 }

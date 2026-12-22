@@ -1,0 +1,169 @@
+[
+  {
+    "model": "hra-eye",
+    "source": "https://cdn.humanatlas.io/digital-objects/ref-organ/eye-female-right/v1.3/assets/3d-vh-f-eye-r.glb",
+    "publishedSha256": "d7929a4abbda66813af99761c9c328826248188294f69c2e22b29704f9beabfa",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "changes": "Converted from glTF, reoriented into the viewer, simplified and rendered for offline OmniBoard.",
+    "initiallyHidden": [
+      "Aqueous humor of right eyeball",
+      "Humor of right vitreous body",
+      "Right bulbar conjunctiva",
+      "Right choroid",
+      "Right cornea",
+      "Right retina",
+      "Right sclera"
+    ]
+  },
+  {
+    "model": "hra-knee",
+    "source": "https://cdn.humanatlas.io/digital-objects/ref-organ/knee-female-right/v1.3/assets/3d-vh-f-knee-r.glb",
+    "publishedSha256": "529e94d69a5f0212fbe541021539fb060fa59476fbca61e1d71452672984e674",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "changes": "Converted from glTF, reoriented into the viewer, simplified and rendered for offline OmniBoard.",
+    "initiallyHidden": [
+      "Right femur"
+    ]
+  },
+  {
+    "model": "hra-larynx",
+    "source": "https://cdn.humanatlas.io/digital-objects/ref-organ/larynx-female/v1.1/assets/3d-vh-f-larynx.glb",
+    "publishedSha256": "01c300b96bb4686dc1b68701361bea00088dbe29f3d5268e9fd1382d7fde9efd",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "changes": "Converted from glTF, reoriented into the viewer, simplified and rendered for offline OmniBoard.",
+    "initiallyHidden": []
+  },
+  {
+    "model": "hra-mouth",
+    "source": "https://cdn.humanatlas.io/digital-objects/ref-organ/mouth-female/v1.0/assets/3d-vh-f-mouth.glb",
+    "publishedSha256": "bd8e24e9d52b49719c6a1cafa1f54fc40c1d3f811b9d32df78d5c20ebb78c197",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "changes": "Converted from glTF, reoriented into the viewer, simplified and rendered for offline OmniBoard.",
+    "initiallyHidden": []
+  },
+  {
+    "model": "hra-thymus",
+    "source": "https://cdn.humanatlas.io/digital-objects/ref-organ/thymus-female/v1.3/assets/3d-vh-f-thymus.glb",
+    "publishedSha256": "532d05c9f572c11c7bc6a92b12a66cd9ab6be5cd13dd04dd4b0d08b605f11930",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "changes": "Converted from glTF, reoriented into the viewer, simplified and rendered for offline OmniBoard.",
+    "initiallyHidden": []
+  },
+  {
+    "model": "hra-lymph-node",
+    "source": "https://cdn.humanatlas.io/digital-objects/ref-organ/lymph-node-female/v1.4/assets/3d-nih-f-lymph-node.glb",
+    "publishedSha256": "d22091fb80b722a5fe35d817244e8dd2f92c604f66af652f42952e16312ebc31",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "changes": "Converted from glTF, reoriented into the viewer, simplified and rendered for offline OmniBoard.",
+    "initiallyHidden": [
+      "Capsule of lymph node"
+    ]
+  },
+  {
+    "model": "hra-spinal-cord",
+    "source": "https://cdn.humanatlas.io/digital-objects/ref-organ/spinal-cord-female/v1.1/assets/3d-vh-f-spinal-cord.glb",
+    "publishedSha256": "ececed633894787f9b0d22f2c68b65831202bc7b5f8b46f7517877a38fbcdb80",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "changes": "Converted from glTF, reoriented into the viewer, simplified and rendered for offline OmniBoard.",
+    "initiallyHidden": []
+  },
+  {
+    "model": "hra-mammary-gland",
+    "source": "https://cdn.humanatlas.io/digital-objects/ref-organ/mammary-gland-female-right/v1.1/assets/3d-vh-f-mammary-gland-r.glb",
+    "publishedSha256": "07d176a3a93761e63de47f86628617e763973cb983ce77d92ec62e8f00a1e1db",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "changes": "Converted from glTF, reoriented into the viewer, simplified and rendered for offline OmniBoard.",
+    "initiallyHidden": []
+  },
+  {
+    "model": "hra-palatine-tonsil",
+    "source": "https://cdn.humanatlas.io/digital-objects/ref-organ/palatine-tonsil-female-right/v1.2/assets/3d-vh-f-palatine-tonsil-r.glb",
+    "publishedSha256": "89efbc8f90a26b6e5e3d55c9105e1fef2c00540daef5ee771740f913f72b1da6",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "changes": "Converted from glTF, reoriented into the viewer, simplified and rendered for offline OmniBoard.",
+    "initiallyHidden": []
+  },
+  {
+    "model": "hra-placenta",
+    "source": "https://cdn.humanatlas.io/digital-objects/ref-organ/placenta-full-term-female/v1.1/assets/3d-vh-f-placenta-full-term.glb",
+    "publishedSha256": "32381ebb2b2369e8e83c2b1e5f94cb1cafccf1e1e23439f80bada482ab9e57ef",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "changes": "Converted from glTF, reoriented into the viewer, simplified and rendered for offline OmniBoard.",
+    "initiallyHidden": []
+  },
+  {
+    "model": "hra-omentum",
+    "source": "https://cdn.humanatlas.io/digital-objects/ref-organ/omentum-female/v1.0/assets/3d-vh-f-omentum.glb",
+    "publishedSha256": "692622d5ab89014630ea6952dcb9849bb5c4ad6243d1792e2cb3efe94ef42d98",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "changes": "Converted from glTF, reoriented into the viewer, simplified and rendered for offline OmniBoard.",
+    "initiallyHidden": []
+  },
+  {
+    "model": "hra-heart",
+    "source": "https://cdn.humanatlas.io/digital-objects/ref-organ/heart-female/v1.3/assets/3d-vh-f-heart.glb",
+    "publishedSha256": "98f66e46b149bfc3836592d9404c50290e21d302ec55c98813435e2d9847b1d9",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "changes": "Converted from glTF, reoriented into the viewer, simplified and rendered for offline OmniBoard.",
+    "initiallyHidden": [
+      "Heart left ventricle",
+      "Heart right ventricle"
+    ]
+  },
+  {
+    "model": "hra-spleen",
+    "source": "https://cdn.humanatlas.io/digital-objects/ref-organ/spleen-female/v1.3/assets/3d-vh-f-spleen.glb",
+    "publishedSha256": "09231afe99908ac8c08be0945c76431ac247faed2e7f10e80ae4374f8c1f0251",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "changes": "Converted from glTF, reoriented into the viewer, simplified and rendered for offline OmniBoard.",
+    "initiallyHidden": []
+  },
+  {
+    "model": "hra-bronchi",
+    "source": "https://cdn.humanatlas.io/digital-objects/ref-organ/main-bronchus-female/v1.1/assets/3d-vh-f-main-bronchus.glb",
+    "publishedSha256": "68cd9d5de66be827ef0a92b424c0a853de5c6f040676308fb969493a2c83addb",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "changes": "Converted from glTF, reoriented into the viewer, simplified and rendered for offline OmniBoard.",
+    "initiallyHidden": []
+  },
+  {
+    "model": "hra-renal-pelvis",
+    "source": "https://cdn.humanatlas.io/digital-objects/ref-organ/renal-pelvis-female-right/v1.0/assets/3d-vh-f-renal-pelvis-r.glb",
+    "publishedSha256": "7ade8b72c57f52778621f4609b29c4730957a217736dc3aaf57971ab8acc4855",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "changes": "Converted from glTF, reoriented into the viewer, simplified and rendered for offline OmniBoard.",
+    "initiallyHidden": []
+  },
+  {
+    "model": "hra-vertebral-discs",
+    "source": "https://cdn.humanatlas.io/digital-objects/ref-organ/intervertebral-disk-female/v1.0/assets/3d-vh-f-intervertebral-disk.glb",
+    "publishedSha256": "31d8c829ef6bc21bd249f8a246f0d69878a1e4884fa394b409a65fab585eb9b8",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "changes": "Converted from glTF, reoriented into the viewer, simplified and rendered for offline OmniBoard.",
+    "initiallyHidden": []
+  },
+  {
+    "model": "hra-trachea",
+    "source": "https://cdn.humanatlas.io/digital-objects/ref-organ/trachea-female/v1.1/assets/3d-vh-f-trachea.glb",
+    "publishedSha256": "3896867da7e9d9c6614deaba723ab180b479da85d81af9b0e6a4af4d104535fe",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "changes": "Converted from glTF, reoriented into the viewer, simplified and rendered for offline OmniBoard.",
+    "initiallyHidden": []
+  },
+  {
+    "model": "hra-pelvis",
+    "source": "https://cdn.humanatlas.io/digital-objects/ref-organ/pelvis-female/v1.3/assets/3d-vh-f-pelvis.glb",
+    "publishedSha256": "6ef3436e42b7203afcdfa075e57098e97c4e1aaaec08cfdacf6300ba3d5a551d",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "changes": "Converted from glTF, reoriented into the viewer, simplified and rendered for offline OmniBoard.",
+    "initiallyHidden": []
+  },
+  {
+    "model": "hra-liver",
+    "source": "https://cdn.humanatlas.io/digital-objects/ref-organ/liver-female/v1.2/assets/3d-vh-f-liver.glb",
+    "publishedSha256": "2ab712216dc8af026f87c43b0ad783273fffdf080bb312bcb4c34724f53e5fa6",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "changes": "Converted from glTF, reoriented into the viewer, simplified and rendered for offline OmniBoard.",
+    "initiallyHidden": []
+  }
+]

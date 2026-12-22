@@ -23,6 +23,7 @@ function aligned(points){
     return regularShape('Rectangle','Square')
   for(const [tool,vertices] of [
     ['Triangle',[[.5,0],[1,1],[0,1]]],
+    ['Right triangle',[[0,0],[0,1],[1,1]]],
     ['Diamond',[[.5,0],[1,.5],[.5,1],[0,.5]]]
   ]){
     const nearCorners=vertices.every(([cx,cy])=>norm.some(([x,y])=>Math.hypot(x-cx,y-cy)<.12))

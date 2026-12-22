@@ -1,13 +1,20 @@
+import {loadOfflineViewer,offlineViewerSource,readOfflineModel,saveOfflineModel} from './offline-model.js';
+import {offlinePageFile} from './board-offline-page.js'
+import {createModelFrame,isModelId} from './model-embed.js'
+import {boardModelSearch} from './model-search.js?board=2'
 import {boardMathTools} from './board-math-tools.js'
 import {subjects} from './subject-tools.js'
 import {recognize} from './smart-ink.js'
+import {geometryMasks} from './board-geometry-colors.js'
+import {prepareOfflineInk,recognizeOfflineInk,supportsOfflineInk} from './board-offline-ink.js'
+import {handwritingRecognizer,teachWriting,writingLanguages} from './board-handwriting.js'
 import {diagramObjects} from './diagrams.js'
 import {toolArt} from './tool-icons.js'
 import {teachingTools} from './teaching-tools.js'
 import {arrange} from './board-layout.js'
-import {api,dialog} from './ui.js'
-import { copy, eraseInk, newNotebook, newPage, pageColors, pens, shapes, uid, validNotebook, worldBounds } from './board-model.js'
-import { instrument, pageSVG, paper, renderObject, updatePen, selectionOutline, svg } from './board-render.js'
+import {api,dialog,icon} from './ui.js'
+import { bounds, copy, eraseInk, inkHit, resizeAnchor, resizeFactors, resizeObject, rotateObject, rotatePoint, newNotebook, newPage, pageColors, pens, shapes, uid, validNotebook, worldBounds } from './board-model.js'
+import { instrument, pageSVG, paper, renderObject, updatePen, selectionOutline, svg, updateModelNode } from './board-render.js?model=2'
 
 const styles = new URL('./board.css',import.meta.url).href
 if (!Array.from(document.styleSheets).some(s=>s.href===styles)) {
@@ -20,6 +27,7 @@ const icons={
   Select:'M5 3l14 10-7 1-3 7z', Pen:'M4 20l4-1L20 7l-4-4L4 15z M13 6l4 4',
   Erase:'M3 14l9-10 9 8-8 9H9z M7 10l9 8', Shapes:'M3 3h12v12H3z M13 10a6 6 0 1 1-3 5',
   Text:'M3 6V4h18v2 M12 4v16 M8 20h8', Pan:'M6 13V7a1.5 1.5 0 0 1 3 0v5-8a1.5 1.5 0 0 1 3 0v8-7a1.5 1.5 0 0 1 3 0v7-5a1.5 1.5 0 0 1 3 0v7q0 7-6 7-4 0-7-5L3 13q0-3 3 0',
+  'Handwriting Pen':'M3 19h18 M6 16l5-11 5 11 M8 12h6 M18 6v7m-3-3h6',
   'Magic Pen':'M3 20l3 1L18 9l-4-4L3 17z M17 2v4m-2-2h4m1 8v4m-2-2h4',
   Undo:'M8 5L3 10l5 5 M3 10h11q7 0 6 9', Redo:'M16 5l5 5-5 5 M21 10H10q-7 0-6 9',
   Geometry:'M2 18L18 2l5 5L7 23z M8 13l3 3 M12 9l3 3 M16 5l3 3',
@@ -69,7 +77,7 @@ function download(name,blob) {
 }
 const pending = new Map()
 const mounted = new WeakMap()
-export async function mountBoard(container,{key='board',save,load}) {
+export async function mountBoard(container,{key='board',save,load,initialModel,offlineOwner='guest'}) {
   mounted.get(container)?.()
   const root=el('section',{class:'ob-board','aria-label':'Notebook whiteboard'})
   container.replaceChildren(root)
@@ -87,6 +95,12 @@ export async function mountBoard(container,{key='board',save,load}) {
   let library=await load('board-tool-library')||[]
   if(!Array.isArray(library))library=[]
   let gesture=null, frame=0, box=[0,0,1200,720], guide=null, disposed=false, revision=0
+  const handwriting=handwritingRecognizer()
+  let writingLanguage='auto', writingTimer, writingRun=0, writingItems=[], writingVision=false, inkChoices=[]
+  const readyWriting=new Set(), preparingWriting=new Map()
+  let cleanView=false, ownsFullscreen=false
+  root.dataset.dock='left'
+  try{if(localStorage.getItem('omniboard-dock-side')==='right')root.dataset.dock='right'}catch{}
   const history=new Map(), future=new Map()
   const page=()=>doc.pages[doc.current]
   const toolbar=el('div',{class:'ob-toolbar','aria-label':'Drawing tools',role:'toolbar'})
@@ -137,21 +151,68 @@ export async function mountBoard(container,{key='board',save,load}) {
   function updateClock(){clock.textContent=new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',hour12:false})}
   updateClock();const clockTick=setInterval(updateClock,15000)
   const thumb=button('Page overview',()=>setPanel(selected.size?'Properties':'Pages'));thumb.className='ob-tab';thumb.textContent='▤'
-  top.append(menu,button('Workspace',()=>setPanel('Workspace'),'Desktop'),button('Teaching tools',()=>setPanel('Teaching tools'),'Toolbox'),button('Resources',()=>setPanel('Resources'),'Library'),button('Encyclopedia',()=>setPanel('Encyclopedia'),'Search'))
-  const mathTools=boardMathTools(root,{load,save},file=>insertImage(file,[box[0]+40,box[1]+40]))
-  top.append(button('Maths tools',mathTools.open,'Calculator'))
+  const overview=el('a',{class:'ob-overview',href:'#overview',title:'Workspace overview'})
+  overview.innerHTML=icon('home',17)+'<span>Overview</span>'
+  top.append(overview,menu,button('Workspace',()=>setPanel('Workspace'),'Desktop'),button('Teaching tools',()=>setPanel('Teaching tools'),'Toolbox'),button('Resources',()=>setPanel('Resources'),'Library'),button('Encyclopedia',()=>setPanel('Encyclopedia'),'Search'))
+  const mathTools=boardMathTools(root,{load,save},(file,geometry=true)=>insertImage(file,[box[0]+40,box[1]+40],geometry))
+  let activeModel=null
+  const offlineModels=new Map(),readingModels=new Map()
+  const modelSearch=boardModelSearch(root,insertModel)
+  const returnToDrawing=button('Return to drawing',()=>{
+    activeModel=null;tool='Pen';selected.clear();setPanel('');refresh()
+    surface.focus()
+  },'Pen',true)
+  returnToDrawing.className='ob-model-done'
+  returnToDrawing.hidden=true
+  const focusMode=button('Hide panels and present',()=>setCleanView(true),'Zoom')
+  const side=el('nav',{class:'ob-side-dock','aria-label':'Presentation controls',hidden:''},
+    button('Show board tools',()=>setCleanView(false),'More'),previous.cloneNode(true),next.cloneNode(true),
+    button('Move controls to the other side',flipDock,'Pan'))
+  const [,,sideNext]=side.querySelectorAll('button'),sidePrevious=side.children[1]
+  sidePrevious.onclick=()=>switchPage(doc.current-1)
+  sideNext.onclick=()=>switchPage(doc.current+1)
+  function flipDock(){
+    root.dataset.dock=root.dataset.dock==='left'?'right':'left'
+    try{localStorage.setItem('omniboard-dock-side',root.dataset.dock)}catch{}
+    if(panelName==='Workspace')drawPanel()
+  }
+  async function setCleanView(active,requestScreen=true){
+    cleanView=active
+    root.toggleAttribute('data-clean',active)
+    side.hidden=!active
+    setPanel('',true);decorate()
+    if(active){
+      side.firstElementChild.focus()
+      if(requestScreen&&!document.fullscreenElement&&root.requestFullscreen){
+        try{await root.requestFullscreen();ownsFullscreen=true}catch{}
+      }
+    }else{
+      if(ownsFullscreen&&document.fullscreenElement===root)await document.exitFullscreen().catch(()=>{})
+      ownsFullscreen=false
+      focusMode.focus()
+    }
+  }
+  function onFullscreenChange(){
+    if(cleanView&&ownsFullscreen&&document.fullscreenElement!==root){ownsFullscreen=false;setCleanView(false,false)}
+  }
+  document.addEventListener('fullscreenchange',onFullscreenChange)
+  top.append(focusMode)
+  const browseModels=button('3D model search',modelSearch.open,'Cube')
+  browseModels.innerHTML=icon('cube',20)
+  top.append(button('Maths tools',mathTools.open,'Calculator'),browseModels)
   const tools=new Map()
-  for(const title of ['Select','Pen','Magic Pen','Erase','Shapes','Pan','Text','Laser']) {
+  for(const title of ['Select','Pen','Magic Pen','Handwriting Pen','Erase','Shapes','Pan','Text','Laser']) {
     const b=button(title,()=>{
-      if(tool===title && ['Pen','Erase','Shapes'].includes(title)) setPanel(title)
-      else { tool=title; setPanel(['Shapes','Erase'].includes(title)?title:'',true); markTool() }
+      if(tool==='Handwriting Pen'&&title!==tool)finishWriting()
+      if(tool===title && ['Pen','Erase','Shapes','Handwriting Pen'].includes(title)) setPanel(title)
+      else { tool=title; if(title==='Handwriting Pen')void prepareWriting(); setPanel(['Shapes','Erase','Handwriting Pen'].includes(title)?title:'',true); markTool() }
     },title)
     tools.set(title,b); if(title!=='Laser')toolbar.append(b)
   }
   toolbar.append(undoBtn,redoBtn)
   const imageInput=el('input',{type:'file',accept:'image/png,image/jpeg,image/webp',hidden:''})
   const restoreInput=el('input',{type:'file',accept:'.json,.omniboard',hidden:''})
-  stage.append(surface,clock,thumb,top,toolbar,navigation,panel)
+  stage.append(surface,clock,thumb,top,toolbar,navigation,panel,side,returnToDrawing)
   root.append(stage,footer,imageInput,restoreInput,pdfInput)
   controls.append(button('−',()=>zoom(1/1.25)),zoomLabel,button('+',()=>zoom(1.25)),button('Fit content',()=>{box=worldBounds(page().objects); view()},'Zoom'))
   function markTool(){
@@ -159,6 +220,7 @@ export async function mountBoard(container,{key='board',save,load}) {
     else thumb.title='Page overview'
     for(const [title,b] of tools) b.setAttribute('aria-pressed',String(title===tool))
     surface.dataset.tool=tool
+    syncModelInteraction()
   }
   function view(){
     surface.setAttribute('viewBox',box.join(' '))
@@ -173,8 +235,56 @@ export async function mountBoard(container,{key='board',save,load}) {
     view()
   }
   function refreshObjects(){
-    objects.replaceChildren(...page().objects.map(renderObject))
+    const models=new Map(Array.from(objects.children).filter(node=>node.dataset.modelUid).map(node=>[node.dataset.object,node]))
+    if(!models.size&&!page().objects.some(o=>o.kind==='model')){
+      objects.replaceChildren(...page().objects.map(o=>renderObject(o)))
+    }else{
+      const next=page().objects.map(o=>{
+        const previous=models.get(o.id)
+        if(o.kind!=='model'||previous?.dataset.modelUid!==o.modelId)return renderObject(o,true)
+        updateModelNode(previous,o)
+        return previous
+      })
+      const keep=new Set(next)
+      for(const node of Array.from(objects.children))if(!keep.has(node))node.remove()
+      let before=objects.firstChild
+      for(const node of next){
+        if(node!==before){
+          if(node.parentNode===objects&&objects.moveBefore)objects.moveBefore(node,before)
+          else objects.insertBefore(node,before)
+        }
+        before=node.nextSibling
+      }
+    }
+    for(const o of page().objects)if(o.kind==='model')updateModelContent(o)
     decorate()
+  }
+  function readModel(id){
+    if(offlineModels.has(id))return Promise.resolve(offlineModels.get(id))
+    if(!readingModels.has(id))readingModels.set(id,readOfflineModel(offlineOwner,id)
+      .catch(()=>null).then(async blob=>{
+        if(blob)await loadOfflineViewer()
+        if(!disposed&&!offlineModels.has(id))offlineModels.set(id,blob?{blob,url:URL.createObjectURL(blob)}:null)
+      }).catch(()=>{if(!disposed&&!offlineModels.has(id))offlineModels.set(id,null)})
+      .finally(()=>readingModels.delete(id)))
+    return readingModels.get(id)
+  }
+  function updateModelContent(o){
+    const slot=objects.querySelector('[data-object="'+CSS.escape(o.id)+'"] .ob-model-viewer')
+    if(!slot)return
+    if(!offlineModels.has(o.modelId)){
+      void readModel(o.modelId).then(()=>{
+        if(slot.isConnected&&!disposed){updateModelContent(o);syncModelInteraction();if(panelName==='Properties'&&selected.has(o.id))drawPanel()}
+      })
+      return
+    }
+    const asset=offlineModels.get(o.modelId),source=asset?.url||'online'
+    if(slot.dataset.source===source)return
+    const view=asset?el('model-viewer',{alt:o.title,'camera-controls':'','interaction-prompt':'none',src:asset.url}):createModelFrame(o.modelId,o.title)
+    if(asset)view.addEventListener('error',()=>status.textContent='This saved 3D file could not be rendered. Try another GLB.')
+    view.tabIndex=-1
+    slot.dataset.source=source
+    slot.replaceChildren(view)
   }
   function playAnimation(o){
     const node=objects.querySelector('[data-object="'+CSS.escape(o.id)+'"]')
@@ -182,13 +292,24 @@ export async function mountBoard(container,{key='board',save,load}) {
     const keyframes=o.animation==='Slide in'?[{translate:'-65px 0',opacity:0},{translate:'0 0',opacity:o.opacity}]:o.animation==='Pulse'?[{opacity:o.opacity},{opacity:.18},{opacity:o.opacity}]:[{opacity:0},{opacity:o.opacity}]
     node.animate(keyframes,{duration:650,easing:'ease-out'})
   }
+  function syncModelInteraction(){
+    if(tool!=='Select'||selected.size!==1||!selected.has(activeModel))activeModel=null
+    for(const viewer of objects.querySelectorAll('.ob-model-viewer')){
+      const interactive=viewer.parentNode.dataset.object===activeModel
+      viewer.classList.toggle('interactive',interactive)
+      if(viewer.firstElementChild)viewer.firstElementChild.tabIndex=interactive?0:-1
+    }
+    returnToDrawing.hidden=!activeModel
+  }
   function decorate(){
-    over.replaceChildren(...page().objects.filter(o=>selected.has(o.id)).map(selectionOutline))
+    syncModelInteraction()
+    const current=pickObjects(),unit=1/(surface.getScreenCTM()?.a||1)
+    over.replaceChildren(...(cleanView?[]:current.map(o=>selectionOutline(o,tool==='Select'&&current.length===1,unit))))
     if(guide) over.append(instrument(guide))
   }
   function refresh(){
-    previous.disabled=doc.current===0
-    next.disabled=doc.current===doc.pages.length-1
+    previous.disabled=sidePrevious.disabled=doc.current===0
+    next.disabled=sideNext.disabled=doc.current===doc.pages.length-1
     addPage.disabled=doc.pages.length>=300
     nameButton.lastChild.textContent=(doc.current+1)+' / '+doc.pages.length
     view(); refreshObjects(); markTool()
@@ -218,12 +339,15 @@ export async function mountBoard(container,{key='board',save,load}) {
   function restore(redo){
     const from=(redo?future:history).get(page().id)
     if(!from?.length) return
+    resetWriting()
     const to=redo?history:future, stack=to.get(page().id)??[]
     stack.push(copy(page())); to.set(page().id,stack)
     doc.pages[doc.current]=from.pop()
     selected.clear(); refresh(); persist()
   }
   function switchPage(i){
+    if(!doc.pages[i])return
+    resetWriting()
     doc.current=i; selected.clear(); guide=null; box=[0,0,1200,720]; refresh(); if(root.dataset.mode==='Presenting')page().objects.forEach(playAnimation);persist()
   }
   function setPanel(name,force=false){
@@ -320,11 +444,35 @@ export async function mountBoard(container,{key='board',save,load}) {
         add(button('Put away',()=>{guide=null;decorate();drawPanel()}))
       }
     }
+    if(panelName==='Handwriting Pen'){
+      const languages=el('select',{onchange:e=>{writingLanguage=e.target.value;writingRun++;inkChoices=[];void prepareWriting();scheduleWriting();drawPanel()}})
+      for(const [code,label] of Object.entries(writingLanguages))languages.append(el('option',{value:code},label))
+      languages.value=writingLanguage
+      const options=el('div',{class:'ob-ink-alternatives','aria-label':'Handwriting suggestions'})
+      for(const choice of inkChoices)options.append(button(choice,()=>acceptWritingChoice(choice)))
+      add(field('Writing language',languages),
+        el('p',{role:'status'},readyWriting.has(writingLanguage)||readyWriting.has('auto')&&supportsOfflineInk(writingLanguage)
+          ?'Offline handwriting is ready in this tab.'
+          :supportsOfflineInk(writingLanguage)?'Preparing the handwriting model takes one download.':'This language uses device recognition when available.'),
+        ...(supportsOfflineInk(writingLanguage)?[button('Prepare offline recognition',prepareWriting)]:[]),
+        options,field('Use configured local vision for difficult handwriting',tick(writingVision,v=>{writingVision=v})),
+        button('Convert now',()=>finishWriting()),button('Correct handwriting',editWriting),button('Start another word',()=>{resetWriting();drawPanel();status.textContent='Ready for the next word.'}),
+        el('p',{},'Pause after a word or short line. Choose a suggestion when available. Low-confidence handwriting stays as ink.'))
+    }
     if(panelName==='Properties'){
       const selectedObjects=pickObjects(), o=selectedObjects[0]
+      const middle=box[0]+box[2]/2
+      panel.dataset.side=o&&o.x<middle?'right':'left'
       if(!o) {add(el('p',{},'Choose Select, then tap an object.'));return}
       add(field('Lock position',tick(selectedObjects.every(o=>o.locked),v=>change(()=>selectedObjects.forEach(o=>o.locked=v)))))
       if(selectedObjects.length===1) {
+        if(o.kind==='model'){
+          const saved=offlineModels.get(o.modelId)
+          add(el('p',{},o.title),button('Interact with model',()=>enterModel(o),'Cube',true),
+            el('p',{},saved?'Saved on this device':'Attach a GLB that you own or have permission to download.'),
+            button(saved?'Replace offline GLB':'Save for offline',()=>attachModel(o),'File',true))
+          if(saved)add(button('Download offline page',downloadOfflinePage,'File',true))
+        }
         const link=el('input',{type:'url',placeholder:'https://…',value:o.href||'',maxlength:2048})
         link.onchange=()=>{let href='';try{if(link.value){const u=new URL(link.value);if(!['https:','http:'].includes(u.protocol))throw Error();href=u.href}change(()=>o.href=href)}catch{status.textContent='Use a valid http or https web address';link.value=o.href||''}}
         add(field('Web link',link))
@@ -338,12 +486,26 @@ export async function mountBoard(container,{key='board',save,load}) {
         const update=(prop,v)=>change(()=>{o[prop]=v;if(o.kind==='text') textSize(o)})
         add(field('Left',number(o.x,-1e6,1e6,v=>update('x',v),.1)),field('Top',number(o.y,-1e6,1e6,v=>update('y',v),.1)),
           field('Rotation (°)',number(o.angle,-360,360,v=>update('angle',v))),field('Opacity',number(o.opacity,.05,1,v=>update('opacity',v),.05)))
-        if(o.kind!=='image') add(field('Colour',chooseColor(o.color,v=>update('color',v))))
+        if(o.kind==='shape')add(field('Outline colour',chooseColor(o.color,v=>update('color',v))))
+        if(o.kind==='image')add(field('Show border',tick(o.border,v=>update('border',v))),
+          field('Border colour',chooseColor(o.color,v=>change(()=>{o.color=v;o.border=true}))),
+          field('Border width',number(o.width,1,100,v=>change(()=>{o.width=v;o.border=true}))),
+          field('Background colour',chooseColor(o.fill&&o.fill!=='none'?o.fill:'#fffefa',v=>update('fill',v))),
+          button('Clear background',()=>update('fill','none')))
+        if(o.inkMask)add(field('Geometry stroke colour',chooseColor(o.geometryInk||o.color,v=>update('geometryInk',v))),
+          button('Restore original stroke',()=>update('geometryInk',undefined)))
+        if(o.fillMask)add(field('Geometry inside colour',chooseColor(o.geometryFill||'#cde0d5',v=>update('geometryFill',v))),
+          button('Restore original inside',()=>update('geometryFill',undefined)))
+        if(o.kind==='ink'||o.kind==='text')add(field('Colour',chooseColor(o.color,v=>update('color',v))))
+        if(!o.locked)add(field('Scale (%)',number(100,10,400,v=>change(()=>resizeObject(o,copy(o),v/100,bounds(o).slice(0,2))))))
         if(o.kind==='text'){
           const content=el('textarea',{maxlength:25000,onchange:e=>update('value',e.target.value)});content.value=o.value
           add(field('Text',content),field('Size',number(o.fontSize,6,256,v=>update('fontSize',v))),field('Typeface',select(['sans-serif','serif','monospace'],o.font,v=>update('font',v))))
           add(field('Line height',number(o.leading??1.25,.8,3,v=>update('leading',v),.05)),field('Letter spacing',number(o.tracking??0,0,20,v=>update('tracking',v),.5)),field('Alignment',select(['left','center','right'],o.align??'left',v=>update('align',v))))
           for(const property of ['bold','italic','underline','strikethrough']) add(field(property[0].toUpperCase()+property.slice(1),tick(o[property],v=>update(property,v))))
+        } else if(o.kind==='model'){
+          add(field('Width',number(o.w,1,1e6,v=>update('w',v),.1)),
+            field('Height',number(o.h,1,1e6,v=>update('h',v),.1)))
         } else if(o.kind==='shape'||o.kind==='image'){
           add(field('Width',number(o.w,o.kind==='image'?1:-1e6,1e6,v=>update('w',v),.1)),field('Height',number(o.h,o.kind==='image'?1:-1e6,1e6,v=>update('h',v),.1)))
           if(o.kind==='shape') add(field('Fill',chooseColor(o.fill==='none'?'#cde0d5':o.fill,v=>update('fill',v))),button('Remove fill',()=>update('fill','none')),field('Stroke style',select(['solid','dashed','dotted'],o.dash,v=>update('dash',v))))
@@ -383,6 +545,7 @@ export async function mountBoard(container,{key='board',save,load}) {
     if(panelName==='Workspace'){
       add(button('Board navigator',()=>setPanel('Board navigator')),button(root.dataset.mode==='Presenting'?'Preparation mode':'Presenting mode',()=>{root.dataset.mode=root.dataset.mode==='Presenting'?'Preparation':'Presenting';setPanel('')}),
         button('Fullscreen',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await root.requestFullscreen()}catch{status.textContent='Fullscreen unavailable'}}),
+        button('Hide panels and present',()=>setCleanView(true)),button('Move side controls '+(root.dataset.dock==='left'?'right':'left'),flipDock),
         button('My notebooks',()=>location.hash='notebooks'),button('Virtual labs',()=>location.hash='labs'),button('Workspace overview',()=>location.hash='overview'))
     }
     if(panelName==='Resources'){
@@ -390,7 +553,7 @@ export async function mountBoard(container,{key='board',save,load}) {
         if(!entry||!Array.isArray(entry.items))continue
         add(button('Insert '+entry.title,()=>{clip=copy(entry.items);const [x,y]=worldBounds(clip);for(const o of clip){o.x+=box[0]+40-x;o.y+=box[1]+40-y}paste();setPanel('')}))
       }
-      add(button('Insert image',()=>imageInput.click()),button('Import PDF slides',()=>pdfInput.click()),button('3D model library',()=>location.hash='models'),button('Curriculum',()=>location.hash='curriculum'),button('My notebooks',()=>location.hash='notebooks'))
+      add(button('Insert image',()=>imageInput.click()),button('Import PDF slides',()=>pdfInput.click()),button('Curriculum',()=>location.hash='curriculum'),button('My notebooks',()=>location.hash='notebooks'))
     }
     if(panelName==='Encyclopedia'){
       add(button('Search workspace',()=>document.querySelector('.searchbtn').click()),button('Open project tutor',()=>location.hash='assistant'))
@@ -437,11 +600,60 @@ export async function mountBoard(container,{key='board',save,load}) {
   function base(kind,x,y){
     return {id:uid(),kind,x,y,angle:0,color:ink,width,opacity}
   }
+  function attachModel(o){
+    const input=el('input',{type:'file',accept:'.glb'})
+    input.onchange=async()=>{
+      const file=input.files[0]
+      if(!file)return
+      status.textContent='Saving 3D model…'
+      try{
+        // Prepare the export runtime while the device can reach the signed-in workspace.
+        void offlineViewerSource().catch(()=>{})
+        const blob=await saveOfflineModel(offlineOwner,o.modelId,file)
+        if(disposed)return
+        if(offlineModels.get(o.modelId))URL.revokeObjectURL(offlineModels.get(o.modelId).url)
+        offlineModels.set(o.modelId,{blob,url:URL.createObjectURL(blob)})
+        refreshObjects()
+        if(panelName==='Properties')drawPanel()
+        status.textContent='3D file saved for offline use.'
+      }catch(error){status.textContent=error.message||'Could not save the offline model.'}
+    }
+    input.click()
+  }
+  async function downloadOfflinePage(){
+    const snapshot=copy(page())
+    try{
+      const ids=new Set(snapshot.objects.filter(o=>o.kind==='model').map(o=>o.modelId))
+      const assets=new Map()
+      for(const id of ids){
+        await readModel(id)
+        if(offlineModels.get(id))assets.set(id,offlineModels.get(id).blob)
+      }
+      const file=await offlinePageFile(snapshot,pageSVG(snapshot,'offline-paper'),assets)
+      download((snapshot.name.replace(/[^\p{L}\p{N} _-]/gu,'').trim()||'OmniBoard')+' - offline.html',file)
+      status.textContent='Offline page downloaded.'
+    }catch(error){status.textContent=error.message||'Could not download this offline page.'}
+  }
+  function enterModel(o){
+    tool='Select';selected=new Set([o.id]);activeModel=o.id
+    setPanel('');decorate()
+    returnToDrawing.focus()
+  }
+  function insertModel(model){
+    if(!isModelId(model.id))throw Error('This model is unavailable.')
+    if(page().objects.length>=30000)throw Error('This page is full. Add another page to insert a model.')
+    const w=box[2]*.56,h=box[3]*.65
+    const o={...base('model',box[0]+(box[2]-w)/2,box[1]+(box[3]-h)/2),w,h,opacity:1,modelId:model.id,title:String(model.name||'3D model').slice(0,200),creator:String(model.creator||'').slice(0,100)}
+    tool='Select'
+    setPanel('')
+    change(()=>{page().objects.unshift(o);selected=new Set([o.id])})
+    setPanel('Properties',true)
+  }
   function textSize(o){
     const ctx=document.createElement('canvas').getContext('2d')
     ctx.font=`${o.italic?'italic ':''}${o.bold?'bold ':''}${o.fontSize}px ${o.font}`
     const lines=o.value.split('\n')
-    o.w=Math.max(1,...lines.map(line=>ctx.measureText(line).width+(o.tracking??0)*Math.max(0,Array.from(line).length-1)));o.h=lines.length*o.fontSize*(o.leading??1.25)
+    o.w=Math.max(1,...lines.map(line=>(ctx.measureText(line).width+(o.tracking??0)*Math.max(0,Array.from(line).length-1))*(o.stretch??1)));o.h=lines.length*o.fontSize*(o.leading??1.25)
   }
   function position(e,grid=false) {
     const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(surface.getScreenCTM().inverse())
@@ -486,14 +698,14 @@ export async function mountBoard(container,{key='board',save,load}) {
   }
   const activeTouches=new Map(),writers=new Map()
   function newInk(x,y,pressure){
-    if(tool==='Magic Pen')return {...base('ink',x,y),points:[[0,0,pressure||.5]],tool:'Pen'}
+    if(tool==='Magic Pen'||tool==='Handwriting Pen')return {...base('ink',x,y),points:[[0,0,pressure||.5]],tool:'Pen'}
     return {...base('ink',x,y),points:[[0,0,pressure||.5]],tool:pen,stamp:pen==='Stamp pen'?stamp:undefined,brushImage:pen==='Image pen'?brushImage:undefined,width:width*({Highlighter:4,Marker:2,Pencil:.6,Calligraphy:1.8,Paintbrush:2}[pen]??1),opacity:opacity*(pen==='Highlighter'?.32:pen==='Pencil'?.8:1)}
   }
   function down(e){
     if(e.button!==0 && e.button!==1) return
     if(tool==='Pen'&&pen==='Image pen'&&!brushImage){setPanel('Pen',true);status.textContent='Choose a brush image';return}
     if(e.pointerType==='touch'&&gesture?.pointerType==='pen')return
-    if(!gesture&&palmErase&&e.pointerType==='touch'&&Math.min(e.width,e.height)>45){
+    if(!gesture&&palmErase&&['Pen','Magic Pen','Handwriting Pen'].includes(tool)&&e.pointerType==='touch'&&Math.min(e.width,e.height)>45){
       const point=position(e);checkpoint();surface.setPointerCapture(e.pointerId);gesture={type:'palm',id:e.pointerId,drawing:true}
       page().objects=page().objects.flatMap(o=>o.kind==='ink'?eraseInk(o,...point,eraserSize*2):[o]);redrawSoon();return
     }
@@ -515,11 +727,11 @@ export async function mountBoard(container,{key='board',save,load}) {
     }
     if(gesture) return
     surface.focus({preventScroll:true});surface.setPointerCapture(e.pointerId)
-    const point=position(e,tool!=='Pen'&&tool!=='Magic Pen'),[x,y]=point
+    const point=position(e,!['Pen','Magic Pen','Handwriting Pen'].includes(tool)),[x,y]=point
     if(e.target.closest('[data-instrument]') && guide){
       gesture={type:'guide',start:point,origin:[guide.x,guide.y],id:e.pointerId};return
     }
-    if(panelName && !['Geometry','Properties'].includes(panelName)) setPanel('')
+    if(panelName && !['Geometry','Properties','Handwriting Pen'].includes(panelName)) setPanel('')
     if(e.button===1||tool==='Pan'||e.altKey) {
       gesture={type:'pan',start:[e.clientX,e.clientY],box:[...box],scale:surface.getScreenCTM().a,id:e.pointerId};return
     }
@@ -536,15 +748,29 @@ export async function mountBoard(container,{key='board',save,load}) {
       })))
       root.append(dialog);dialog.addEventListener('close',()=>dialog.remove(),{once:true});dialog.showModal();input.focus();return
     }
+    if(tool==='Handwriting Pen'){clearTimeout(writingTimer);writingRun++}
     if(tool==='Select'){
-      const target=e.target.closest('[data-object]')?.getAttribute('data-object')
-      if(!target){selected.clear();refresh();return}
+      const control=e.target.closest('[data-transform]'),handle=control?.dataset.transform,o=pickObjects()[0]
+      if(handle&&o&&!o.locked){
+        const original=copy(o),[a,b,w,h]=bounds(o)
+        const direction=control.dataset.edge
+        const anchor=handle==='rotate'?[a+w/2,b+h/2]:resizeAnchor(o,direction)
+        const [rx,ry]=rotatePoint(...anchor,o.angle),pivot=[o.x+rx,o.y+ry]
+        gesture={type:handle,id:e.pointerId,o,original,anchor,pivot,start:position(e),direction}
+        return
+      }
+      const permission=12/(surface.getScreenCTM()?.a||1)
+      const target=e.target.closest('[data-object]')?.getAttribute('data-object')||
+        page().objects.findLast(o=>o.kind==='ink'&&inkHit(o,x,y,permission))?.id
+      if(!target){selected.clear();if(panelName==='Properties')setPanel('',true);refresh();return}
       if(e.shiftKey && selected.has(target)) selected.delete(target)
       else {if(!e.shiftKey&&!selected.has(target)) selected.clear();selected.add(target)}
       const group=page().objects.find(o=>o.id===target)?.group
       if(group){const enabled=selected.has(target);for(const o of page().objects.filter(o=>o.group===group)){if(enabled)selected.add(o.id);else selected.delete(o.id)}}
       const originals=pickObjects().filter(o=>!o.locked).map(o=>[o,o.x,o.y])
       gesture={type:'move',start:point,originals,moved:false,id:e.pointerId}
+      if(selected.size)panelName='Properties'
+      else if(panelName==='Properties')panelName=''
       refresh();return
     }
     checkpoint();selected.clear()
@@ -565,7 +791,7 @@ export async function mountBoard(container,{key='board',save,load}) {
   function move(e){
     if(e.pointerType==='touch' && activeTouches.has(e.pointerId)) activeTouches.set(e.pointerId,[e.clientX,e.clientY])
     if(writers.has(e.pointerId)){sampleInk(writers.get(e.pointerId),e);redrawSoon();return}
-    if(gesture?.id===e.pointerId&&gesture.o?.kind==='ink'){
+    if(gesture?.drawing&&gesture.id===e.pointerId&&gesture.o?.kind==='ink'){
       sampleInk(gesture.o,e);frameObject(gesture.o);return
     }
     if(!gesture){if(tool==='Erase')measureErase(position(e));return}
@@ -594,6 +820,22 @@ export async function mountBoard(container,{key='board',save,load}) {
       guide.x=gesture.origin[0]+x-gesture.start[0];guide.y=gesture.origin[1]+y-gesture.start[1];decorate();return
     }
     const [sx,sy]=position(e,true), dx=sx-gesture.start[0],dy=sy-gesture.start[1]
+    if(gesture.type==='resize'||gesture.type==='rotate'){
+      const {o,original,anchor,pivot,start}=gesture
+      if(!gesture.moved){
+        if(Math.hypot(x-start[0],y-start[1])<1)return
+        checkpoint();gesture.moved=true
+      }
+      const vx=start[0]-pivot[0],vy=start[1]-pivot[1],px=x-pivot[0],py=y-pivot[1]
+      if(gesture.type==='resize'){
+        const [scaleX,scaleY]=resizeFactors(gesture.direction,start,[x,y],pivot,original.angle,e.shiftKey)
+        resizeObject(o,original,scaleX,anchor,scaleY)
+      }else{
+        const angle=original.angle+(Math.atan2(py,px)-Math.atan2(vy,vx))*180/Math.PI
+        rotateObject(o,original,e.shiftKey?Math.round(angle/15)*15:angle,anchor)
+      }
+      redrawSoon();return
+    }
     if(gesture.type==='move'){
       if(!gesture.originals.length||!gesture.moved && Math.hypot(dx,dy)<1) return
       if(!gesture.moved){checkpoint();gesture.moved=true}
@@ -623,7 +865,7 @@ export async function mountBoard(container,{key='board',save,load}) {
     }
     activeTouches.delete(e.pointerId)
     if(!gesture || gesture.type!=='pinch' && gesture.id!==e.pointerId) return
-    if(gesture.type==='Shapes'||(['Magic Pen','Pen'].includes(gesture.type)&&e.type==='pointerup')) move(e)
+    if(gesture.type==='Shapes'||(['Magic Pen','Pen','Handwriting Pen','rotate','resize'].includes(gesture.type)&&e.type==='pointerup')) move(e)
     if(e.type==='pointerup'&&gesture.type==='Erase'&&eraser==='Area'){
       const [a,b]=gesture.start,[x,y]=position(e)
       page().objects=page().objects.filter(o=>{
@@ -635,6 +877,11 @@ export async function mountBoard(container,{key='board',save,load}) {
       const o=gesture.o,r=recognize(o.points)
       if(r){Object.assign(o,{kind:'shape',tool:r.tool,angle:r.angle??0,w:r.w,h:r.h,x:o.x+r.x,y:o.y+r.y,fill:'none',dash});delete o.points}
     }
+    if(gesture.type==='Handwriting Pen'&&e.type==='pointerup'&&gesture.o){
+      writingItems.push(gesture.o)
+      if(writingItems.length>64)writingItems.shift()
+      scheduleWriting()
+    }
     const completedInk=['Magic Pen','Pen'].includes(gesture.type)&&!panelName?gesture.o:null
     const changed=gesture.drawing||gesture.moved
     const trail=gesture.trail
@@ -643,7 +890,9 @@ export async function mountBoard(container,{key='board',save,load}) {
     if(frame){cancelAnimationFrame(frame);frame=0}
     if(completedInk){
       const node=objects.querySelector('[data-object="'+CSS.escape(completedInk.id)+'"]')
-      if(node)node.replaceWith(renderObject(completedInk))
+      if(node&&completedInk.kind==='ink'&&completedInk.tool==='Pen')updatePen(node,completedInk,paintedPoints)
+      else if(node)node.replaceWith(renderObject(completedInk))
+      else objects.append(renderObject(completedInk))
       decorate();undoBtn.disabled=false;redoBtn.disabled=true;edit.disabled=true
       thumb.textContent='▤';thumb.title='Page overview';thumb.setAttribute('aria-label',thumb.title)
       persist()
@@ -655,6 +904,7 @@ export async function mountBoard(container,{key='board',save,load}) {
     if(!o)return
     const destination=o.pageLink&&doc.pages.findIndex(p=>p.id===o.pageLink)
     if(typeof destination==='number'&&destination>=0)switchPage(destination)
+    else if(o.kind==='model')enterModel(o)
     else playAnimation(o)
   })
   surface.addEventListener('pointerdown',down)
@@ -706,13 +956,139 @@ export async function mountBoard(container,{key='board',save,load}) {
     else if(cmd&&['c','x','d'].includes(k)&&selected.size){e.preventDefault();clip=copy(pickObjects());if(k==='x') removeSelected();if(k==='d') paste()}
     else if(cmd&&k==='v'&&clip.length){e.preventDefault();paste()}
     else if(k==='delete'||k==='backspace'){e.preventDefault();removeSelected()}
-    else if(k==='escape'){selected.clear();setPanel('');decorate();edit.disabled=true}
+    else if(k==='escape'){if(cleanView){setCleanView(false);return}selected.clear();setPanel('');decorate();edit.disabled=true}
     else if(['v','p','m','e','h','t'].includes(k)&&!cmd){tool=({v:'Select',p:'Pen',m:'Magic Pen',e:'Erase',h:'Pan',t:'Text'})[k];markTool()}
     else if(['pageup','pagedown'].includes(k)){e.preventDefault();switchPage(Math.max(0,Math.min(doc.pages.length-1,doc.current+(k==='pagedown'?1:-1))))}
     else if(selected.size && ['arrowleft','arrowright','arrowup','arrowdown'].includes(k)){
       e.preventDefault();const step=e.shiftKey?10:1;change(()=>pickObjects().filter(o=>!o.locked).forEach(o=>{o.x+=step*((k==='arrowright')-(k==='arrowleft'));o.y+=step*((k==='arrowdown')-(k==='arrowup'))}))
     }
   })
+  function resetWriting(){
+    clearTimeout(writingTimer)
+    writingRun++
+    writingItems=[]
+    inkChoices=[]
+  }
+  function scheduleWriting(){
+    clearTimeout(writingTimer)
+    writingTimer=setTimeout(()=>{if(!gesture)void finishWriting()},1400)
+  }
+  function writingBatch(){
+    const items=writingItems.filter(item=>page().objects.includes(item))
+    return {items,strokes:items.map(item=>item.points.map(([x,y])=>[x+item.x,y+item.y]))}
+  }
+  function replaceWriting(items,value){
+    const [x,y,,h]=worldBounds(items)
+    const first=items[0],fontSize=Math.max(14,Math.min(160,(h-48)*.9))
+    const text={...base('text',x+24,y+24-fontSize*.22),color:first.color,value,fontSize,font:'sans-serif'}
+    textSize(text)
+    change(()=>{
+      const start=page().objects.indexOf(first),inkSet=new Set(items)
+      page().objects=page().objects.filter(item=>!inkSet.has(item))
+      page().objects.splice(start,0,text)
+    })
+  }
+  async function prepareWriting(){
+    const language=writingLanguage
+    if(!supportsOfflineInk(language)||readyWriting.has('auto')||readyWriting.has(language))return
+    if(!preparingWriting.has(language)){
+      status.textContent='Downloading offline handwriting recognition…'
+      preparingWriting.set(language,prepareOfflineInk(language).then(()=>{
+        readyWriting.add(language)
+        if(!disposed&&language===writingLanguage){
+          status.textContent='Offline handwriting is ready.'
+          if(panelName==='Handwriting Pen')drawPanel()
+        }
+      }).catch(error=>{
+        if(!disposed&&language===writingLanguage)status.textContent=error.message
+      }).finally(()=>preparingWriting.delete(language)))
+    }
+    await preparingWriting.get(language)
+  }
+  function writingCanvas(items,strokes){
+    const [x,y,w,h]=worldBounds(items),canvas=el('canvas')
+    const scale=Math.min(3,740/Math.max(w,h))
+    canvas.width=Math.max(1,Math.ceil(w*scale));canvas.height=Math.max(1,Math.ceil(h*scale))
+    const context=canvas.getContext('2d')
+    context.fillStyle='#ffffff';context.fillRect(0,0,canvas.width,canvas.height)
+    context.scale(scale,scale)
+    context.strokeStyle='#111111';context.fillStyle='#111111';context.lineCap='round';context.lineJoin='round'
+    for(const stroke of strokes){
+      context.lineWidth=Math.max(3,2/scale)
+      context.beginPath()
+      if(stroke.length===1){context.arc(stroke[0][0]-x,stroke[0][1]-y,2,0,Math.PI*2);context.fill();continue}
+      stroke.forEach(([a,b],index)=>index?context.lineTo(a-x,b-y):context.moveTo(a-x,b-y))
+      context.stroke()
+    }
+    // Remove the general notebook export margin so small words remain legible.
+    const pad=Math.min(18,Math.max(1,(Math.min(w,h)-48)*.1))
+    const cropped=el('canvas')
+    cropped.width=Math.max(1,Math.ceil((w-48+2*pad)*scale))
+    cropped.height=Math.max(1,Math.ceil((h-48+2*pad)*scale))
+    const crop=cropped.getContext('2d')
+    crop.fillStyle='#fff';crop.fillRect(0,0,cropped.width,cropped.height)
+    crop.drawImage(canvas,-(24-pad)*scale,-(24-pad)*scale)
+    return cropped
+  }
+  function acceptWritingChoice(value){
+    const {items}=writingBatch()
+    if(items.length){resetWriting();replaceWriting(items,value)}
+  }
+  async function finishWriting(){
+    clearTimeout(writingTimer)
+    const {items,strokes}=writingBatch()
+    if(!items.length)return
+    const language=writingLanguage,run=++writingRun
+    let value='',choices=[],canvas
+    if(supportsOfflineInk(language)){
+      try{
+        await prepareWriting()
+        if(run!==writingRun||disposed)return
+        if(readyWriting.has(language)||readyWriting.has('auto')){
+          canvas=writingCanvas(items,strokes)
+          const result=await recognizeOfflineInk(canvas,language)
+          value=result.text;choices=result.choices
+        }
+      }catch(error){if(run===writingRun)status.textContent=error.message}
+    }
+    if(run!==writingRun||disposed)return
+    if(!value&&writingVision){
+      try{
+        canvas??=writingCanvas(items,strokes)
+        const result=await api('board-study','POST',{image:canvas.toDataURL('image/png').split(',')[1],task:'Read a pen sample',language},{timeout:35000})
+        value=result.answer?.trim()||''
+      }catch(error){if(run===writingRun)status.textContent=error.message}
+    }
+    if(!value&&!choices.length)value=await handwriting.recognize(strokes,language)
+    if(run!==writingRun||disposed||!items.every(item=>page().objects.includes(item)))return
+    if(value&&value.length<=100){
+      resetWriting();replaceWriting(items,value)
+    }else{
+      inkChoices=choices
+      status.textContent=choices.length?'Choose a transcription or keep the original ink.':'Could not confidently read this handwriting. Ink kept.'
+      if(panelName==='Handwriting Pen')drawPanel()
+    }
+  }
+  function editWriting(){
+    const {items,strokes}=writingBatch()
+    if(!items.length){status.textContent='Write a word with Handwriting Pen first.';return}
+    clearTimeout(writingTimer);writingRun++
+    const box=el('dialog',{class:'ob-text-dialog','aria-label':'Correct handwriting'})
+    const input=el('input',{type:'text',maxlength:100,placeholder:'Type the intended word',dir:'auto'})
+    const remember=tick(false,()=>{})
+    const form=el('form',{},el('strong',{},'Correct handwriting'),field('Recognized text',input),
+      field('Learn this example on this device',remember))
+    form.append(el('div',{},button('Cancel',()=>box.close()),el('button',{type:'submit'},'Insert text')))
+    form.onsubmit=event=>{
+      event.preventDefault()
+      const value=input.value.trim()
+      if(!value||!items.every(item=>page().objects.includes(item)))return
+      const taught=!remember.checked||teachWriting(strokes,writingLanguage,value)
+      resetWriting();replaceWriting(items,value);box.close()
+      if(!taught)status.textContent='Text inserted. This device could not save the handwriting example.'
+    }
+    box.append(form);root.append(box);box.addEventListener('close',()=>box.remove(),{once:true});box.showModal();input.focus()
+  }
   async function boardSnapshot(){
     const r=surface.getBoundingClientRect(),matrix=surface.getScreenCTM().inverse()
     const a=new DOMPoint(r.left,r.top).matrixTransform(matrix),b=new DOMPoint(r.right,r.bottom).matrixTransform(matrix)
@@ -722,7 +1098,7 @@ export async function mountBoard(container,{key='board',save,load}) {
     const url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(svg)],{type:'image/svg+xml'}))
     try{const image=new Image();image.src=url;await image.decode();return image}finally{URL.revokeObjectURL(url)}
   }
-  async function insertImage(file,point){
+  async function insertImage(file,point,geometry=false){
     if(!file) return
     try{
       if(!['image/png','image/jpeg','image/webp'].includes(file.type) || file.size>4e6) throw new Error('Choose a PNG, JPEG or WebP image under 4 MB.')
@@ -730,7 +1106,11 @@ export async function mountBoard(container,{key='board',save,load}) {
       const img=new Image();img.src=src;await img.decode()
       if(!root.isConnected) return
       const size=Math.min(1,box[2]*.6/img.naturalWidth,box[3]*.6/img.naturalHeight)
-      change(()=>{const o={...base('image',point[0],point[1]),w:img.naturalWidth*size,h:img.naturalHeight*size,src};page().objects.push(o);selected=new Set([o.id]);tool='Select'})
+      const x=geometry?box[0]+(box[2]-img.naturalWidth*size)/2:point[0]
+      const y=geometry?box[1]+(box[3]-img.naturalHeight*size)/2:point[1]
+      const colours=geometry?geometryMasks(img):{}
+      change(()=>{const o={...base('image',x,y),w:img.naturalWidth*size,h:img.naturalHeight*size,src,...colours};page().objects.push(o);selected=new Set([o.id]);tool='Select';if(geometry)panelName='Properties'})
+      return true
     }catch(e){status.textContent=e.message||'Could not read this image.'}
   }
   imageInput.addEventListener('change',async()=>{const file=imageInput.files[0];imageInput.value='';await insertImage(file,[box[0]+box[2]*.2,box[1]+box[3]*.2])})
@@ -798,10 +1178,11 @@ export async function mountBoard(container,{key='board',save,load}) {
     frame.contentWindow.addEventListener('afterprint',()=>frame.remove(),{once:true})
     requestAnimationFrame(()=>frame.contentWindow?.print())
   }
-  function cleanup(){mathTools.dispose();clearInterval(clockTick);kit.close();disposed=true;cancelAnimationFrame(frame);if(gesture?.drawing || gesture?.moved || writers.size) persist();observer.disconnect()}
+  function cleanup(){for(const asset of offlineModels.values())if(asset)URL.revokeObjectURL(asset.url);offlineModels.clear();resetWriting();handwriting.close();document.removeEventListener('fullscreenchange',onFullscreenChange);mathTools.dispose();modelSearch.dispose();clearInterval(clockTick);kit.close();disposed=true;cancelAnimationFrame(frame);if(gesture?.drawing || gesture?.moved || writers.size) persist();observer.disconnect()}
   const observer=new MutationObserver(()=>{if(!root.isConnected) cleanup()})
   observer.observe(document.documentElement,{subtree:true,childList:true})
   mounted.set(container,cleanup)
   refresh()
+  if(initialModel){try{insertModel(initialModel)}catch(error){status.textContent=error.message}}
   return cleanup
 }

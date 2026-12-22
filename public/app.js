@@ -1,28 +1,53 @@
 import { workspaceId } from './workspace-id.js';
 import {api,esc,icon,dialog,bindForm,toast} from './ui.js';
 import {workspace} from './store.js';
-import {auth,field,settings,accountToken,applyAppearance} from './account.js';
+import {auth,field,settings,accountToken,applyAppearance,accountPage,profilePhoto} from './account.js';
+import {mountFeedback,supportEmail} from './feedback.js';
 function keepNavigationLocal(event){
  const a=event.target.closest?.('a[href]');if(!a)return;
  const url=new URL(a.getAttribute('href'),location.href);
+ if(a.hasAttribute('data-feedback-email')&&url.protocol==='mailto:'&&url.pathname===supportEmail)return;
  if(url.origin!==location.origin && !(a.hasAttribute('download')&&['blob:','data:'].includes(url.protocol))){
   event.preventDefault();event.stopImmediatePropagation();toast('This resource is outside the offline workspace.');
  }
 }
 for(const type of ['click','auxclick'])document.addEventListener(type,keepNavigationLocal,true);
 const pages=[
- ['overview','Overview','home'],['board','Whiteboard','board'],['labs','Virtual labs','lab'],['models','3D model library','cube'],['math','Mathematics','chart'],['notebooks','My notebooks','book'],['classrooms','Classrooms','class'],['curriculum','Curriculum','layers'],['assistant','AI tutor','tutor'],['progress','Learning progress','activity'],['settings','Settings','settings']
+ ['overview','Overview','home'],['board','Whiteboard','board'],['labs','Virtual labs','lab'],['math','Maths teaching tools','chart'],['notebooks','My notebooks','book'],['curriculum','Curriculum','layers'],['assistant','Teaching assistant','tutor'],['progress','Teaching history','activity'],['feedback','Feedback and support','tutor'],['settings','Settings','settings']
 ];
-const studios=[['graphing','2D graphing','chart'],['graph3d','3D graphing','cube'],['geometry','Geometry tools','pencil'],['calculators','Calculators','grid'],['simulations','Omni Physics Lab','activity'],['chemstudio','Chemistry bench','lab'],['anatomy','Anatomy explorer','science']];
-let user=null,store,cleanup,serial=0,online=true;
+const studios=[['graphing','2D graphing','chart'],['graph3d','3D graphing','cube'],['geometry','Geometry tools','pencil'],['calculators','Calculators','grid'],['simulations','Omni Physics Lab','activity'],['chemstudio','Chemistry bench','lab'],['anatomy','Anatomy explorer','science'],['model-search','3D model search','cube']];
+let user=null,store,cleanup,serial=0,online=true,mail=false,previousPage='',sessionExpiresAt=0;
+let requireLogin=location.hostname.endsWith('.embarko.app');
+const authPages=new Set(['login','register','forgot','verify','reset']);
 window.addEventListener('unhandledrejection',e=>{toast(e.reason?.message||'This operation could not be completed.');});
-try{({user}=await api('me'));if(user)sessionStorage.setItem('offline-user',JSON.stringify(user));else sessionStorage.removeItem('offline-user');}catch{online=false;user=JSON.parse(sessionStorage.getItem('offline-user')||'null');}
-store=workspace(user);await store.init();applyAppearance(await store.load('appearance'));
+try{
+ const state=await api('me','GET',undefined,{timeout:8000});
+ ({user,mail,sessionExpiresAt}=state);
+ requireLogin ||= state.requireLogin;
+ if(user&&!requireLogin)sessionStorage.setItem('offline-user',JSON.stringify(user));
+ else sessionStorage.removeItem('offline-user');
+}catch{
+ online=false;
+ if(!requireLogin)user=JSON.parse(sessionStorage.getItem('offline-user')||'null');
+ if(user?.role==='student'){user=null;sessionStorage.removeItem('offline-user');}
+}
+function intendedPage(){
+ const saved=sessionStorage.getItem('after-login')||'';
+ return /^[a-z0-9-]+(?:\/[a-z0-9_.-]+)?(?:\?[^#]*)?$/i.test(saved)&&!authPages.has(saved.split(/[/?]/)[0])?saved:'overview';
+}
+function goToLogin(){
+ const route=location.hash.slice(1);
+ if(route&&!authPages.has(route.split(/[/?]/)[0]))sessionStorage.setItem('after-login',route);
+ history.replaceState(null,'','#login');
+}
+store=workspace(user);await store.init().catch(()=>{});applyAppearance(await store.load('appearance',{local:true}));
+const adminNav=['admin','Admin dashboard','settings'];
+const hasAdmin=user&&['admin','institution_admin'].includes(user.role);
 const nav=([id,name,symbol])=>'<a class="navlink" title="'+esc(name)+'" data-page="'+id+'" href="#'+id+'">'+icon(symbol,18)+esc(name)+'</a>';
-document.querySelector('#shell').innerHTML='<aside class="rail" id="navigation" aria-label="Workspace navigation"><a class="brand" href="#overview"><img src="/icon.svg" alt="">OmniBoard</a><div class="navcap">Workspace</div>'+pages.slice(0,5).map(nav).join('')+'<div class="navcap">Studios</div>'+studios.map(nav).join('')+'<div class="navdivider"></div><div class="navcap">Learning</div>'+pages.slice(5,10).map(nav).join('')+'<div class="rail-foot">'+nav(pages[10])+'<div class="rail-user"><span class="avatar">'+(user?esc(user.name[0].toUpperCase()):icon('person',17))+'</span><div><strong>'+esc(user?.name||'Guest workspace')+'</strong><small>'+esc(user?.role||'On this device')+'</small></div></div></div></aside><div class="shell-main"><header class="topbar"><div class="crumb"><button class="iconbtn menu-toggle" aria-label="Open navigation">'+icon('menu')+'</button><span class="base">Workspace</span><span class="base">/</span><b id="crumb"></b></div><div class="top-actions"><small id="net"></small><button class="searchbtn">'+icon('search',15)+'<span>Search workspace</span><kbd>⌘ K</kbd></button><button class="iconbtn account" aria-label="Account">'+icon('person',19)+'</button></div></header><main id="main" tabindex="-1"></main></div>';
+document.querySelector('#shell').innerHTML='<aside class="rail" id="navigation" aria-label="Workspace navigation"><a class="brand" href="#overview"><img src="/icon.svg" alt="">OmniBoard</a><div class="navcap">Workspace</div>'+pages.slice(0,4).map(nav).join('')+'<div class="navcap">Studios</div>'+studios.map(nav).join('')+'<div class="navdivider"></div><div class="navcap">Teaching</div>'+pages.slice(4,-1).map(nav).join('')+'<div class="rail-foot">'+(hasAdmin?nav(adminNav):'')+nav(pages.at(-1))+'<div class="rail-user"><span class="avatar">'+(profilePhoto(user)||(user?esc(user.name[0].toUpperCase()):icon('person',17)))+'</span><div><strong>'+esc(user?.name||'Teacher workspace')+'</strong><small>'+esc(user?.role||'On this device')+'</small></div></div></div></aside><div class="shell-main"><header class="topbar"><div class="crumb"><button class="iconbtn menu-toggle" aria-label="Open navigation">'+icon('menu')+'</button><span class="base">Workspace</span><span class="base">/</span><b id="crumb"></b></div><div class="top-actions"><small id="net"></small><button class="searchbtn">'+icon('search',15)+'<span>Search workspace</span><kbd>⌘ K</kbd></button><button class="iconbtn account" aria-label="Account">'+(profilePhoto(user)||icon('person',19))+'</button></div></header><main id="main" tabindex="-1"></main></div>';
 const shell=document.querySelector('#shell'),rail=shell.querySelector('.rail');
 function net(){shell.querySelector('#net').textContent=!online||!navigator.onLine?'Offline':'';}
-net();window.addEventListener('online',()=>{online=true;net();store.sync().catch(e=>toast(e.message));});window.addEventListener('offline',net);
+net();window.addEventListener('online',()=>{online=true;net();store.flush().catch(e=>toast(e.message));});window.addEventListener('offline',net);
 shell.querySelector('.account').onclick=()=>user?location.hash='settings':auth();
 const menu=shell.querySelector('.menu-toggle');
 const mobile=matchMedia('(max-width:820px)');
@@ -54,26 +79,27 @@ menu.onclick=()=>{
 mobile.addEventListener('change',closeNav);syncMenu();
 function heading(title,subtitle,extra=''){return '<div class="heading"><div><h1>'+esc(title)+'</h1>'+(subtitle?'<p>'+esc(subtitle)+'</p>':'')+'</div>'+extra+'</div>';}
 function sect(title,html,link='',label=''){return '<section class="section"><div class="sectionhead"><h2>'+esc(title)+'</h2>'+(link?'<a class="textlink" href="#'+link+'">'+esc(label)+icon('chevron',14)+'</a>':'')+'</div>'+html+'</section>';}
-const quick=[['calculators','Calculators','Open a calculator','grid'],['simulations','Omni Physics Lab','Explore simulations','activity'],['chemstudio','Chemistry bench','Set up apparatus','lab'],['anatomy','Anatomy explorer','Inspect body systems','science'],['board','Whiteboard','Open a canvas','board'],['labs','Virtual labs','Run an experiment','lab'],['notebooks','My notebooks','Organize your work','book'],['assistant','AI tutor','Ask a question','tutor']];
+const quick=[['calculators','Calculators','Open a calculator','grid'],['simulations','Omni Physics Lab','Explore simulations','activity'],['chemstudio','Chemistry bench','Set up apparatus','lab'],['anatomy','Anatomy explorer','Inspect body systems','science'],['board','Whiteboard','Open a canvas','board'],['labs','Virtual labs','Run an experiment','lab'],['notebooks','My notebooks','Organize your work','book'],['assistant','Teaching assistant','Ask a question','tutor']];
 const art={ohm:'circuit',pendulum:'pendulum',spring:'spring',lens:'lens'};
 function tile(e){return '<a class="experiment" href="#labs/'+esc(e.id)+'">'+(art[e.id]?'<img src="/art/'+art[e.id]+'.svg" alt="">':'<div class="plate">'+icon(e.subject?.includes('Chem')?'lab':'science',45)+'</div>')+'<div class="expinfo"><div class="eyebrow">'+esc(e.subject)+'</div><h3>'+esc(e.title)+'</h3><p>'+esc(e.description||'Explore the experiment')+'</p></div></a>';}
 const recent=async()=>await store.load('activity')||[];
 async function track(title,href,type){const log=await recent();await store.save('activity',[{title,href,type,time:Date.now()},...log.filter(x=>x.href!==href)].slice(0,80));}
 const sources=async()=>await import('./science.js');
 async function listLabs(){const m=await sources();return m.experiments||(await import('./labs.js')).experiments;}
+let pendingBoardModel
 const noteList=async()=>await store.load('notebooks')||[];
 async function overview(body){
- const history=await recent();
  const selected=[
   {id:'build-a-molecule',topic:'Chemistry',title:'Build a Molecule',format:'HTML5'},
   {id:'circuit-construction-kit-dc',topic:'Electricity, Magnets & Circuits',title:'Circuit Construction Kit: DC',format:'HTML5'},
-  {id:'pendulum-lab',topic:'Motion',title:'Pendulum Lab',format:'HTML5'}
+  {id:'wave-interference',topic:'Waves',title:'Wave Interference',format:'HTML5'}
  ];
- body.innerHTML=heading(user?'Welcome back, '+user.name.split(' ')[0]:'Workspace overview',user?.profile?.goals||'Your tools, experiments and study materials in one place.','<span class="date">'+icon('calendar',16)+esc(new Date().toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'}))+'</span>')+
+ body.innerHTML=heading(user?'Welcome back, '+user.name.split(' ')[0]:'Workspace overview',user?.profile?.goals||'Prepare a lesson, open a demonstration or write on the classroom board.','<span class="date">'+icon('calendar',16)+esc(new Date().toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'}))+'</span>')+
  '<section class="feature molecule-feature"><div class="feature-copy"><div class="eyebrow">3D molecule study</div><h2>Methane · CH₄</h2><p>Rotate the model to inspect the four hydrogen atoms around its carbon centre.</p><a class="btn" href="#simulations/build-a-molecule">'+icon('play',14)+' Build a molecule</a></div><div class="molecule-stage"><canvas tabindex="0" aria-label="Tetrahedral methane molecule. Drag or use arrow keys to rotate."></canvas><button data-reset-model>Reset view</button></div></section>'+
  sect('Workspace tools','<div class="quickgrid">'+quick.map(([id,name,sub,k])=>'<a class="quick" href="#'+id+'"><span class="quickicon">'+icon(k,20)+'</span><span><strong>'+name+'</strong><small>'+sub+'</small></span></a>').join('')+'</div>')+
  sect('Experiment library','<div class="expgrid">'+selected.map(simulationTile).join('')+'</div>','labs','Browse all labs')+
- sect('Recent activity','<div class="pane">'+(history.slice(0,4).map(activityRow).join('')||'<div class="empty">Open a notebook or experiment to start your activity history.</div>')+'</div>','progress','View progress');
+ sect('Recent activity','<div class="pane" data-recent><div class="empty">Loading recent activity…</div></div>','progress','View teaching history');
+ void recent().then(history=>{if(body.isConnected)body.querySelector('[data-recent]').innerHTML=history.slice(0,4).map(activityRow).join('')||'<div class="empty">Open a notebook or experiment to start your activity history.</div>';}).catch(()=>{});
  return (await import('./molecule.js')).mountMolecule(body);
 }
 function simulationTile(sim){
@@ -160,9 +186,31 @@ async function curriculum(body,id='cbse'){
  body.querySelector('#matches').onclick=async e=>{const button=e.target.closest('[data-pdf]');if(button)(await import('./syllabus-reader.js')).openSyllabus(button.dataset.pdf,button.parentElement.querySelector('strong').textContent);};
  level.onchange=updateGroups;group.onchange=show;query.oninput=show;updateGroups();
 }
-async function progress(body){const history=await recent(),notes=await noteList(),labs=[...store.entries('lab-'),...store.entries('chembench-')].filter(([,value])=>value);body.innerHTML='<div class="quickgrid">'+[[notes.length,'Notebooks'],[labs.length,'Saved lab setups'],[history.filter(e=>e.type==='Experiment').length,'Experiments opened']].map(([n,t])=>'<div class="pane"><div class="stats">'+n+'</div><span class="meta">'+t+'</span></div>').join('')+'</div>'+sect('Activity history','<div class="pane">'+(history.map(activityRow).join('')||'<p class="empty">Your saved activity appears here as you work.</p>')+'</div>');}
+async function progress(body){await Promise.all(['lab-','chembench-'].map(scope=>store.sync(scope).catch(()=>{})));const history=await recent(),notes=await noteList(),labs=[...store.entries('lab-'),...store.entries('chembench-')].filter(([,value])=>value);body.innerHTML='<div class="quickgrid">'+[[notes.length,'Notebooks'],[labs.length,'Saved lab setups'],[history.filter(e=>e.type==='Experiment').length,'Experiments opened']].map(([n,t])=>'<div class="pane"><div class="stats">'+n+'</div><span class="meta">'+t+'</span></div>').join('')+'</div>'+sect('Activity history','<div class="pane">'+(history.map(activityRow).join('')||'<p class="empty">Your saved activity appears here as you work.</p>')+'</div>');}
+async function leaveSession(preserveDestination=false){
+ if(!user)return;
+ store.close();user=null;sessionExpiresAt=0;
+ sessionStorage.removeItem('offline-user');
+ if(preserveDestination)goToLogin();
+ else{
+  sessionStorage.removeItem('after-login');
+  history.replaceState(null,'','#login');
+ }
+ store=workspace(null);
+ await store.init().catch(()=>{});
+ applyAppearance(await store.load('appearance',{local:true}));
+ await render();
+}
 async function render(){
- const seq=++serial;if(typeof cleanup==='function'){cleanup();cleanup=null;}closeNav();const hash=location.hash.slice(1)||'overview',[path,query]=hash.split('?'),[rawPage,id]=path.split('/'),page=rawPage==='math3d'?'graphing':rawPage,label=[...pages,...studios].find(p=>p[0]===page)?.[1]||'Account';
+ const seq=++serial;
+ if(typeof cleanup==='function'){cleanup();cleanup=null;}
+ closeNav();
+ const requested=location.hash.slice(1).split(/[/?]/)[0];
+ if(requireLogin&&!user&&!authPages.has(requested))goToLogin();
+ if(requireLogin&&user&&authPages.has(requested)&&['login','register'].includes(requested))
+  history.replaceState(null,'','#'+intendedPage());
+ const hash=location.hash.slice(1)||(user||!online||localStorage.getItem('omniboard-guest')==='yes'?'overview':'login'),[path,query]=hash.split('?'),[rawPage,id]=path.split('/'),page=rawPage==='math3d'?'graph3d':rawPage,label=[...pages,...studios,adminNav].find(p=>p[0]===page)?.[1]||'Account';
+ shell.classList.toggle('auth-route',authPages.has(page));
  shell.querySelectorAll('.navlink').forEach(el=>{el.classList.toggle('active',el.dataset.page===page);if(el.dataset.page===page)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current');});
  shell.querySelector('#crumb').textContent=label;document.title=label+' · OmniBoard';const main=shell.querySelector('main');const region=document.createElement('div');main.replaceChildren(region);window.scrollTo(0,0);const sub=(msg='')=>{region.innerHTML=heading(label,msg);const c=document.createElement('div');region.append(c);return c;};
  let result;
@@ -170,12 +218,20 @@ async function render(){
  case 'overview':result=await overview(region);break;
  case 'notebooks':await notebooks(region);break;
  case 'board':{let notes=await noteList(),n=id?notes.find(x=>x.id===id):notes[0];if(id&&!n)throw Error('Notebook not found.');if(!n){n={id:workspaceId(),title:'Untitled notebook'};await store.save('notebooks',[n]);}if(!id){location.replace('#board/'+n.id);return;}
- region.className='teaching-view';region.innerHTML='<header class="lesson-heading"><a href="#overview" aria-label="Back to workspace"><img src="/icon.svg" alt="">OmniBoard</a><span>'+esc(n.title)+'</span><a href="#notebooks">My notebooks</a></header>';const boardSearch=document.createElement('button');boardSearch.className='board-search';boardSearch.setAttribute('aria-label','Search workspace');boardSearch.innerHTML=icon('search',16);boardSearch.onclick=search;region.querySelector('.lesson-heading').append(boardSearch);const canvas=document.createElement('div');region.append(canvas);await track(n.title,'board/'+n.id,'Notebook');result=await (await import('./board.js')).mountBoard(canvas,{key:'board-'+n.id,save:store.save,load:store.load});break;}
+ region.className='teaching-view';region.innerHTML='<header class="lesson-heading"><a href="#overview" aria-label="Back to workspace"><img src="/icon.svg" alt="">OmniBoard</a><span>'+esc(n.title)+'</span><a href="#notebooks">My notebooks</a></header>';const boardSearch=document.createElement('button');boardSearch.className='board-search';boardSearch.setAttribute('aria-label','Search workspace');boardSearch.innerHTML=icon('search',16);boardSearch.onclick=search;region.querySelector('.lesson-heading').append(boardSearch);const canvas=document.createElement('div');region.append(canvas);await track(n.title,'board/'+n.id,'Notebook');const initialModel=pendingBoardModel?.board===n.id?pendingBoardModel.model:null;if(initialModel)pendingBoardModel=null;result=await (await import('./board.js?model=2')).mountBoard(canvas,{key:'board-'+n.id,save:store.save,load:store.load,initialModel,offlineOwner:user?.id||'guest'});break;}
  case 'simulations':document.title='Omni Physics Lab · OmniBoard';shell.querySelector('#crumb').textContent='Omni Physics Lab';await (await import('./phet-library.js')).mountSimLibrary(region,id,store);break;
  case 'customize':document.title='Customize simulations · OmniBoard';shell.querySelector('#crumb').textContent='Customize simulations';result=await (await import('./simulation-studio.js')).simulationStudio(region,id,store);break;
+ case 'model-search':result=(await import('./model-search.js?board=2')).mountModelSearch(region,{insertModel:async model=>{
+  const notes=await noteList();
+  if(!region.isConnected)return;
+  let board=notes.find(n=>'board/'+n.id===previousPage)||notes[0];
+  if(!board){board={id:workspaceId(),title:'3D models'};await store.save('notebooks',[board]);}
+  if(!region.isConnected)return;
+  pendingBoardModel={board:board.id,model};location.hash='board/'+board.id;
+ }});break;
  case 'anatomy':document.title='Anatomy explorer · OmniBoard';shell.querySelector('#crumb').textContent='Anatomy explorer';result=await (await import('./anatomy.js')).mountAnatomy(region,id,store);break;
  case 'structures':document.title='Molecular structures · OmniBoard';shell.querySelector('#crumb').textContent='Molecular structures';(await import('./structure-viewer.js')).mountStructures(region);break;
- case 'chemstudio':document.title='Chemistry laboratory · OmniBoard';shell.querySelector('#crumb').textContent='Chemistry laboratory';result=await (await import('./chem-bench.js')).mountChemBench(region,store,id,await listLabs());break;
+ case 'chemstudio':document.title='Chemistry laboratory · OmniBoard';shell.querySelector('#crumb').textContent='Chemistry laboratory';result=await (await import('./chem-bench.js')).mountChemBench(region,store,id);break;
  case 'labs':{if(id){const experiments=await listLabs();const ex=experiments.find(x=>x.id===id);if(!ex)throw Error('Experiment not found.');await track(ex.title,'labs/'+id,'Experiment');region.innerHTML='<a class="textlink" href="#labs">‹ Experiment library</a>';const c=document.createElement('div');region.append(c);result=await (await import('./labs.js')).mountLab(c,{id,save:store.save,load:store.load});}
  else{
   region.innerHTML=heading('Virtual laboratories','Choose a subject to find an experiment.','<div class="row"><a class="btn" href="#anatomy">3D anatomy</a><a class="btn primary" href="#chemstudio">Chemistry bench</a></div>')+'<div class="pills"></div><div class="expgrid"></div>';
@@ -187,16 +243,20 @@ async function render(){
   }
   pills.firstChild.click();
  }break;}
- case 'models':{const link=document.createElement('a');link.href='#anatomy';link.className='btn';link.textContent='Open anatomy explorer';result=await (await import('./labs.js')).mountModels(sub('Rotate and inspect the apparatus used in your experiments.'));region.querySelector('.heading').append(link);
- const shelf=document.createElement('div');region.append(shelf);const stopModels=result;
- const stopShelf=await (await import('./model-shelf.js')).mountModelShelf(shelf,user);
- result=()=>{stopModels?.();stopShelf?.();};break;}
- case 'graph3d':case 'graphing':case 'geometry':result=await (await import('./studio-player.js')).mountStudio(region,page,store);break;
- case 'calculators':(await import('./calculators.js')).mountCalculators(region,id);break;
- case 'math':result=await (await import('./math.js')).mountMath(sub('Evaluate expressions and explore their graphs.'));break;
- case 'classrooms':result=await (await import('./classes.js')).classrooms(sub(),user,id);break;
+ case 'models':location.replace('#labs');return;
+ case 'graph3d':result=await (await import('./studio-player.js')).mountStudio(region,page,store,{graphEngine:['desmos','math3d'].includes(id)?id:'omni'});break;
+ case 'graphing':case 'geometry':result=await (await import('./studio-player.js')).mountStudio(region,page,store,{graphEngine:['desmos','math3d'].includes(id)?id:'omni'});break;
+ case 'calculators':result=await (await import('./calculators.js')).mountCalculators(region,id,store);break;
+ case 'math':(await import('./math-teaching.js')).mountMathTeaching(region);break;
+ case 'classrooms':location.replace('#notebooks');return;
  case 'assistant':await tutor(sub());break;
- case 'settings':await settings(sub(),{user,store});if(['admin','institution_admin'].includes(user?.role))await (await import('./admin.js')).adminPanel(region,user);break;
+ case 'login':case 'register':case 'forgot':accountPage(region,page,mail,{requireLogin,destination:intendedPage()});break;
+ case 'feedback':await mountFeedback(region,user,previousPage);break;
+ case 'settings':await settings(sub(),{user,store,mail,signOut:leaveSession});break;
+ case 'admin':
+  if(!user||!hasAdmin)throw Error('This page is available to OmniBoard administrators.');
+  await (await import('./admin.js')).adminPanel(sub('Review accounts and manage institution access.'),user);
+  break;
  case 'progress':await progress(sub());break;
  case 'curriculum':await curriculum(sub(),id);break;
  case 'reset':case 'verify':accountToken(sub(),page,new URLSearchParams(query).get('token'));break;
@@ -204,8 +264,36 @@ async function render(){
  }if(seq===serial)cleanup=result;else if(typeof result==='function')result();
  }catch(e){region.innerHTML='<section class="pane"><h2>Unable to open this workspace</h2><p>'+esc(e.message)+'</p><a href="#overview" class="btn">Back to overview</a></section>';console.error(e);}
 }
-window.addEventListener('hashchange',render);await render();
-if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
+window.addEventListener('hashchange',event=>{
+ const previous=new URL(event.oldURL).hash.slice(1).split('?')[0];
+ if(previous&&!['feedback','login','register','forgot','reset','verify'].includes(previous.split('/')[0]))previousPage=previous;
+ render();
+});
+if(!location.hash&&online&&!user&&localStorage.getItem('omniboard-guest')!=='yes')history.replaceState(null,'','#login');
+await render();
+if(user){
+ const activeStore=store;
+ void activeStore.load('appearance').then(prefs=>{if(store===activeStore)applyAppearance(prefs);});
+ void activeStore.flush().catch(()=>{});
+}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).catch(()=>{});
+if(requireLogin&&user){
+ let confirming=false;
+ async function confirmSession(){
+  if(confirming||!user)return;
+  confirming=true;
+  try{
+   const state=await api('me','GET',undefined,{timeout:8000});
+   if(!user)return;
+   if(state.user?.id===user.id){sessionExpiresAt=state.sessionExpiresAt;return;}
+  }catch{if(Date.now()<sessionExpiresAt)return;}
+  finally{confirming=false;}
+  await leaveSession(true);
+ }
+ window.addEventListener('pageshow',event=>{if(event.persisted)confirmSession();});
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)confirmSession();});
+ window.setInterval(()=>{if(!document.hidden)confirmSession();},60000);
+}
 const tiltMotion=matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)');
 shell.addEventListener('pointermove',event=>{
  if(!tiltMotion.matches)return;

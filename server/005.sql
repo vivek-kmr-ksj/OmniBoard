@@ -1,0 +1,4 @@
+CREATE TABLE profile_photos(user TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,jpeg BLOB NOT NULL);
+CREATE TABLE feedback(id TEXT PRIMARY KEY,user TEXT REFERENCES users(id) ON DELETE SET NULL,kind TEXT NOT NULL,title TEXT NOT NULL,message TEXT NOT NULL,page TEXT NOT NULL,created INTEGER NOT NULL);
+CREATE INDEX feedback_created ON feedback(created DESC);
+PRAGMA user_version=5;

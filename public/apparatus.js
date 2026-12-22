@@ -1,4 +1,3 @@
-import {drawChemistry} from './chemistry.js';
 import {drawEngineering} from './engineering.js';
 import {drawSchool} from './school.js';
 // Small orthographic scene renderer. Geometry is specified in three world axes;
@@ -58,7 +57,6 @@ function beaker(g,x,z,capacity,fraction,liquid) {
 }
 function apparatus(id,p,r,t) {
   const g=new Geometry();
-  if(drawChemistry(g,id,p,r,t))return g;
   if(drawEngineering(g,id,p,r,t))return g;
   if(drawSchool(g,id,p,r,t))return g;
   if(id==='pendulum'||id==='spring'){
@@ -87,23 +85,6 @@ function apparatus(id,p,r,t) {
     path([[.45,.25,.70],[.61,.045,.70],[1.15,.045,.70],[1.15,.12,.0]],'#4c6661');
     g.block(.92,.04,-.28,.85,.59,.53,iron);g.block(.92,.28,.0,.69,.21,.03,'#cbdcbb');g.tag([.92,.385,.04],r.current.toFixed(1)+' mA');
     path([[.68,.12,0],[.52,.045,.12],[-.70,.045,.22],[-.70,.14,.16]],'#475755');
-  }else if(id==='titration'||id==='dilution'){
-    const isTitration=id==='titration';
-    if(isTitration){
-      stand(g);const x=.30;
-      g.tube([x,1.63,0],[x,2.72,0],.069,'#a5c5c5',.35);
-      if(p.base<50)g.tube([x,1.65,0],[x,1.66+1.04*(1-p.base/50),0],.059,'#b4d4d6',.72);
-      g.tube([x,1.48,0],[x,1.64,0],.025,metal);g.block(x,1.56,0,.21,.046,.06,'#ac674e');
-      for(let i=0;i<11;i++)g.line([x,1.66+i*.104,.069],[x+.044,1.66+i*.104,.061],iron,1);
-    }
-    const x=isTitration?.30:0;
-    const dye='#'+[0,1,2].map((i)=>Math.round([203,225,229][i]+([27,100,151][i]-[203,225,229][i])*Math.sqrt((r.concentration||0)/10)).toString(16).padStart(2,'0')).join('');
-    beaker(g,x,0,isTitration?100:200,r.volume/(isTitration?100:200),isTitration?'#afcfd0':dye);
-    if(isTitration){
-      g.tube([x+.26,.09,0],[x+.26,1.47,0],.037,'#6c8788');
-      g.block(1.25,0,0,.62,.42,.40,iron);g.tag([1.25,.25,.21],r.ph.toFixed(2));
-      g.line([x+.26,1.47,0],[1.25,.43,0],iron,2);
-    }
   }else if(id==='beam'){
     const half=p.span*1.85,delta=r.deflection/1000*3.7*12;
     for(const x of [-half,half]){g.block(x,0,0,.35,.36,.50,base);g.tube([x,.38,-.23],[x,.38,.23],.065,metal);}
@@ -207,13 +188,28 @@ export function scene(canvas,id,getValues) {
   function tick(now){if(disposed||!canvas.isConnected){stop();return;}elapsed+=last?(now-last)/1000:0;last=now;draw();loop=requestAnimationFrame(tick);}
   function stop(){playing=false;last=0;cancelAnimationFrame(loop);}
   let drag=null;
-  canvas.onpointerdown=e=>{drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId);};
-  canvas.onpointermove=e=>{if(!drag)return;if(panMode||e.shiftKey){panX+=e.clientX-drag[0];panY+=e.clientY-drag[1];drag=[e.clientX,e.clientY];draw();return;}yaw+=(e.clientX-drag[0])*.012;pitch=Math.max(.04,Math.min(1.15,pitch+(e.clientY-drag[1])*.008));drag=[e.clientX,e.clientY];draw();};
-  canvas.onpointerup=canvas.onpointercancel=()=>{drag=null;};
-  const adjust=(amount)=>{zoom=Math.max(.60,Math.min(1.70,zoom+amount));draw();};
-  canvas.onkeydown=e=>{if(e.key.startsWith('Arrow')||['+','=','-'].includes(e.key)){
-    e.preventDefault();if(e.key==='ArrowLeft')yaw-=.16;if(e.key==='ArrowRight')yaw+=.16;if(e.key==='ArrowUp')pitch=Math.min(1.15,pitch+.10);if(e.key==='ArrowDown')pitch=Math.max(.04,pitch-.10);if(e.key==='='||e.key==='+')adjust(.1);if(e.key==='-')adjust(-.1);draw();}};
+  const turnPitch=delta=>{pitch=Math.max(-Math.PI/2,Math.min(Math.PI/2,pitch+delta));};
+  canvas.onpointerdown=e=>{if(drag||![0,1].includes(e.button))return;drag={id:e.pointerId,x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId);};
+  canvas.onpointermove=e=>{
+    if(drag?.id!==e.pointerId)return;
+    const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+    if(panMode||e.shiftKey||(e.buttons&4)){panX+=dx;panY+=dy;}
+    else{yaw+=dx*.012;turnPitch(dy*.008);}
+    drag.x=e.clientX;drag.y=e.clientY;draw();
+  };
+  canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=e=>{if(drag?.id===e.pointerId)drag=null;};
+  const adjust=amount=>{zoom=Math.max(.4,Math.min(4,zoom+amount));draw();};
+  canvas.onkeydown=e=>{
+    const directions={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
+    const direction=directions[e.key];
+    if(direction){
+      e.preventDefault();const [x,y]=direction;
+      if(panMode||e.shiftKey){panX+=x*24;panY+=y*24;}
+      else{yaw+=x*.16;turnPitch(-y*.12);}
+      draw();
+    }else if(['+','=','-'].includes(e.key)){e.preventDefault();adjust(e.key==='-'?-.16:.16);}
+  };
   const observer=new ResizeObserver(draw);observer.observe(canvas);draw();
-  return {draw,setPan(value){panMode=value;},zoom:adjust,turn(){yaw+=Math.PI/6;draw();},reset(){panX=0;panY=0;yaw=-.45;pitch=.24;zoom=1;draw();},play(){if(!playing){playing=true;last=0;loop=requestAnimationFrame(tick);}},stop,
+  return {draw,setPan(value){panMode=value;},zoom:adjust,tilt(direction){pitch=direction*Math.PI/2;draw();},turn(){yaw+=Math.PI/6;draw();},reset(){panX=0;panY=0;yaw=-.45;pitch=.24;zoom=1;draw();},play(){if(!playing){playing=true;last=0;loop=requestAnimationFrame(tick);}},stop,
     dispose(){disposed=true;stop();observer.disconnect();}};
 }

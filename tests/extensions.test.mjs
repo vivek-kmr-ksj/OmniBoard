@@ -9,14 +9,14 @@ import {validNotebook} from '../public/board-model.js';
 import {experiments,defaults} from '../public/science.js';
 function database(){
  const db=openDB(':memory:');
- for(const [id,role] of [['admin','admin'],['head','teacher'],['student','student'],['other','teacher']])db.prepare('INSERT INTO users(id,name,email,password,role) VALUES(?,?,?,?,?)').run(id,id,id,'unused',role);
+ for(const [id,role] of [['admin','admin'],['head','teacher'],['student','teacher'],['other','teacher']])db.prepare('INSERT INTO users(id,name,email,password,role) VALUES(?,?,?,?,?)').run(id,id,id,'unused',role);
  db.prepare('INSERT INTO rooms(id,name,owner,code) VALUES(?,?,?,?)').run('r','Math','other','abcd');return db;
 }
 test('institution role changes stay inside administratively assigned membership',()=>{
  const db=database(),u=id=>db.prepare('SELECT * FROM users WHERE id=?').get(id);
  administration(db,u('admin'),'POST',{action:'institution',name:'School'});
  const institution=db.prepare('SELECT id FROM institutions').get().id;
- for(const [user,role] of [['head','institution_admin'],['student','student']])administration(db,u('admin'),'POST',{action:'membership',institution,user,role});
+ for(const [user,role] of [['head','institution_admin'],['student','teacher']])administration(db,u('admin'),'POST',{action:'membership',institution,user,role});
  assert.equal(administration(db,u('head'),'GET').users.length,2);
  assert.throws(()=>administration(db,u('head'),'POST',{action:'membership',user:'other',role:'student'}));
  administration(db,u('head'),'POST',{action:'membership',user:'student',role:'teacher'});assert.equal(u('student').role,'teacher');db.close();

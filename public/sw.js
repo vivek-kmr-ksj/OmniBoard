@@ -1,28 +1,41 @@
-const name='omniboard-classroom-3-tools-4-chemstudio-4-omni-physics-offline-23';
-const files=["/workspace-id.js","/structure-viewer.js","/vendor/smiles-drawer/drawer.js","/board-math-tools.js","/models/t4-bacteriophage.glb","/models/bilayer-1.glb","/models/bilayer-2.glb","/models/bilayer-3.glb","/models/bilayer-4.glb","/models/bilayer-5.glb","/models/stanford-bunny.glb","/models/planar-mesh.glb","/aktu-subjects.json","/model-shelf.js","/vendor/models/viewer.js","/syllabus-reader.js","/project-tutor.js","/studio-player.js","/simulations/studio-geo.html","/simulations/studio-math.html","/molecule.js","/institutions.json","/up-board.json","/aktu.json","/calculators.js","/simulations/calc-grade.html","/simulations/calc-scientific.html","/simulations/calc-ti-30xs.html","/simulations/calc-gpa.html","/simulations/calc-differential.html","/simulations/calc-graphing.html","/simulations/calc-ti-84.html","/phet-library.js","/simulations/library.json","/simulation-studio.js","/anatomy.js", "/anatomy-view.js", "/anatomy.css", "/anatomy/arm.json", "/anatomy/arm.webp", "/anatomy/leg.json", "/anatomy/leg.webp", "/anatomy/aorta.json", "/anatomy/aorta.webp", "/anatomy/digestive.json", "/anatomy/digestive.webp", "/anatomy/respiratory.json", "/anatomy/respiratory.webp", "/anatomy/urinary.json", "/anatomy/urinary.webp","/", "/account.js", "/admin.js", "/app.js", "/apparatus.js", "/art/circuit.svg", "/art/lens.svg", "/art/pendulum.svg", "/art/spring.svg", "/biology.js", "/smart-ink.js","/diagrams.js","/elements.js","/subject-tools.js","/apparatus-tool.js","/capture-tools.js","/pdf-pages.js","/vendor/pdf/pdf.js","/vendor/pdf/worker.js","/tool-icons.js","/teaching-tools.js", "/board-layout.js", "/board-model.js", "/board-render.js", "/board.css", "/board.js", "/chemistry.js","/chem-bench.js","/chem-bench-model.js","/chem-glass.js","/glass-physics.js","/bench-photo.js","/chem-stations.js","/chem-bench.css", "/classes.js", "/curriculum.json", "/engineering.js", "/exams.js", "/icon-192.png", "/icon-512.png", "/icon.svg", "/index.html", "/lab-actions.js", "/lab.css", "/labs.js", "/manifest.webmanifest", "/math.js", "/media-session.js", "/process.js", "/school.js", "/science.js", "/store.js", "/style.css", "/systems.js", "/ui.js"];
-
-const isLabAsset=path=>/^\/(?:simulations|anatomy)\/[a-z0-9-]+\.(?:html|json|webp|png)$/.test(path);
+const name='omniboard-classroom-3-teacher-54';
+const previous=['omniboard-classroom-3-teacher-53','omniboard-classroom-3-teacher-52','omniboard-classroom-3-teacher-51','omniboard-classroom-3-teacher-50','omniboard-classroom-3-teacher-49','omniboard-classroom-3-teacher-48','omniboard-classroom-3-teacher-47','omniboard-classroom-3-teacher-46','omniboard-classroom-3-teacher-45','omniboard-classroom-3-teacher-44','omniboard-classroom-3-teacher-43','omniboard-classroom-3-teacher-42','omniboard-classroom-3-teacher-41','omniboard-classroom-3-teacher-40','omniboard-classroom-3-teacher-39','omniboard-classroom-3-teacher-38','omniboard-classroom-3-teacher-37','omniboard-classroom-3-teacher-36','omniboard-classroom-3-teacher-35','omniboard-classroom-3-teacher-34','omniboard-classroom-3-teacher-31','omniboard-classroom-3-teacher-30','omniboard-classroom-3-teacher-29','omniboard-classroom-3-teacher-cloud-28','omniboard-classroom-3-teacher-27','omniboard-classroom-3-teacher-26','omniboard-classroom-3-tools-4-chemstudio-4-omni-physics-offline-23'];
+const shell=["/", "/privacy.html", "/terms.html", "/app.js", "/ui.js", "/store.js", "/workspace-id.js", "/account.js", "/style.css", "/board.css", "/lab.css", "/chem-bench.css", "/anatomy.css", "/icon.svg", "/manifest.webmanifest", "/board.js", "/board-handwriting.js", "/board-offline-ink.js", "/board-geometry-colors.js", "/board-ink-decoder.js", "/board-ink-worker.js", "/ink-models/ort.wasm.min.mjs", "/ink-models/ort-wasm-simd-threaded.mjs", "/board-model.js", "/board-layout.js", "/board-render.js", "/smart-ink.js", "/tool-icons.js", "/phet-library.js", "/legacy-browser.js", "/molecule.js", "/simulations/library.json", "/board-math-tools.js", "/subject-tools.js", "/diagrams.js", "/teaching-tools.js", "/capture-tools.js", "/math.js", "/math-teaching.js", "/viewer-controls.js", "/feedback.js", "/elements.js", "/apparatus-tool.js", "/studio-player.js","/graph-image.js", "/calculators.js", "/admin.js", "/anatomy-view.js", "/anatomy-motion.js", "/anatomy.js", "/apparatus.js", "/bench-photo.js", "/biology.js", "/chem-bench-model.js", "/chem-bench.js", "/chem-glass.js", "/chem-stations.js", "/engineering.js", "/glass-physics.js", "/lab-actions.js", "/labs.js", "/model-shelf.js", "/model-search.js", "/model-embed.js", "/offline-model.js", "/board-offline-page.js", "/pdf-pages.js", "/process.js", "/project-tutor.js", "/school.js", "/science.js", "/simulation-studio.js", "/structure-viewer.js", "/syllabus-reader.js", "/systems.js"];
 self.oninstall=event=>event.waitUntil((async()=>{
  const cache=await caches.open(name);
- await cache.addAll(files);
- const labs=await (await cache.match('/simulations/library.json')).json();
- await cache.add('/anatomy/systems-index.json');
- const systems=await (await cache.match('/anatomy/systems-index.json')).json();
- const curriculum=await (await cache.match('/curriculum.json')).json();
- const pdfs=[...new Set(curriculum.map(row=>row.file).filter(Boolean))];
- const assets=[...pdfs,'/simulations/classic-player.html',...labs.flatMap(s=>[...(s.format==='Java'||s.format==='Flash'?[]:['/simulations/'+s.id+'.html']),'/simulations/'+s.id+'.png']),...systems.flatMap(s=>['/anatomy/'+s.id+'.json','/anatomy/'+s.id+'.webp'])];
- for(let i=0;i<assets.length;i+=6)await cache.addAll(assets.slice(i,i+6));
+ await cache.addAll(shell);
  await self.skipWaiting();
 })());
-self.onactivate=event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('omniboard-')&&k!==name).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));
+self.onactivate=event=>event.waitUntil(self.clients.claim());
 self.onfetch=event=>{
- const url=new URL(event.request.url);
- if(url.origin!==location.origin||event.request.method!=='GET')return;
- const syllabus=/^\/(?:cbse-2027|aktu|boards)\/[a-f0-9]{16}\.pdf$/.test(url.pathname);
- if(!files.includes(url.pathname)&&!isLabAsset(url.pathname)&&!syllabus)return;
+ const request=event.request,url=new URL(request.url),path=url.pathname;
+ if(url.origin!==location.origin||request.method!=='GET'||path.startsWith('/api/')||request.headers.has('Range'))return;
+ if(path!=='/'&&!/\.(?:html|m?js|css|json|svg|png|webp|glb|pdf|webmanifest|wasm|woff2?)$/.test(path))return;
  event.respondWith((async()=>{
   const cache=await caches.open(name);
-  if(isLabAsset(url.pathname)||syllabus){const asset=await cache.match(url.pathname);if(asset)return asset;}
-  try{const response=await fetch(event.request);if(syllabus&&response.ok&&response.status===200)await cache.put(url.pathname,response.clone()).catch(()=>{});return response;}catch(error){const stored=await cache.match(url.pathname);if(stored)return stored;throw error;}
+  const hit=await cache.match(path);
+  const refresh=/\.(js|css|json)$/.test(path)||path==='/';
+  if(hit&&!refresh)return hit;
+  try{
+   const response=await fetch(request);
+   if(hit&&!response.ok)return hit;
+   if(response.status===200&&!response.redirected){
+    // Let the browser render large lessons while they are written to storage.
+    event.waitUntil(cache.put(path,response.clone()).catch(()=>{}));
+   }
+   return response;
+  }catch(error){
+   if(hit)return hit;
+   for(const cacheName of previous){
+    const old=await caches.match(path,{cacheName});
+    if(old)return old;
+   }
+   if(request.mode==='navigate' && path.startsWith('/simulations/')){
+    return new Response('<!doctype html><html lang="en"><meta charset="utf-8"><h2>Open OmniBoard on this device</h2><p>This tool has not been saved in this browser yet. Start the OmniBoard desktop app and reopen the tool.</p></html>',{headers:{'Content-Type':'text/html; charset=utf-8'}})
+   }
+   throw error;
+  }
  })());
 };
+
+self.onmessage=event=>{if(event.data==='offline-cache-name')event.ports[0]?.postMessage(name)};

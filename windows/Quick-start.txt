@@ -1,0 +1,19 @@
+OmniBoard Teacher for Windows x64
+
+Extract the whole ZIP to a folder. Run Install OmniBoard.cmd once from that
+folder. It copies OmniBoard to your Windows user profile and creates the
+OmniBoard Teacher shortcut on the desktop. Allow about 6 GB of free space
+for the extracted files and the installed copy, plus space for the ZIP.
+
+Open OmniBoard Teacher to start a lesson. Use the same Windows account and
+browser profile each time. The whiteboard, experiments and built-in materials
+run on the board itself. Internet access and sign-in are optional. Press F11
+to enter or leave full screen in Edge or Chrome.
+
+Keep the small OmniBoard server window running while teaching. To stop,
+wait for the board to finish saving, close its browser tab and then close
+the server window. To update, close the server and run Install OmniBoard.cmd
+from the newly extracted release.
+
+Device-only notebooks are saved in the browser profile. Use Settings >
+Export workspace to make a backup or take your lessons to another board.

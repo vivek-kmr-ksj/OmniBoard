@@ -2,13 +2,36 @@ const functions = new Map(Object.entries({
   sin: Math.sin, cos: Math.cos, tan: Math.tan, asin: Math.asin, acos: Math.acos,
   atan: Math.atan, sinh: Math.sinh, cosh: Math.cosh, tanh: Math.tanh, exp: Math.exp,
   ln: Math.log, log10: Math.log10, sqrt: Math.sqrt, abs: Math.abs, floor: Math.floor,
-  ceil: Math.ceil, round: Math.round, cbrt: Math.cbrt
+  ceil: Math.ceil, round: Math.round, cbrt: Math.cbrt, pct: x => x/100,
+  fact: x => Number.isInteger(x) && x>=0 && x<=170 ? Array.from({length:x},(_,i)=>i+1).reduce((a,b)=>a*b,1) : NaN
 }));
 
+function arrangements(n,k,ordered){
+ if(!Number.isInteger(n)||!Number.isInteger(k)||n<0||k<0||k>n||k>10000)return NaN;
+ if(!ordered)k=Math.min(k,n-k);
+ let result=1;
+ for(let i=1;i<=k;i++)result=result*((n-i+1)/(ordered?1:i));
+ return result;
+}
+
+const average=(...values)=>values.reduce((sum,value)=>sum+value/values.length,0);
+const deviation=(sample,values)=>{
+ const mean=average(...values);
+ return Math.hypot(...values.map(value=>value-mean))/Math.sqrt(values.length-(sample?1:0));
+};
+const multiFunctions=new Map([
+ ['root',[2,2,(value,n)=>n===0?NaN:value<0&&Number.isInteger(n)&&Math.abs(n%2)===1?-((-value)**(1/n)):value**(1/n)]],
+ ['npr',[2,2,(n,k)=>arrangements(n,k,true)]],
+ ['ncr',[2,2,(n,k)=>arrangements(n,k,false)]],
+ ['mean',[1,32,average]],
+ ['stdev',[2,32,(...values)=>deviation(true,values)]],
+ ['stdevp',[1,32,(...values)=>deviation(false,values)]]
+]);
+
 // The parser accepts only this closed arithmetic language. Names are resolved once at parse time.
-export function compileExpression(source, variables) {
+export function compileExpression(source, variables, {degrees=false}={}) {
   if (typeof source !== 'string' || source.length > 256) throw Error('Use an expression of up to 256 characters.');
-  const pattern = /\s+|(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?|[A-Za-z][A-Za-z0-9]*|[+\-*/^()]/gy;
+  const pattern = /\s+|(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?|[A-Za-z][A-Za-z0-9]*|[+\-*/^(),]/gy;
   const tokens = [];
   let index = 0;
   while (index < source.length) {
@@ -40,12 +63,21 @@ export function compileExpression(source, variables) {
       left = scope => scope[token];
     } else if (!variables && token === 'x') {
       left = x => x;
+    } else if (multiFunctions.has(token)) {
+      if (tokens[position++] !== '(') throw Error('Put the function arguments in parentheses.');
+      const [min,max,fn]=multiFunctions.get(token),args=[expression()];
+      while(tokens[position]===','&&args.length<max){position++;args.push(expression());}
+      if(args.length<min||tokens[position]===',')throw Error(token+' expects '+(min===max?min:min+' to '+max)+' arguments.');
+      closing();
+      left=x=>fn(...args.map(arg=>arg(x)));
     } else if (functions.has(token)) {
       if (tokens[position++] !== '(') throw Error('Put the function argument in parentheses.');
       const fn = functions.get(token);
       const value = expression();
       closing();
-      left = x => fn(value(x));
+      if(degrees&&['sin','cos','tan'].includes(token))left=x=>fn(value(x)*Math.PI/180);
+      else if(degrees&&['asin','acos','atan'].includes(token))left=x=>fn(value(x))*180/Math.PI;
+      else left=x=>fn(value(x));
     } else {
       const value = token === 'pi' ? Math.PI : token === 'e' ? Math.E : Number(token);
       if (!Number.isFinite(value)) throw Error('Expected a number, x, pi, e or a supported function.');

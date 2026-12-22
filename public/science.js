@@ -1,4 +1,3 @@
-import {chemistryExperiments} from './chemistry.js';
 import {engineeringExperiments} from './engineering.js';
 import {schoolExperiments} from './school.js';
 const open = 'https://openstax.org/books/';
@@ -6,7 +5,6 @@ const field = (key, label, unit, min, max, step, initial) => ({key, label, unit,
 const result = (key, label, unit, decimals = 2) => ({key, label, unit, decimals});
 
 export const experiments = [
-  ...chemistryExperiments,
   ...engineeringExperiments,
   ...schoolExperiments,
   {
@@ -41,33 +39,6 @@ export const experiments = [
     steps:['Choose a spring constant.','Increase the hanging mass and record the equilibrium extension.','Calculate stiffness from the change in force divided by the change in extension.'],
     reference:open+'physics/pages/5-key-equations',
     solve({mass,stiffness}) { const force=mass*9.81/1000; return {extension:1000*force/stiffness,force}; }
-  },
-  {
-    id:'dilution',title:'Solution dilution',subject:'Chemistry',topic:'Molarity',
-    description:'Track how adding water changes a solution’s concentration.',
-    apparatus:'Graduated vessel, stock dye solution and distilled water',level:'Secondary / foundation',
-    parameters:[field('water','Water added','mL',0,150,5,50),field('stock','Stock concentration','mmol/L',1,10,0.5,5)],
-    outputs:[result('concentration','Final concentration','mmol/L',3),result('volume','Total volume','mL',0)],
-    formula:'C₂ = C₁V₁ / (V₁ + Vwater)',assumption:'Start with 50 mL of stock solution. Volumes are additive and mixing is complete. Colour indicates relative dilution qualitatively.',
-    steps:['Choose the concentration of the 50 mL stock sample.','Add measured amounts of water.','Compare concentration before and after doubling the total volume.'],
-    reference:open+'chemistry-2e/pages/3-3-molarity',
-    solve({water,stock}) { return {concentration:stock*50/(50+water),volume:50+water}; }
-  },
-  {
-    id:'titration',title:'Acid–base titration',subject:'Chemistry',topic:'Aqueous equilibrium',
-    description:'Locate the equivalence point of a strong acid and strong base.',
-    apparatus:'Burette, graduated beaker and pH meter',level:'Senior secondary / foundation',
-    parameters:[field('base','NaOH delivered','mL',0,50,0.1,0),field('acid','HCl sample','mL',10,40,0.5,25)],
-    outputs:[result('ph','pH','',3),result('volume','Mixture volume','mL',1)],
-    formula:'D = (nHCl − nNaOH) / Vtotal   ·   [H⁺] − Kw/[H⁺] = D',
-    assumption:'Both solutions are 0.100 mol/L at 25 °C. The model assumes full dissociation, ideal activities, additive volumes and Kw = 10⁻¹⁴.',
-    steps:['Choose the starting volume of acid.','Deliver base in small increments and record pH.','Compare the volumes at the steepest rise and at pH 7.'],
-    reference:open+'chemistry-2e/pages/14-7-acid-base-titrations',
-    solve({base,acid}) {
-      const d=0.1*(acid-base)/(acid+base), root=Math.hypot(d,2e-7);
-      const hydrogen=d>=0?(d+root)/2:2e-14/(root-d);
-      return {ph:-Math.log10(hydrogen),volume:base+acid};
-    }
   },
   {
     id:'beam',title:'Beam deflection',subject:'Civil engineering',topic:'Elastic bending',

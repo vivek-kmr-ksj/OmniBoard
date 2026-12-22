@@ -30,3 +30,11 @@
 .chem-wave{position:absolute;left:45%;top:48%;width:9rem;height:9rem;pointer-events:none;border-radius:50%;border:4px solid #ffc97d;background:radial-gradient(circle,#ffeaba 0%,#ffa64688 12%,transparent 55%);box-shadow:0 0 12px #ffa64688,inset 0 0 10px #ffcc7c88;animation:chem-wave 1.15s ease-out both}
 @keyframes chem-wave{from{transform:translate(-50%,-50%) scale(.12);opacity:1}to{transform:translate(-50%,-50%) scale(2);opacity:0}}
 @media(prefers-reduced-motion:reduce){.chem-wave{transform:translate(-50%,-50%);animation:none}}
+
+.nobook-editor{display:block;width:100%;height:80vh;border:0;background:white}
+
+.chem-library:is(:fullscreen,.chem-expanded){box-sizing:border-box;display:flex;flex-direction:column;width:100%;height:100%;max-width:none;margin:0;padding:10px;background:#fafbf8;overflow:hidden}
+.chem-library.chem-expanded{position:fixed;inset:0;z-index:9999}
+.chem-library:is(:fullscreen,.chem-expanded) header{flex:none;margin:0 0 8px}
+.chem-library:is(:fullscreen,.chem-expanded) [data-editor]{flex:1;min-height:0}
+.chem-library:is(:fullscreen,.chem-expanded) .nobook-editor{height:100%}

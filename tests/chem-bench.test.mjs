@@ -13,7 +13,7 @@ test('Stopcock drains aqueous layer; pouring from a beaker removes top layer fir
 })
 test('Neutralisation and cell readings reflect measured amounts and activity ratio',()=>{
  const {items:[a,b]}=newExperiment(modules[0],'Neutralisation');transfer(a,b,30)
- assert.equal(readings(b).pH,7);assert.equal(cellVoltage(1,1),1.10);assert.ok(cellVoltage(.1,1)>1.10)
+ assert.equal(readings(b).pH,7);assert.ok(Math.abs(readings(b).salt-.2922)<1e-8);assert.equal(cellVoltage(1,1),1.10);assert.ok(cellVoltage(.1,1)>1.10)
 })
 test('Added salt follows the aqueous phase and conserves mass during separation',async()=>{
  const {addSalt}=await import('../public/chem-bench-model.js')

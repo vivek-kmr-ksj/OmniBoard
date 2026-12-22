@@ -1,0 +1,2959 @@
+{
+  "schema": 1,
+  "packages": [
+    {
+      "package": "@emnapi/runtime",
+      "version": "1.11.3",
+      "integrity": "sha512-Xz4Tpyki7XyrpbUK1jR1AhdAdaXyhhY4lZ3neLodmhpuWfy2PAQN5B46sAiU4liOXGLkHypn/qU+jvfWSCYYLA==",
+      "resolved": "https://registry.npmjs.org/@emnapi/runtime/-/runtime-1.11.3.tgz",
+      "license": "MIT",
+      "optional": true
+    },
+    {
+      "package": "@img/colour",
+      "version": "1.1.0",
+      "integrity": "sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ==",
+      "resolved": "https://registry.npmjs.org/@img/colour/-/colour-1.1.0.tgz",
+      "license": "MIT"
+    },
+    {
+      "package": "@img/sharp-darwin-arm64",
+      "version": "0.35.6",
+      "integrity": "sha512-KYADSb7k/uEBsH4qROTt7d3Kyw/6EhJ7U3cfAnS3lNLahelMWpLkCNkkYQEcC0fvo2B5v4zbRS+iNvcARKS57A==",
+      "resolved": "https://registry.npmjs.org/@img/sharp-darwin-arm64/-/sharp-darwin-arm64-0.35.6.tgz",
+      "license": "Apache-2.0",
+      "os": [
+        "darwin"
+      ],
+      "cpu": [
+        "arm64"
+      ],
+      "optional": true
+    },
+    {
+      "package": "@img/sharp-darwin-x64",
+      "version": "0.35.6",
+      "integrity": "sha512-JmPryNzWaIMVgJp0wtGH9Cnzg2y9iZBCh0ZpydpjX81GrrJ6TV5fdZ2iqY/41dzXZNi7zUfNCrOEO/gyxb9WzA==",
+      "resolved": "https://registry.npmjs.org/@img/sharp-darwin-x64/-/sharp-darwin-x64-0.35.6.tgz",
+      "license": "Apache-2.0",
+      "os": [
+        "darwin"
+      ],
+      "cpu": [
+        "x64"
+      ],
+      "optional": true
+    },
+    {
+      "package": "@img/sharp-freebsd-wasm32",
+      "version": "0.35.6",
+      "integrity": "sha512-LJKJXPzEEodPm/sxojGM3Hyw+ZRLEyiGWb7kbFSKp45Myu5z6Nz8AtXvPxRPYLqrovf57fVx2vMJjp8QpyK1kw==",
+      "resolved": "https://registry.npmjs.org/@img/sharp-freebsd-wasm32/-/sharp-freebsd-wasm32-0.35.6.tgz",
+      "license": "Apache-2.0",
+      "os": [
+        "freebsd"
+      ],
+      "optional": true
+    },
+    {
+      "package": "@img/sharp-libvips-darwin-arm64",
+      "version": "1.3.5",
+      "integrity": "sha512-MJiGpG6czDeMzK6UdnrrCLYJEouGtLtsqiZZK8MOk0i+GPuKQ+lcpt7Hdi28h5Q0PLGpgTSm1AdWtAxSn6CD+A==",
+      "resolved": "https://registry.npmjs.org/@img/sharp-libvips-darwin-arm64/-/sharp-libvips-darwin-arm64-1.3.5.tgz",
+      "license": "LGPL-3.0-or-later",
+      "os": [
+        "darwin"
+      ],
+      "cpu": [
+        "arm64"
+      ],
+      "optional": true
+    },
+    {
+      "package": "@img/sharp-libvips-darwin-x64",
+      "version": "1.3.5",
+      "integrity": "sha512-jFJxbGYWkY2heVwjNBMGq0C3p/iXO185mnTXXHmMsSU++/gUJRKRaeyEkNXAMq4/G5S+0wgI9cgJi6uPI+N1xw==",
+      "resolved": "https://registry.npmjs.org/@img/sharp-libvips-darwin-x64/-/sharp-libvips-darwin-x64-1.3.5.tgz",
+      "license": "LGPL-3.0-or-later",
+      "os": [
+        "darwin"
+      ],
+      "cpu": [
+        "x64"
+      ],
+      "optional": true
+    },
+    {
+      "package": "@img/sharp-libvips-linux-arm",
+      "version": "1.3.5",
+      "integrity": "sha512-rxz62CIW3nu8nVQtjNzLsxU3I590vF3KyD5WIlGAxkFRAF8SRgCxuwJDxMUDFoRXDohHFuBO9l3KNOBY4FfPzQ==",
+      "resolved": "https://registry.npmjs.org/@img/sharp-libvips-linux-arm/-/sharp-libvips-linux-arm-1.3.5.tgz",
+      "license": "LGPL-3.0-or-later",
+      "os": [
+        "linux"
+      ],
+      "cpu": [
+        "arm"
+      ],
+      "libc": [
+        "glibc"
+      ],
+      "optional": true
+    },
+    {
+      "package": "@img/sharp-libvips-linux-arm64",
+      "version": "1.3.5",
+      "integrity": "sha512-uobFASVW42cKPBb+Vzk/ISzq9POzJ2BurZFvZqamTctzBxcAHc8mOBg3m+kxywHoDaOFziZeTg6uCcMv3s3vkA==",
+      "resolved": "https://registry.npmjs.org/@img/sharp-libvips-linux-arm64/-/sharp-libvips-linux-arm64-1.3.5.tgz",
+      "license": "LGPL-3.0-or-later",
+      "os": [
+        "linux"
+      ],
+      "cpu": [
+        "arm64"
+      ],
+      "libc": [
+        "glibc"
+      ],
+      "optional": true
+    },
+    {
+      "package": "@img/sharp-libvips-linux-ppc64",
+      "version": "1.3.5",
+      "integrity": "sha512-GGNQrxW1GlzSrAYU1s0e6Uf8w24xefGnqxdeC5nebMq/3vG5zhn1nejvUOEmCP97K2W8OnE3jkz+mJiYZonR9g==",
+      "resolved": "https://registry.npmjs.org/@img/sharp-libvips-linux-ppc64/-/sharp-libvips-linux-ppc64-1.3.5.tgz",
+      "license": "LGPL-3.0-or-later",
+      "os": [
+        "linux"
+      ],
+      "cpu": [
+        "ppc64"
+      ],
+      "libc": [
+        "glibc"
+      ],
+      "optional": true
+    },
+    {
+      "package": "@img/sharp-libvips-linux-riscv64",
+      "version": "1.3.5",
+      "integrity": "sha512-GPkVkpYZ0SUIntq4rVW5rdw9MDYCMHnRk4rk7jUb9kyBHaK4hZIyzaco5c4scbcOrihrx00ju2moYIVwaQb76g==",
+      "resolved": "https://registry.npmjs.org/@img/sharp-libvips-linux-riscv64/-/sharp-libvips-linux-riscv64-1.3.5.tgz",
+      "license": "LGPL-3.0-or-later",
+      "os": [
+        "linux"
+      ],
+      "cpu": [
+        "riscv64"
+      ],
+      "libc": [
+        "glibc"
+      ],
+      "optional": true
+    },
+    {
+      "package": "@img/sharp-libvips-linux-s390x",
+      "version": "1.3.5",
+      "integrity": "sha512-euEyiYAiYzQsQaMiD2ozdHIhv6z7zpQAQ/+DF4U+rK+WX5O/HOtoUG4gzE9RDG3SnH14fjmb0doIETOmSXIXnQ==",
+      "resolved": "https://registry.npmjs.org/@img/sharp-libvips-linux-s390x/-/sharp-libvips-linux-s390x-1.3.5.tgz",
+      "license": "LGPL-3.0-or-later",
+      "os": [
+        "linux"
+      ],
+      "cpu": [
+        "s390x"
+      ],
+      "libc": [
+        "glibc"
+      ],
+      "optional": true
+    },
+    {
+      "package": "@img/sharp-libvips-linux-x64",
+      "version": "1.3.5",
+      "integrity": "sha512-3VGDsRGFGVidz6AIeLWYxNlo6yZizVkEr0O3dgex6rsNHtCm6jgIj6bseSfOamn8Nq/Hcw6JZ9TxTT5ASjy+Sg==",
+      "resolved": "https://registry.npmjs.org/@img/sharp-libvips-linux-x64/-/sharp-libvips-linux-x64-1.3.5.tgz",
+      "license": "LGPL-3.0-or-later",
+      "os": [
+        "linux"
+      ],
+      "cpu": [
+        "x64"
+      ],
+      "libc": [
+        "glibc"
+      ],
+      "optional": true
+    },
+    {
+      "package": "@img/sharp-libvips-linuxmusl-arm64",
+      "version": "1.3.5",
+      "integrity": "sha512-9HL8D3phclHet2O7tYDc2iCvXWwK53K2Aq8vAhyRP0sGlaaPkNrjPSIHB0Zv70OV/k2XEOfM/R/TOQZf5YqTuA==",
+      "resolved": "https://registry.npmjs.org/@img/sharp-libvips-linuxmusl-arm64/-/sharp-libvips-linuxmusl-arm64-1.3.5.tgz",
+      "license": "LGPL-3.0-or-later",
+      "os": [
+        "linux"
+      ],
+      "cpu": [
+        "arm64"
+      ],
+      "libc": [
+        "musl"
+      ],
+      "optional": true
+    },
+    {
+      "package": "@img/sharp-libvips-linuxmusl-x64",
+      "version": "1.3.5",
+      "integrity": "sha512-jqKulDPZucLJvnGhItA8h48eIiV8NbN5pPhYfv2KOYAA7JhuKSLIyrkhXcSoOpeTGpp6M9ALEPWR3WSD1lWTFg==",
+      "resolved": "https://registry.npmjs.org/@img/sharp-libvips-linuxmusl-x64/-/sharp-libvips-linuxmusl-x64-1.3.5.tgz",
+      "license": "LGPL-3.0-or-later",
+      "os": [
+        "linux"
+      ],
+      "cpu": [
+        "x64"
+      ],
+      "libc": [
+        "musl"
+      ],
+      "optional": true
+    },
+    {
+      "package": "@img/sharp-linux-arm",
+      "version": "0.35.6",
+      "integrity": "sha512-Bt+upJ9wz8U77LRFAX+Js8m4YV77rSJzQaproiujWp+iuGixrb5K7fiB45r4z6Ggr2bNKtwOTAAYz/QwfLtGjw==",
+      "resolved": "https://registry.npmjs.org/@img/sharp-linux-arm/-/sharp-linux-arm-0.35.6.tgz",
+      "license": "Apache-2.0",
+      "os": [
+        "linux"
+      ],
+      "cpu": [
+        "arm"
+      ],
+      "libc": [
+        "glibc"
+      ],
+      "optional": true
+    },
+    {
+      "package": "@img/sharp-linux-arm64",
+      "version": "0.35.6",
+      "integrity": "sha512-XcdFuf3VFqBnbe6GzK2HJVrm4qxZFjvVt7MUO3+kIY2vVVt92/6RgnFlyYPr2jIMMYh2L0u3y6Cu51W+vlDeXg==",
+      "resolved": "https://registry.npmjs.org/@img/sharp-linux-arm64/-/sharp-linux-arm64-0.35.6.tgz",
+      "license": "Apache-2.0",
+      "os": [
+        "linux"
+      ],
+      "cpu": [
+        "arm64"
+      ],
+      "libc": [
+        "glibc"
+      ],
+      "optional": true
+    },
+    {
+      "package": "@img/sharp-linux-ppc64",
+      "version": "0.35.6",
+      "integrity": "sha512-kjOL3DyNNtMZp/yMMNjak5F0LrAB0tdkI23mq5vLBqKBbT/z4+Xm3BIt588j/1OIuj2/zT37B6HuuL65KLDUJQ==",
+      "resolved": "https://registry.npmjs.org/@img/sharp-linux-ppc64/-/sharp-linux-ppc64-0.35.6.tgz",
+      "license": "Apache-2.0",
+      "os": [
+        "linux"
+      ],
+      "cpu": [
+        "ppc64"
+      ],
+      "libc": [
+        "glibc"
+      ],
+      "optional": true
+    },
+    {
+      "package": "@img/sharp-linux-riscv64",
+      "version": "0.35.6",
+      "integrity": "sha512-Py3xmzx9Kdfon125Y8mhUxty+8HT002EZvXpO/5ChlBUssL7/wTsdioqe90ssgcKUacBIY6XPWDCNy3ga3vO7g==",
+      "resolved": "https://registry.npmjs.org/@img/sharp-linux-riscv64/-/sharp-linux-riscv64-0.35.6.tgz",
+      "license": "Apache-2.0",
+      "os": [
+        "linux"
+      ],
+      "cpu": [
+        "riscv64"
+      ],
+      "libc": [
+        "glibc"
+      ],
+      "optional": true
+    },
+    {
+      "package": "@img/sharp-linux-s390x",
+      "version": "0.35.6",
+      "integrity": "sha512-zaUowlVkx7BNhLh4FwTiR3rPK24BzgdS31V2FBdYZPVPqCjevlWj+UyoEvAjUEsaVAIBBWvJ3ykExLgMAIz/rQ==",
+      "resolved": "https://registry.npmjs.org/@img/sharp-linux-s390x/-/sharp-linux-s390x-0.35.6.tgz",
+      "license": "Apache-2.0",
+      "os": [
+        "linux"
+      ],
+      "cpu": [
+        "s390x"
+      ],
+      "libc": [
+        "glibc"
+      ],
+      "optional": true
+    },
+    {
+      "package": "@img/sharp-linux-x64",
+      "version": "0.35.6",
+      "integrity": "sha512-z3/TzV7HWy04uyYKJwZPoUIbiKeFhDZCfDbnSs8QidcXNT+EIWm5TqveYCRqcpN3prdZsG4rp58ImdPZXmeKQQ==",
+      "resolved": "https://registry.npmjs.org/@img/sharp-linux-x64/-/sharp-linux-x64-0.35.6.tgz",
+      "license": "Apache-2.0",
+      "os": [
+        "linux"
+      ],
+      "cpu": [
+        "x64"
+      ],
+      "libc": [
+        "glibc"
+      ],
+      "optional": true
+    },
+    {
+      "package": "@img/sharp-linuxmusl-arm64",
+      "version": "0.35.6",
+      "integrity": "sha512-1Zm1Fls7MArY5PYUDb9NXjm12oKCmhMoT0gd2u+gIzzXURtEe00Z7iBOYmgHmeSOk2vnQt1mQ73wvnRoWLT5Ag==",
+      "resolved": "https://registry.npmjs.org/@img/sharp-linuxmusl-arm64/-/sharp-linuxmusl-arm64-0.35.6.tgz",
+      "license": "Apache-2.0",
+      "os": [
+        "linux"
+      ],
+      "cpu": [
+        "arm64"
+      ],
+      "libc": [
+        "musl"
+      ],
+      "optional": true
+    },
+    {
+      "package": "@img/sharp-linuxmusl-x64",
+      "version": "0.35.6",
+      "integrity": "sha512-PW4giS1EckJ9xRssMaqByoapbipIlHqeisneFxzyMfe6DzWm7l0n7P/6pYXisNKVG0YCLpGi2O7SHlap0qn7Fg==",
+      "resolved": "https://registry.npmjs.org/@img/sharp-linuxmusl-x64/-/sharp-linuxmusl-x64-0.35.6.tgz",
+      "license": "Apache-2.0",
+      "os": [
+        "linux"
+      ],
+      "cpu": [
+        "x64"
+      ],
+      "libc": [
+        "musl"
+      ],
+      "optional": true
+    },
+    {
+      "package": "@img/sharp-wasm32",
+      "version": "0.35.6",
+      "integrity": "sha512-rHnklXQRJbyqcbSXK6mKSep9M9XM70xtiYQfwmlgzlWDgXutzvDXRL8Si2lYleuypW1VENqZoupsiKJEaS0kjg==",
+      "resolved": "https://registry.npmjs.org/@img/sharp-wasm32/-/sharp-wasm32-0.35.6.tgz",
+      "license": "Apache-2.0 AND LGPL-3.0-or-later AND MIT",
+      "optional": true
+    },
+    {
+      "package": "@img/sharp-webcontainers-wasm32",
+      "version": "0.35.6",
+      "integrity": "sha512-N7Bw58M1wpNGLdW7i0PQ79Mrp9btFePJEee68kD1ucxBcMbEwbQHGrzClqDZ1S7eNDK5LuSqs661VwW9LilAlA==",
+      "resolved": "https://registry.npmjs.org/@img/sharp-webcontainers-wasm32/-/sharp-webcontainers-wasm32-0.35.6.tgz",
+      "license": "Apache-2.0",
+      "cpu": [
+        "wasm32"
+      ],
+      "optional": true
+    },
+    {
+      "package": "@img/sharp-win32-arm64",
+      "version": "0.35.6",
+      "integrity": "sha512-KpzGhqW+gri4DQI2qWNSWFluXyX6Ads+9I+zAvfTzBJGPV77M8fx7pNSrt/U9LiYpgQwLFxINl0QpKckYD5h3A==",
+      "resolved": "https://registry.npmjs.org/@img/sharp-win32-arm64/-/sharp-win32-arm64-0.35.6.tgz",
+      "license": "Apache-2.0 AND LGPL-3.0-or-later",
+      "os": [
+        "win32"
+      ],
+      "cpu": [
+        "arm64"
+      ],
+      "optional": true
+    },
+    {
+      "package": "@img/sharp-win32-ia32",
+      "version": "0.35.6",
+      "integrity": "sha512-c/6yly6sQDY0C4f95WJ798K6pkzVETMrxCoWeaZAS7G/GKdQAgJXZZ410KhTle0xsmVYn1APJgiuSERRIgX4FQ==",
+      "resolved": "https://registry.npmjs.org/@img/sharp-win32-ia32/-/sharp-win32-ia32-0.35.6.tgz",
+      "license": "Apache-2.0 AND LGPL-3.0-or-later",
+      "os": [
+        "win32"
+      ],
+      "cpu": [
+        "ia32"
+      ],
+      "optional": true
+    },
+    {
+      "package": "@img/sharp-win32-x64",
+      "version": "0.35.6",
+      "integrity": "sha512-EUgDbmorr4LYwGXHxhioVad3HkCu3kFVuuDzIQqEKrk6XwOCxXEIgqQchMdZpzfb1rnWLa/jDlC2ZLU5hz6zNQ==",
+      "resolved": "https://registry.npmjs.org/@img/sharp-win32-x64/-/sharp-win32-x64-0.35.6.tgz",
+      "license": "Apache-2.0 AND LGPL-3.0-or-later",
+      "os": [
+        "win32"
+      ],
+      "cpu": [
+        "x64"
+      ],
+      "optional": true
+    },
+    {
+      "package": "detect-libc",
+      "version": "2.1.2",
+      "integrity": "sha512-Btj2BOOO83o3WyH59e8MgXsxEQVcarkUOpEYrubB0urwnN10yQ364rsiByU11nZlqWYZm05i/of7io4mzihBtQ==",
+      "resolved": "https://registry.npmjs.org/detect-libc/-/detect-libc-2.1.2.tgz",
+      "license": "Apache-2.0"
+    },
+    {
+      "package": "nodemailer",
+      "version": "10.6.6",
+      "integrity": "sha512-ExGtgSByaI7csV6iLLlyFGMRo8c9xvVR+p8zvnguI4/ndjIHpAiSlA3mK7G6GGzl6IkCUvdt2ibUnf4SBDOHoA==",
+      "resolved": "https://registry.npmjs.org/nodemailer/-/nodemailer-10.6.6.tgz",
+      "license": "MIT-0"
+    },
+    {
+      "package": "semver",
+      "version": "7.8.6",
+      "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
+      "resolved": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz",
+      "license": "ISC"
+    },
+    {
+      "package": "sharp",
+      "version": "0.35.6",
+      "integrity": "sha512-6MTx2/BiKtKIqmYG49Rovjaw9pSk/CM8w4Dy6gMCPFKw+ZpK/icwIJQnEGlkIzCR+HS4arUBzxNM6sE9CgNyeA==",
+      "resolved": "https://registry.npmjs.org/sharp/-/sharp-0.35.6.tgz",
+      "license": "Apache-2.0"
+    },
+    {
+      "package": "tslib",
+      "version": "2.9.1",
+      "integrity": "sha512-a4Ux9VKuIMHsOS7ENbEq6hK2ZGYIT27Rtl0E4eD9KqwxhKiQeMZE/9xb3IdYwWaSOyIBQLExhQgXDTYoiCxnWA==",
+      "resolved": "https://registry.npmjs.org/tslib/-/tslib-2.9.1.tgz",
+      "license": "0BSD",
+      "optional": true
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "public/vendor/fontawesome/LICENSE.txt",
+      "component": "Font Awesome Free",
+      "version": null,
+      "source": "https://fontawesome.com/license/free",
+      "sha256": "0aa8f86525273b2efa4f40f4272a188e187704252170e979dc06879adf68d43c",
+      "bundled": []
+    },
+    {
+      "path": "public/vendor/models/LICENSE",
+      "component": "Google model-viewer",
+      "version": null,
+      "source": "https://github.com/google/model-viewer",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "bundled": []
+    },
+    {
+      "path": "public/vendor/models/viewer.js",
+      "component": "Google model-viewer",
+      "version": "4.1.0",
+      "source": "https://github.com/google/model-viewer",
+      "sha256": "41ea8c3c518f8d2ec89408a1369dc3698c1863080215214001b2c27069090625",
+      "bundled": [
+        {
+          "component": "Three.js",
+          "version": "r174"
+        },
+        {
+          "component": "@lit/reactive-element",
+          "version": "2.0.4"
+        },
+        {
+          "component": "lit-html",
+          "version": "3.2.1"
+        },
+        {
+          "component": "lit-element",
+          "version": "4.1.1"
+        }
+      ]
+    },
+    {
+      "path": "public/vendor/pdf/LICENSE",
+      "component": "PDF.js",
+      "version": null,
+      "source": "https://github.com/mozilla/pdf.js",
+      "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+      "bundled": []
+    },
+    {
+      "path": "public/vendor/pdf/pdf.js",
+      "component": "PDF.js",
+      "version": "5.6.205",
+      "source": "https://github.com/mozilla/pdf.js",
+      "sha256": "2221020ea508479dcc1221f36f2731656339230097c69ba1f78802832c0ad685",
+      "bundled": []
+    },
+    {
+      "path": "public/vendor/pdf/worker.js",
+      "component": "PDF.js",
+      "version": "5.6.205",
+      "source": "https://github.com/mozilla/pdf.js",
+      "sha256": "51a2fd1ea47f1a9b0814e65e0c336c739c54957795ee774e8f93cb81e8028dd1",
+      "bundled": []
+    },
+    {
+      "path": "public/vendor/smiles-drawer/LICENSE.md",
+      "component": "SmilesDrawer",
+      "version": null,
+      "source": "https://github.com/reymond-group/smilesDrawer",
+      "sha256": "919c7fa7363867d5785a1362aeb1df8ffa62f976db7f963fd57c397c2cbadeb4",
+      "bundled": []
+    },
+    {
+      "path": "public/vendor/smiles-drawer/drawer.js",
+      "component": "SmilesDrawer",
+      "version": "2.4.2",
+      "source": "https://github.com/reymond-group/smilesDrawer",
+      "sha256": "608a49ee4a8fecc5bebb3b138475dc28430035e115285ec3c39b482afc335f0e",
+      "bundled": [
+        {
+          "component": "chroma-js",
+          "version": "2.4.2"
+        }
+      ]
+    },
+    {
+      "path": "public/simulations/acid-base-solutions.html",
+      "component": "PhET HTML simulation",
+      "version": "1.3.17",
+      "source": "https://phet.colorado.edu/en/simulations/acid-base-solutions",
+      "sha256": "734c4b13490abda10d25a683dbb0e8cdd010de4c45b0632ea442710389766fcc",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/alpha-decay.html",
+      "component": "PhET HTML simulation",
+      "version": "1.0.2",
+      "source": "https://phet.colorado.edu/en/simulations/alpha-decay",
+      "sha256": "9dc8d14167c2c6957cc2ca7138deebd4a8f92e59d9417e99fbc90b5a836d3d1c",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/area-builder.html",
+      "component": "PhET HTML simulation",
+      "version": "1.1.40",
+      "source": "https://phet.colorado.edu/en/simulations/area-builder",
+      "sha256": "db93fc876013f4a4bca9f8a20d13379924d968490351b9b0d33b0314e90cc16a",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/area-model-algebra.html",
+      "component": "PhET HTML simulation",
+      "version": "1.3.11",
+      "source": "https://phet.colorado.edu/en/simulations/area-model-algebra",
+      "sha256": "a168c9509b74d0c0e74944bda8974e6cf1693cd5f663f7387e65a222ec19c95f",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/area-model-decimals.html",
+      "component": "PhET HTML simulation",
+      "version": "1.3.10",
+      "source": "https://phet.colorado.edu/en/simulations/area-model-decimals",
+      "sha256": "b76362d9fe6c7997b5848705531294c619d9be8dfe9d617c30b9d3eaa81449cc",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/area-model-introduction.html",
+      "component": "PhET HTML simulation",
+      "version": "1.3.10",
+      "source": "https://phet.colorado.edu/en/simulations/area-model-introduction",
+      "sha256": "4a481594df36c2cd67e8af7b1c13c9ac7b6b84f68757a823fe2123d195d82c20",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/area-model-multiplication.html",
+      "component": "PhET HTML simulation",
+      "version": "1.3.11",
+      "source": "https://phet.colorado.edu/en/simulations/area-model-multiplication",
+      "sha256": "1e9d34e982ab70902dd407eeb82971257fe174a12aefb96b742f182d009f701a",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/arithmetic.html",
+      "component": "PhET HTML simulation",
+      "version": "1.2.10",
+      "source": "https://phet.colorado.edu/en/simulations/arithmetic",
+      "sha256": "22818dfda9d1222715471667112a17dad26e6d5b85ac333d2fe680c2339ec76f",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/atomic-interactions.html",
+      "component": "PhET HTML simulation",
+      "version": "1.2.23",
+      "source": "https://phet.colorado.edu/en/simulations/atomic-interactions",
+      "sha256": "52486eef9a73c36570f276ed74ba06f413b03ec37fbb486de602ca60fccaf029",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/balancing-act.html",
+      "component": "PhET HTML simulation",
+      "version": "1.3.9",
+      "source": "https://phet.colorado.edu/en/simulations/balancing-act",
+      "sha256": "f1518e6cbf6348f59faee8feabb43230f706b8f73615cfbeeee45e0532fae552",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/balancing-chemical-equations.html",
+      "component": "PhET HTML simulation",
+      "version": "2.1.4",
+      "source": "https://phet.colorado.edu/en/simulations/balancing-chemical-equations",
+      "sha256": "572c606c8e81393b29172a679f643d43a3013983698f34ac1c2ca16bb3f4d552",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/balloons-and-static-electricity.html",
+      "component": "PhET HTML simulation",
+      "version": "1.5.28",
+      "source": "https://phet.colorado.edu/en/simulations/balloons-and-static-electricity",
+      "sha256": "c319d8755101f3b137ce6bde3d42f2a26f01de9a125e42191262ef944e0b4936",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/band-structure.html",
+      "component": "PhET HTML simulation",
+      "version": "1.0.0",
+      "source": "https://phet.colorado.edu/en/simulations/band-structure",
+      "sha256": "22279730d1498dc71f902fdc857335ca0c3139c8c1991ae3dfaec3b2f7236c3e",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/beers-law-lab.html",
+      "component": "PhET HTML simulation",
+      "version": "1.8.9",
+      "source": "https://phet.colorado.edu/en/simulations/beers-law-lab",
+      "sha256": "3c365d3f9782a5aa6eb42fd96438de8ff2521e55294f79c95d1e319aa510e57a",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/bending-light.html",
+      "component": "PhET HTML simulation",
+      "version": "1.2.7",
+      "source": "https://phet.colorado.edu/en/simulations/bending-light",
+      "sha256": "dad8cffead640cb79ad76ae4bb8b3cb2e7c29cfb27c5cff99bc8c812b23552c1",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/beta-decay.html",
+      "component": "PhET HTML simulation",
+      "version": "1.0.2",
+      "source": "https://phet.colorado.edu/en/simulations/beta-decay",
+      "sha256": "c1d183ad9bbfa1f128f483c3cedede9a1a376c03bc5dbf0a399c5ea3d3adbff5",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/blackbody-spectrum.html",
+      "component": "PhET HTML simulation",
+      "version": "1.0.28",
+      "source": "https://phet.colorado.edu/en/simulations/blackbody-spectrum",
+      "sha256": "d69367173fb961884eff4431a6f238cfdb8c47e236036dbc766f2aee677ce739",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/bound-state-superposition.html",
+      "component": "PhET HTML simulation",
+      "version": "1.0.0",
+      "source": "https://phet.colorado.edu/en/simulations/bound-state-superposition",
+      "sha256": "2d965504a796980793a3052f78e4fb1a203e336e84c4ef95871e655ab971879e",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/build-a-fraction.html",
+      "component": "PhET HTML simulation",
+      "version": "1.0.33",
+      "source": "https://phet.colorado.edu/en/simulations/build-a-fraction",
+      "sha256": "77ae68df69b1702a9746589b7f1beae3efb421076bcd74b43a408dd8b34be4eb",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/build-a-molecule.html",
+      "component": "PhET HTML simulation",
+      "version": "1.0.27",
+      "source": "https://phet.colorado.edu/en/simulations/build-a-molecule",
+      "sha256": "f746590d4e92f64c7652bbead3fc3cc4a6f6cdea7d266c1e677bc04448238adb",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/build-a-nucleus.html",
+      "component": "PhET HTML simulation",
+      "version": "1.1.12",
+      "source": "https://phet.colorado.edu/en/simulations/build-a-nucleus",
+      "sha256": "1f66bdeae1574f7dbd044e2b261153c9808f68368b64b6c31f5277fae272f4fc",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/build-an-atom.html",
+      "component": "PhET HTML simulation",
+      "version": "1.9.5",
+      "source": "https://phet.colorado.edu/en/simulations/build-an-atom",
+      "sha256": "8dafd89af87be05c6d948326b66c6df773feb5bf4d802933c854b3104869ee23",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/buoyancy-basics.html",
+      "component": "PhET HTML simulation",
+      "version": "1.2.13",
+      "source": "https://phet.colorado.edu/en/simulations/buoyancy-basics",
+      "sha256": "81b6f9c0c6d0a1e813c312399bbbe9ee85a27a30d5a8e88a24490ce043e4f705",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/buoyancy.html",
+      "component": "PhET HTML simulation",
+      "version": "1.2.14",
+      "source": "https://phet.colorado.edu/en/simulations/buoyancy",
+      "sha256": "c7ce0a99ee3d77a98f89c84ce56e1c9f94e500b61524ac3b577442a746fb38cf",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/calc-differential.html",
+      "component": "Bundled browser tool",
+      "version": null,
+      "source": null,
+      "sha256": "9c8ccae1d32e899685daa024be34aa5f2672c572fca3337c0845ee4145fc9882",
+      "bundled": [],
+      "license": null,
+      "blocked_route": true
+    },
+    {
+      "path": "public/simulations/calc-gpa.html",
+      "component": "Bundled browser tool",
+      "version": null,
+      "source": null,
+      "sha256": "81a923d192cbd02e736912acc657e162f8efcf3ea813fdec720a4dc29705356f",
+      "bundled": [],
+      "license": null,
+      "blocked_route": true
+    },
+    {
+      "path": "public/simulations/calc-grade.html",
+      "component": "Bundled browser tool",
+      "version": null,
+      "source": null,
+      "sha256": "7b0786bc3122c96cd1f87b5796b0086a65955a31c8787837d99d719e0a97a069",
+      "bundled": [],
+      "license": null,
+      "blocked_route": true
+    },
+    {
+      "path": "public/simulations/calc-graphing.html",
+      "component": "Bundled browser tool",
+      "version": null,
+      "source": null,
+      "sha256": "9fe3df95a8526daacadaf43a586f9ce3e9b63becb488def4e22f81cc4247fd89",
+      "bundled": [],
+      "license": null,
+      "blocked_route": true
+    },
+    {
+      "path": "public/simulations/calc-scientific.html",
+      "component": "Bundled browser tool",
+      "version": null,
+      "source": null,
+      "sha256": "e1773ee33c51218089fbca0c16fb854edbe0b37a0ac01d8435a47167032a726c",
+      "bundled": [],
+      "license": null,
+      "blocked_route": true
+    },
+    {
+      "path": "public/simulations/calc-ti-30xs.html",
+      "component": "Bundled browser tool",
+      "version": null,
+      "source": null,
+      "sha256": "39fa4fa0a1492a2a5d23694e5aebff0d6fd9fb6eff6238cc38a86dcbeb8c743a",
+      "bundled": [],
+      "license": null,
+      "blocked_route": true
+    },
+    {
+      "path": "public/simulations/calc-ti-84.html",
+      "component": "Bundled browser tool",
+      "version": null,
+      "source": null,
+      "sha256": "86d4e10b14fcc6fd70af82f5cf5407536becb2b03c13e7db93a1599aacdc77e0",
+      "bundled": [],
+      "license": null,
+      "blocked_route": true
+    },
+    {
+      "path": "public/simulations/calculus-grapher.html",
+      "component": "PhET HTML simulation",
+      "version": "1.1.3",
+      "source": "https://phet.colorado.edu/en/simulations/calculus-grapher",
+      "sha256": "3ec7cac5dbc11db3ad6200afab11f8d4b9aa1e9b46bcdc2099c15fa46707f7d7",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/capacitor-lab-basics.html",
+      "component": "PhET HTML simulation",
+      "version": "1.6.41",
+      "source": "https://phet.colorado.edu/en/simulations/capacitor-lab-basics",
+      "sha256": "1e8b27ac9da155a94b5f761868d87c40b0b548deb2f0c57101994f70a227b7b6",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/center-and-variability.html",
+      "component": "PhET HTML simulation",
+      "version": "1.2.8",
+      "source": "https://phet.colorado.edu/en/simulations/center-and-variability",
+      "sha256": "357bd650e79a696b7721daa2cf0685d937cfa0d3116a77cafbd16bd55d5579fc",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/charges-and-fields.html",
+      "component": "PhET HTML simulation",
+      "version": "1.0.69",
+      "source": "https://phet.colorado.edu/en/simulations/charges-and-fields",
+      "sha256": "300e2d6ac95ff4a36ae33a6c0ac670e76200c76273a0f6f2495a6eb5abce8157",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/circuit-construction-kit-ac-virtual-lab.html",
+      "component": "PhET HTML simulation",
+      "version": "1.0.24",
+      "source": "https://phet.colorado.edu/en/simulations/circuit-construction-kit-ac-virtual-lab",
+      "sha256": "6496bda4a4eca3f5d59766661753fc6591a7f7e77f8e7c1b9025db8b9f793bcd",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/circuit-construction-kit-ac.html",
+      "component": "PhET HTML simulation",
+      "version": "1.0.25",
+      "source": "https://phet.colorado.edu/en/simulations/circuit-construction-kit-ac",
+      "sha256": "0373bcb9b772e5b2a662f45f75d4406a3a665121ecf2f6385506f41f8ac0f5d5",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/circuit-construction-kit-dc-virtual-lab.html",
+      "component": "Bundled browser tool",
+      "version": null,
+      "source": null,
+      "sha256": "306721c2b42e2b7ad9b63632a71b59fa4fa76deb7c2fc5c70f325d670361c2d1",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/circuit-construction-kit-dc.html",
+      "component": "Bundled browser tool",
+      "version": null,
+      "source": null,
+      "sha256": "22670fcb3717a446b6547ba6bd26cd6694fc87b9ff9e9a9ca809c58d99573515",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/classic-player.html",
+      "component": "Bundled browser tool",
+      "version": null,
+      "source": null,
+      "sha256": "75e60754603155772dfb90a08351c1ea6971356df3d8ec27c5e7dea84e2ec871",
+      "bundled": [],
+      "license": null,
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/collision-lab.html",
+      "component": "PhET HTML simulation",
+      "version": "1.1.25",
+      "source": "https://phet.colorado.edu/en/simulations/collision-lab",
+      "sha256": "cd131360223f3a8a5156fb76038cccc552be9b9c0fba631d8c7d39ffc9328810",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/color-vision.html",
+      "component": "PhET HTML simulation",
+      "version": "1.3.9",
+      "source": "https://phet.colorado.edu/en/simulations/color-vision",
+      "sha256": "6797f2f6ea3cf000befaaa4801e32179ac1e0a742fe542069d0f1a0edfd6ed3d",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/concentration.html",
+      "component": "PhET HTML simulation",
+      "version": "1.8.8",
+      "source": "https://phet.colorado.edu/en/simulations/concentration",
+      "sha256": "7734a39a37f21b5d1114c28b0e94850481a5179eb1425c18cd35b7ae2bf62135",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/coulombs-law.html",
+      "component": "PhET HTML simulation",
+      "version": "1.0.34",
+      "source": "https://phet.colorado.edu/en/simulations/coulombs-law",
+      "sha256": "75c481c6584641fc19a00c84c7f9c49acd53e21ca816176d4a43272e0b33c218",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/curve-fitting.html",
+      "component": "PhET HTML simulation",
+      "version": "1.0.22",
+      "source": "https://phet.colorado.edu/en/simulations/curve-fitting",
+      "sha256": "af47a7b06194501bd5a02f9775a3a2f2dd39b9907c95d1b966c4be8a2b7702d9",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/density.html",
+      "component": "PhET HTML simulation",
+      "version": "1.2.12",
+      "source": "https://phet.colorado.edu/en/simulations/density",
+      "sha256": "d0cf16c8e2cec14f857b430814055321ffad48bff64f4f6776cc0a9d154d01d5",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/diffusion.html",
+      "component": "PhET HTML simulation",
+      "version": "1.1.9",
+      "source": "https://phet.colorado.edu/en/simulations/diffusion",
+      "sha256": "df98135d0fc35a44aed79343bc8e49685179f8f5e1b70312d2a289d8ebb0f716",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/double-wells-and-covalent-bonds.html",
+      "component": "PhET HTML simulation",
+      "version": "1.0.0",
+      "source": "https://phet.colorado.edu/en/simulations/double-wells-and-covalent-bonds",
+      "sha256": "bb448d05ed542b816dbe848511673d9394190d4855db4fe2470fe33adfd5dd6b",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/energy-forms-and-changes.html",
+      "component": "PhET HTML simulation",
+      "version": "1.4.26",
+      "source": "https://phet.colorado.edu/en/simulations/energy-forms-and-changes",
+      "sha256": "64219c634fca6391d46424636cfdb00f43b4f22841707057a9addfd6d7c99181",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/energy-skate-park-basics.html",
+      "component": "Bundled browser tool",
+      "version": null,
+      "source": null,
+      "sha256": "cc098b45a680d12b054f45a2281222fffec08104c5539a1c4cdf9e227c5e3e61",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/energy-skate-park.html",
+      "component": "Bundled browser tool",
+      "version": null,
+      "source": null,
+      "sha256": "68aed7708a35387dd07b456f2b44040a7ec2af56b17c9dd17844b845ca11b0c0",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/equality-explorer-basics.html",
+      "component": "PhET HTML simulation",
+      "version": "1.2.7",
+      "source": "https://phet.colorado.edu/en/simulations/equality-explorer-basics",
+      "sha256": "5e1d04fb4c1871a5f330a1132ed3338365d0f22e182f93c5f38015aaa997c3fa",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/equality-explorer-two-variables.html",
+      "component": "PhET HTML simulation",
+      "version": "1.2.7",
+      "source": "https://phet.colorado.edu/en/simulations/equality-explorer-two-variables",
+      "sha256": "6b7aee9ffdeff8e75c553766dce0d465683f604d03da42153644049b55d4d8d7",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/equality-explorer.html",
+      "component": "PhET HTML simulation",
+      "version": "1.2.7",
+      "source": "https://phet.colorado.edu/en/simulations/equality-explorer",
+      "sha256": "24f43de24464c549050372d2ec52934c7a5c40eebea48bdf9f54dd540112d4f5",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/expression-exchange.html",
+      "component": "PhET HTML simulation",
+      "version": "1.1.35",
+      "source": "https://phet.colorado.edu/en/simulations/expression-exchange",
+      "sha256": "35f4af92b5ee866d997d53f83da43ecfadd85c68d6ec532bd4786482c427e038",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/faradays-electromagnetic-lab.html",
+      "component": "PhET HTML simulation",
+      "version": "1.0.9",
+      "source": "https://phet.colorado.edu/en/simulations/faradays-electromagnetic-lab",
+      "sha256": "74613fc274ab93ab5b51f831f6e7874513d5259a84f6e56e55fc32e2c4b8d1ba",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/faradays-law.html",
+      "component": "PhET HTML simulation",
+      "version": "1.4.27",
+      "source": "https://phet.colorado.edu/en/simulations/faradays-law",
+      "sha256": "18919dd2299af12c2bffe7b244add0b94a2626d96599dc0d968b580a135de5c5",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/forces-and-motion-basics.html",
+      "component": "Bundled browser tool",
+      "version": null,
+      "source": null,
+      "sha256": "e2c9fe873ee7350e9e269c14e738af2fe69e9a0fe85eee8e4c2f4ac140a79136",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/fourier-making-waves.html",
+      "component": "PhET HTML simulation",
+      "version": "1.1.7",
+      "source": "https://phet.colorado.edu/en/simulations/fourier-making-waves",
+      "sha256": "5037588292df10cbc7f5fd8dcbcb12cf1dc282d4015002bf00d42b2954103bea",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/fraction-matcher.html",
+      "component": "PhET HTML simulation",
+      "version": "1.2.23",
+      "source": "https://phet.colorado.edu/en/simulations/fraction-matcher",
+      "sha256": "693dc4f849cd8cdfa3081daf9b49af7438e5465f82722166c2dbdf73f5a0994c",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/fractions-equality.html",
+      "component": "PhET HTML simulation",
+      "version": "1.1.24",
+      "source": "https://phet.colorado.edu/en/simulations/fractions-equality",
+      "sha256": "129621a9f3908a9f58d9925dc3dbd77ffdcdf2a1e1a6e8b24863d2aaa82dc5b1",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/fractions-intro.html",
+      "component": "PhET HTML simulation",
+      "version": "1.0.35",
+      "source": "https://phet.colorado.edu/en/simulations/fractions-intro",
+      "sha256": "56dbe68ba65da7e12bbbc0f9e113d0efcd82f52996bc59360459b2b90f9ba81d",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/fractions-mixed-numbers.html",
+      "component": "PhET HTML simulation",
+      "version": "1.0.35",
+      "source": "https://phet.colorado.edu/en/simulations/fractions-mixed-numbers",
+      "sha256": "8687fd27e097b92ef95c8742031961d699bce272cf695b2d8e8167ad6fc7e3df",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/friction.html",
+      "component": "PhET HTML simulation",
+      "version": "1.6.25",
+      "source": "https://phet.colorado.edu/en/simulations/friction",
+      "sha256": "fbf7c8ca57901bf76e275392422552c47708a4d79f96816d395bb892daac5311",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/function-builder-basics.html",
+      "component": "PhET HTML simulation",
+      "version": "1.2.21",
+      "source": "https://phet.colorado.edu/en/simulations/function-builder-basics",
+      "sha256": "b6aa79f6bbba51c785eef6e0013ed6da4298942e6893fea5582ab28d8589eaf9",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/function-builder.html",
+      "component": "PhET HTML simulation",
+      "version": "1.2.20",
+      "source": "https://phet.colorado.edu/en/simulations/function-builder",
+      "sha256": "fb53045c13e5bcdf2131e3b1c21068369bb18606917816636baa83712b5903e7",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/gas-properties.html",
+      "component": "PhET HTML simulation",
+      "version": "1.1.12",
+      "source": "https://phet.colorado.edu/en/simulations/gas-properties",
+      "sha256": "93c9d788826dc85a3ae31aeaab9aa3fbee31d427a648ffb4a2677d6870e21b58",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/gases-intro.html",
+      "component": "PhET HTML simulation",
+      "version": "1.1.9",
+      "source": "https://phet.colorado.edu/en/simulations/gases-intro",
+      "sha256": "97724e8ef8e46bfc96e227813fe0b504d75ad37c88debbaac4a638b2cd9a5a12",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/gene-expression-essentials.html",
+      "component": "PhET HTML simulation",
+      "version": "1.0.38",
+      "source": "https://phet.colorado.edu/en/simulations/gene-expression-essentials",
+      "sha256": "e7912fecf4fd7fb62e324dd2259b7a64c89c9921df14957708d34cad77faed6b",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/generator.html",
+      "component": "PhET HTML simulation",
+      "version": "1.0.9",
+      "source": "https://phet.colorado.edu/en/simulations/generator",
+      "sha256": "900eaa445155daa11c227195e98274f4d9f5f82789b4e21081cf1b70c646be2a",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/geometric-optics-basics.html",
+      "component": "PhET HTML simulation",
+      "version": "1.3.18",
+      "source": "https://phet.colorado.edu/en/simulations/geometric-optics-basics",
+      "sha256": "d02b00c25298b17d89343c194d87f42dcf18b5bb4ec192d5e5d0145ab0bbd6a2",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/geometric-optics.html",
+      "component": "PhET HTML simulation",
+      "version": "1.3.18",
+      "source": "https://phet.colorado.edu/en/simulations/geometric-optics",
+      "sha256": "a0891f9758a8b4e5cb534409365633be2487dc528175ca67e810f34bb7dfe926",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/graphing-lines.html",
+      "component": "PhET HTML simulation",
+      "version": "1.4.10",
+      "source": "https://phet.colorado.edu/en/simulations/graphing-lines",
+      "sha256": "78cbbedd29bd81f70f1121a4589b61842d89a12c5104117db15007f2790abf0e",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/graphing-quadratics.html",
+      "component": "PhET HTML simulation",
+      "version": "1.4.6",
+      "source": "https://phet.colorado.edu/en/simulations/graphing-quadratics",
+      "sha256": "44f22d471250ac6586354d53245c4ca85e5c3aa1d9aac1f409f020b3c1b39320",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/graphing-slope-intercept.html",
+      "component": "PhET HTML simulation",
+      "version": "1.2.10",
+      "source": "https://phet.colorado.edu/en/simulations/graphing-slope-intercept",
+      "sha256": "f2fcd65e30250abf94eb21fc680e44c85986b08a4e54839ce88f827304cf13c3",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/gravity-and-orbits.html",
+      "component": "PhET HTML simulation",
+      "version": "1.6.30",
+      "source": "https://phet.colorado.edu/en/simulations/gravity-and-orbits",
+      "sha256": "d1a622b9dbf2f410575efd605cb44fbf19b4d7083a4406b5fa9fce22bdab3621",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/gravity-force-lab-basics.html",
+      "component": "PhET HTML simulation",
+      "version": "1.1.29",
+      "source": "https://phet.colorado.edu/en/simulations/gravity-force-lab-basics",
+      "sha256": "67a124a69847bd0c5788e9ef0fa70eee224fabd0073f4659cc8296c11a42b38a",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/gravity-force-lab.html",
+      "component": "PhET HTML simulation",
+      "version": "2.2.27",
+      "source": "https://phet.colorado.edu/en/simulations/gravity-force-lab",
+      "sha256": "04ff3ad4ffe53d23aab4743c70aaaf979920c1463f00ffe9aa64adad848edb68",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/greenhouse-effect.html",
+      "component": "PhET HTML simulation",
+      "version": "1.3.15",
+      "source": "https://phet.colorado.edu/en/simulations/greenhouse-effect",
+      "sha256": "00233ee902ffca0fdda337325bd2e619785bb00d725874bdfb2ad173830e7c6f",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/hookes-law.html",
+      "component": "PhET HTML simulation",
+      "version": "1.2.6",
+      "source": "https://phet.colorado.edu/en/simulations/hookes-law",
+      "sha256": "b61ebc1f97224c93ae06ec805b31d8c6249a07bb316c7c5935e00501bab5e3bb",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/isotopes-and-atomic-mass.html",
+      "component": "PhET HTML simulation",
+      "version": "1.2.3",
+      "source": "https://phet.colorado.edu/en/simulations/isotopes-and-atomic-mass",
+      "sha256": "12e38584167817733d5fe2858c44d2ce01e4ac5642d370dc0cb7fc16c7b0c38d",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/john-travoltage.html",
+      "component": "PhET HTML simulation",
+      "version": "1.6.28",
+      "source": "https://phet.colorado.edu/en/simulations/john-travoltage",
+      "sha256": "c57106c13e2cc094129f4a8d44406b3b70025481d0c158839f17b051071053bb",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/keplers-laws.html",
+      "component": "PhET HTML simulation",
+      "version": "1.2.14",
+      "source": "https://phet.colorado.edu/en/simulations/keplers-laws",
+      "sha256": "772449d662aa0a26c8379d1e4eb3335a30d2dd58c44ff7b4ad09d2aeadde013d",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/least-squares-regression.html",
+      "component": "PhET HTML simulation",
+      "version": "1.2.7",
+      "source": "https://phet.colorado.edu/en/simulations/least-squares-regression",
+      "sha256": "1903040b77d120ae6befa4abda354fb03c3b5d1593a2414ed591bec0eefa935f",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/magnet-and-compass.html",
+      "component": "PhET HTML simulation",
+      "version": "1.0.9",
+      "source": "https://phet.colorado.edu/en/simulations/magnet-and-compass",
+      "sha256": "e47732d70f43fc6b6bd2f8db6ed72b37303bb362680e43f5e061a86865f9d396",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/magnets-and-electromagnets.html",
+      "component": "PhET HTML simulation",
+      "version": "1.0.9",
+      "source": "https://phet.colorado.edu/en/simulations/magnets-and-electromagnets",
+      "sha256": "f03f6d1d2e122700bfc4a5c4ce39659a26e2f9a94b6869f63648cbd5caebcd6f",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/make-a-ten.html",
+      "component": "PhET HTML simulation",
+      "version": "1.1.2",
+      "source": "https://phet.colorado.edu/en/simulations/make-a-ten",
+      "sha256": "a1b8e9abf813350a99509b208cf51cac48cfa6277d8a77b7363fb0c2585367a0",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/masses-and-springs-basics.html",
+      "component": "PhET HTML simulation",
+      "version": "1.0.30",
+      "source": "https://phet.colorado.edu/en/simulations/masses-and-springs-basics",
+      "sha256": "0fc6bdf6936ffe7e3e11f6561b12f06b1b00cb8ab7b889e96d432b70e32c3343",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/masses-and-springs.html",
+      "component": "PhET HTML simulation",
+      "version": "1.0.31",
+      "source": "https://phet.colorado.edu/en/simulations/masses-and-springs",
+      "sha256": "5a1b2f234c935f2a3b60f1df363cc06a12af966e57d901b40d04d0961676a8ae",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/mean-share-and-balance.html",
+      "component": "PhET HTML simulation",
+      "version": "1.1.11",
+      "source": "https://phet.colorado.edu/en/simulations/mean-share-and-balance",
+      "sha256": "bf08ff5ef852e49dda2ffdbc1cab4c51d26c1eccc1a222057cab40fd37350d85",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/membrane-transport.html",
+      "component": "PhET HTML simulation",
+      "version": "1.0.8",
+      "source": "https://phet.colorado.edu/en/simulations/membrane-transport",
+      "sha256": "3ff91e0d94f9815170efd8447afe7872ad6f8c133891130a535c793230436bd2",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/models-of-the-hydrogen-atom.html",
+      "component": "PhET HTML simulation",
+      "version": "1.0.11",
+      "source": "https://phet.colorado.edu/en/simulations/models-of-the-hydrogen-atom",
+      "sha256": "7d17274d5014c5ae5e4404845a6e6467c5fa0110b270e9a1537c9c8dd0fe3693",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/molarity.html",
+      "component": "PhET HTML simulation",
+      "version": "1.5.26",
+      "source": "https://phet.colorado.edu/en/simulations/molarity",
+      "sha256": "543f24afdfadb65e6b39b5c40b44279c2830861d9f72f9349356dd20c4cc94dc",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/molecule-polarity.html",
+      "component": "Bundled browser tool",
+      "version": null,
+      "source": null,
+      "sha256": "7806a0d0b0204b14dda2cc8ee34d780298459a742c59000ea76a9d937e0b6faa",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/molecule-shapes-basics.html",
+      "component": "PhET HTML simulation",
+      "version": "1.6.21",
+      "source": "https://phet.colorado.edu/en/simulations/molecule-shapes-basics",
+      "sha256": "74e2bf1984aae68f43479e8bb2e6a5f3ce02e1c13817dab2a97f43d1126eda7c",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/molecule-shapes.html",
+      "component": "PhET HTML simulation",
+      "version": "1.6.21",
+      "source": "https://phet.colorado.edu/en/simulations/molecule-shapes",
+      "sha256": "fbbc2dae53075469f063952b384dc0feca8ef077fc7b031760881f24f5169705",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/molecules-and-light.html",
+      "component": "PhET HTML simulation",
+      "version": "1.5.35",
+      "source": "https://phet.colorado.edu/en/simulations/molecules-and-light",
+      "sha256": "1337908085d3d5cf706dfc18163118f20e7f97364a2466df50b7940e3c1d1bb7",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/my-solar-system.html",
+      "component": "PhET HTML simulation",
+      "version": "1.3.18",
+      "source": "https://phet.colorado.edu/en/simulations/my-solar-system",
+      "sha256": "795d946c4e2baa00f8edab2e0280d30be76a574b7773f6616e7da37af19faac6",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/natural-selection.html",
+      "component": "PhET HTML simulation",
+      "version": "1.5.17",
+      "source": "https://phet.colorado.edu/en/simulations/natural-selection",
+      "sha256": "ed0cd183ea99981fd85816c8d9ca81b2950a53ac37f8022831732f89c67d30bf",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/neuron.html",
+      "component": "PhET HTML simulation",
+      "version": "1.1.38",
+      "source": "https://phet.colorado.edu/en/simulations/neuron",
+      "sha256": "6919bcb2854d6a7d51a0fc43039a12c142539e97f38a8e5e4fbdb2d72685f28e",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/nuclear-fission.html",
+      "component": "Bundled browser tool",
+      "version": null,
+      "source": null,
+      "sha256": "af8ead95c843061b2f391a9c21b16a4a927d2e9845e17f321700e234b81b361c",
+      "bundled": [],
+      "license": null,
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/number-compare.html",
+      "component": "PhET HTML simulation",
+      "version": "1.0.15",
+      "source": "https://phet.colorado.edu/en/simulations/number-compare",
+      "sha256": "d1a99b5162016746fd91fe4de57eb3b06421e6a37cdbbbf1dea6b9a3d47b288d",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/number-line-distance.html",
+      "component": "PhET HTML simulation",
+      "version": "1.1.13",
+      "source": "https://phet.colorado.edu/en/simulations/number-line-distance",
+      "sha256": "7c3c4c5b268cf592605a17d09b97c5051a998af65cac7e19665426fd07c3b7b1",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/number-line-integers.html",
+      "component": "PhET HTML simulation",
+      "version": "1.2.14",
+      "source": "https://phet.colorado.edu/en/simulations/number-line-integers",
+      "sha256": "87ac26f218aa7a2b0b4cb51682eafb5b4489abb6d37dbec7290c2cc7adc6d87f",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/number-line-operations.html",
+      "component": "PhET HTML simulation",
+      "version": "1.1.12",
+      "source": "https://phet.colorado.edu/en/simulations/number-line-operations",
+      "sha256": "177265ca0d10d97a9ef700e71de65c729cf0acc59497914c0acbf519130cc38b",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/number-pairs.html",
+      "component": "PhET HTML simulation",
+      "version": "2.0.6",
+      "source": "https://phet.colorado.edu/en/simulations/number-pairs",
+      "sha256": "538f8f3103242b5e9a9bc62cefe174a4dbebcbb0698533ef391e0813ada8f4f5",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/number-play.html",
+      "component": "PhET HTML simulation",
+      "version": "1.1.15",
+      "source": "https://phet.colorado.edu/en/simulations/number-play",
+      "sha256": "d7c35e43506690ee4672e27a6d97ee7187c6ab7565add53a2b1a332c48ef81f5",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/ohms-law.html",
+      "component": "PhET HTML simulation",
+      "version": "1.4.33",
+      "source": "https://phet.colorado.edu/en/simulations/ohms-law",
+      "sha256": "b7072993ed0b78ccf033c8fff65f7b829e56bdea551bcf0774d66306bd0807be",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/particle-in-a-box.html",
+      "component": "PhET HTML simulation",
+      "version": "1.0.0",
+      "source": "https://phet.colorado.edu/en/simulations/particle-in-a-box",
+      "sha256": "932308ec311b47d227807e9bb4a740f761116713eefc6157d965cc2afdc23ed5",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/pendulum-lab.html",
+      "component": "PhET HTML simulation",
+      "version": "1.0.37",
+      "source": "https://phet.colorado.edu/en/simulations/pendulum-lab",
+      "sha256": "f5488315d9b63c0d625aa37ba8b4fe0dbc492b20eebefd4fb2158cb1bbcbbcea",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/ph-scale-basics.html",
+      "component": "PhET HTML simulation",
+      "version": "1.7.7",
+      "source": "https://phet.colorado.edu/en/simulations/ph-scale-basics",
+      "sha256": "0d256dfbeb223ae03e6bf4a56202c6099d8e91749d18587c62d75bcb58b65bc9",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/ph-scale.html",
+      "component": "PhET HTML simulation",
+      "version": "1.7.8",
+      "source": "https://phet.colorado.edu/en/simulations/ph-scale",
+      "sha256": "5cb36b76ca94219c34ef46d2245cc8a6af032a622dce51ad8ff1b7a35c02615b",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/photoelectric-effect.html",
+      "component": "PhET HTML simulation",
+      "version": "1.0.0",
+      "source": "https://phet.colorado.edu/en/simulations/photoelectric-effect",
+      "sha256": "b344991fd842174162f911ef088cc1572dc7f6131bbe418f627982fc7bb4adef",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/plinko-probability.html",
+      "component": "PhET HTML simulation",
+      "version": "1.1.38",
+      "source": "https://phet.colorado.edu/en/simulations/plinko-probability",
+      "sha256": "a69d5ca9c6d29b6e74dd48fccdb66e972cee2d79e4c77e9cd3ffb95bd02a454c",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/projectile-data-lab.html",
+      "component": "PhET HTML simulation",
+      "version": "1.0.14",
+      "source": "https://phet.colorado.edu/en/simulations/projectile-data-lab",
+      "sha256": "ec53bd5058efe6803c50b1f6868284410213a6803b7bb3e98df3a7d7d5a123f5",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/projectile-motion.html",
+      "component": "PhET HTML simulation",
+      "version": "1.0.36",
+      "source": "https://phet.colorado.edu/en/simulations/projectile-motion",
+      "sha256": "a8be332c5b0b53da4a2c5ffe883e1731a51a1eef040d204a330c6c483f5f61ee",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/projectile-sampling-distributions.html",
+      "component": "PhET HTML simulation",
+      "version": "1.0.15",
+      "source": "https://phet.colorado.edu/en/simulations/projectile-sampling-distributions",
+      "sha256": "066e175fb0692e690f55230facf46ad0f7ea6059de92794069123bd74fe13573",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/proportion-playground.html",
+      "component": "PhET HTML simulation",
+      "version": "1.0.35",
+      "source": "https://phet.colorado.edu/en/simulations/proportion-playground",
+      "sha256": "54f724241acd3558c086e524d1d0097da92ee4ca43dfa03f97de0c7ac85f326b",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/quadrilateral.html",
+      "component": "PhET HTML simulation",
+      "version": "1.1.16",
+      "source": "https://phet.colorado.edu/en/simulations/quadrilateral",
+      "sha256": "98bf428c95581fec273830bfcc30ad8bf1deab0244afbfe9a8db2b82e6bf2b0c",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/quantum-bound-states.html",
+      "component": "PhET HTML simulation",
+      "version": "1.0.0",
+      "source": "https://phet.colorado.edu/en/simulations/quantum-bound-states",
+      "sha256": "187e56c9723a0e46e2989fff68857b1097a2a894c6edd35fb0be1a691ba21ed0",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/quantum-coin-toss.html",
+      "component": "PhET HTML simulation",
+      "version": "1.0.6",
+      "source": "https://phet.colorado.edu/en/simulations/quantum-coin-toss",
+      "sha256": "f0344e36d61ba2ed7649ad99c1cc69e3b8217124d6c65ee2a724d26ba4763305",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/quantum-measurement.html",
+      "component": "PhET HTML simulation",
+      "version": "1.0.7",
+      "source": "https://phet.colorado.edu/en/simulations/quantum-measurement",
+      "sha256": "07609c50d75f727afaa9122bc26a5a5dac61c76e0d3b6ef8b8819157b552963e",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/quantum-wave-interference.html",
+      "component": "PhET HTML simulation",
+      "version": "1.0.2",
+      "source": "https://phet.colorado.edu/en/simulations/quantum-wave-interference",
+      "sha256": "30cf5bd237beedeb0f0a282c33741e6c8b9d00be9662f7428b919b744b0c629a",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/radioactive-dating-game.html",
+      "component": "Bundled browser tool",
+      "version": null,
+      "source": null,
+      "sha256": "2cb13cbe3a2351c23c7b18f38b0d520eb15709c8fb440cc531924d946504a0e8",
+      "bundled": [],
+      "license": null,
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/ratio-and-proportion.html",
+      "component": "PhET HTML simulation",
+      "version": "1.2.24",
+      "source": "https://phet.colorado.edu/en/simulations/ratio-and-proportion",
+      "sha256": "52feec46f9f4ed0bacf8362c6116c537d73a3e73c1a6f1654b5978f670794a9c",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/reactants-products-and-leftovers.html",
+      "component": "PhET HTML simulation",
+      "version": "1.3.7",
+      "source": "https://phet.colorado.edu/en/simulations/reactants-products-and-leftovers",
+      "sha256": "8a540b2f75beee296b5155efad05ebcdc8ae292f6280d7d7a47a5f18f943af73",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/resistance-in-a-wire.html",
+      "component": "PhET HTML simulation",
+      "version": "1.7.2",
+      "source": "https://phet.colorado.edu/en/simulations/resistance-in-a-wire",
+      "sha256": "b1d1962d4d463f6ee4375571553524713e341f2cf36cb61cfde15354bcb3b46e",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/rutherford-scattering.html",
+      "component": "PhET HTML simulation",
+      "version": "1.2.2",
+      "source": "https://phet.colorado.edu/en/simulations/rutherford-scattering",
+      "sha256": "24fcf1084bd61390a68ddf565774fe718975b84bd27fa5d02b43c6853d9439d9",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/states-of-matter-basics.html",
+      "component": "PhET HTML simulation",
+      "version": "1.2.25",
+      "source": "https://phet.colorado.edu/en/simulations/states-of-matter-basics",
+      "sha256": "39cd0a56bbd772684ba22b36a43e9bd7a53585b858f81418f512e89cf1d2ea14",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/states-of-matter.html",
+      "component": "PhET HTML simulation",
+      "version": "1.2.25",
+      "source": "https://phet.colorado.edu/en/simulations/states-of-matter",
+      "sha256": "f70f2ced1801bb87347ffe308cf127a59a2636d0d2310f368ce1338692e82429",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/studio-geo.html",
+      "component": "Bundled browser tool",
+      "version": null,
+      "source": null,
+      "sha256": "02898e84aa61192d785baf0536c2a8d5ea32d9ba718321904ecb7da51ef82da3",
+      "bundled": [
+        {
+          "component": "jsPDF",
+          "version": "2.5.1"
+        }
+      ],
+      "license": null,
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/studio-math.html",
+      "component": "Bundled browser tool",
+      "version": null,
+      "source": null,
+      "sha256": "f25b32264eb4f4ccfd0c5eda7e70f989102e2d5ce4fec0f267032b524b88fff1",
+      "bundled": [],
+      "license": null,
+      "blocked_route": true
+    },
+    {
+      "path": "public/simulations/studio-math3d-offline.html",
+      "component": "Math3D React (offline build)",
+      "version": "1.3.0",
+      "source": "https://github.com/ChristopherChudzicki/math3d-react/tree/ead46e6c0ab823ba3884016c0abd588d691d3dd5",
+      "sha256": "1c8f79ff843997f7f63a57bf8f34ec30c2a93d03d7bd036074786d03393adea5",
+      "bundled": [],
+      "license": "MPL-2.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/trig-tour.html",
+      "component": "PhET HTML simulation",
+      "version": "1.1.11",
+      "source": "https://phet.colorado.edu/en/simulations/trig-tour",
+      "sha256": "b690de6b42973cc25fb53883ae5564706431356594a75b17bbe3722107d9ef03",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/under-pressure.html",
+      "component": "PhET HTML simulation",
+      "version": "1.1.38",
+      "source": "https://phet.colorado.edu/en/simulations/under-pressure",
+      "sha256": "6e7fc14e2a95d34a914bfc2d67c9f4de545b8b9c40909cde25b82bc458870a16",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/unit-rates.html",
+      "component": "PhET HTML simulation",
+      "version": "1.1.7",
+      "source": "https://phet.colorado.edu/en/simulations/unit-rates",
+      "sha256": "a1eb1a867edad26face7d62fd2897047305af195552a887f6753e517625c7ef1",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/vector-addition-equations.html",
+      "component": "PhET HTML simulation",
+      "version": "1.2.6",
+      "source": "https://phet.colorado.edu/en/simulations/vector-addition-equations",
+      "sha256": "85a664d4f63b00063a43755ceba0bc55849dc81e1628f36ecc44afe4d2467328",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/vector-addition.html",
+      "component": "PhET HTML simulation",
+      "version": "1.2.6",
+      "source": "https://phet.colorado.edu/en/simulations/vector-addition",
+      "sha256": "4f731918341c6c50946c4460afa398761c2479c91b3a957315658a234e0c85a9",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/wave-interference.html",
+      "component": "Bundled browser tool",
+      "version": null,
+      "source": null,
+      "sha256": "e216dc790c869e52ee2087587cc59975a2e35dbb8747789a0f9347b82e5694a9",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/wave-on-a-string.html",
+      "component": "PhET HTML simulation",
+      "version": "1.2.6",
+      "source": "https://phet.colorado.edu/en/simulations/wave-on-a-string",
+      "sha256": "9e706420cd7819ec0c028a3913c81e28265c5607aedfb37ee4d14da39f6ed776",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "public/simulations/waves-intro.html",
+      "component": "PhET HTML simulation",
+      "version": "2.1.2",
+      "source": "https://phet.colorado.edu/en/simulations/waves-intro",
+      "sha256": "fd6f77ddb211ec2dc3ea7a98c952dc156262d91b0dee0a452d7567d1b56280c0",
+      "bundled": [],
+      "license": "CC BY-NC 4.0",
+      "blocked_route": false
+    },
+    {
+      "path": "Legacy Labs/balloons-and-buoyancy.jar",
+      "component": "PhET Java simulation",
+      "version": "3.15.00+67734",
+      "source": "https://phet.colorado.edu/en/simulations/ideal-gas",
+      "sha256": "c5171c881d4fd74e631fdef6f46fafad95931ae40e21c86ae004706a43333c68",
+      "license": "CC BY-NC 4.0"
+    },
+    {
+      "path": "Legacy Labs/balloons.jar",
+      "component": "PhET Java simulation",
+      "version": "1.16.00+51216",
+      "source": "https://phet.colorado.edu/en/simulations/balloons",
+      "sha256": "50c96b2b56a6ea5bf7ab49f54a016dcf774c17b0bcb2d4fc4cc9f1db894bc828",
+      "license": "CC BY-NC 4.0"
+    },
+    {
+      "path": "Legacy Labs/battery-resistor-circuit.jar",
+      "component": "PhET Java simulation",
+      "version": "1.04.00+53077",
+      "source": "https://phet.colorado.edu/en/simulations/battery-resistor-circuit",
+      "sha256": "51b5f029e66d4de501ed025bb1fdd318784a27ad64e95dd44bf3efe73835aac8",
+      "license": "CC BY-NC 4.0"
+    },
+    {
+      "path": "Legacy Labs/battery-voltage.jar",
+      "component": "PhET Java simulation",
+      "version": "1.04.00+51722",
+      "source": "https://phet.colorado.edu/en/simulations/battery-voltage",
+      "sha256": "f5778e7eed6c1acc8cf1ca50fd65e6782411a6d6685d978c72c70cb20cb6102c",
+      "license": "CC BY-NC 4.0"
+    },
+    {
+      "path": "Legacy Labs/bound-states.jar",
+      "component": "PhET Java simulation",
+      "version": "1.08.00+51129",
+      "source": "https://phet.colorado.edu/en/simulations/bound-states",
+      "sha256": "c8a841fb5f3d069f86da31e4a626422052843ad6b42dce2218799d1ee957acd9",
+      "license": "CC BY 4.0"
+    },
+    {
+      "path": "Legacy Labs/capacitor-lab.jar",
+      "component": "PhET Java simulation",
+      "version": "2.02.00+58494",
+      "source": "https://phet.colorado.edu/en/simulations/capacitor-lab",
+      "sha256": "a556e88b37ace9032961f91f1445fbf6d28e87a1613f8bde8946236fb6e6c9a2",
+      "license": "CC BY-NC 4.0"
+    },
+    {
+      "path": "Legacy Labs/conductivity.jar",
+      "component": "PhET Java simulation",
+      "version": "1.05.00+51723",
+      "source": "https://phet.colorado.edu/en/simulations/conductivity",
+      "sha256": "7bda123721df3bd46d16c2783082da21086107f0056dd954c2ab9662cf5c4ee2",
+      "license": "CC BY-NC 4.0"
+    },
+    {
+      "path": "Legacy Labs/covalent-bonds.jar",
+      "component": "PhET Java simulation",
+      "version": "1.08.00+51129",
+      "source": "https://phet.colorado.edu/en/simulations/bound-states",
+      "sha256": "55e397155cb98b49daa2f9dbd4ed87a969c0108c2abf0c708376357f9227f66c",
+      "license": "CC BY 4.0"
+    },
+    {
+      "path": "Legacy Labs/davisson-germer.jar",
+      "component": "PhET Java simulation",
+      "version": "1.11.00+51736",
+      "source": "https://phet.colorado.edu/en/simulations/quantum-wave-interference",
+      "sha256": "eab359dfb43c4db24520ad3d28eff37da646d0c05fb7f555143217eefcaf8714",
+      "license": "CC BY-NC 4.0"
+    },
+    {
+      "path": "Legacy Labs/discharge-lamps.jar",
+      "component": "PhET Java simulation",
+      "version": "1.13.00+66492",
+      "source": "https://phet.colorado.edu/en/simulations/discharge-lamps",
+      "sha256": "01cd545086d930af533493e6204cd8f7e4186c05b831b622a15914cd2f19bade",
+      "license": "CC BY-NC 4.0"
+    },
+    {
+      "path": "Legacy Labs/eating-and-exercise.jar",
+      "component": "PhET Java simulation",
+      "version": "1.06.00+69560",
+      "source": "https://phet.colorado.edu/en/simulations/eating-and-exercise",
+      "sha256": "ca340450185a608765d86def09148e0561ac7bddafe08a196c6fd8df0e1a3c21",
+      "license": "CC BY-NC 4.0"
+    },
+    {
+      "path": "Legacy Labs/efield.jar",
+      "component": "PhET Java simulation",
+      "version": "1.04.00+53819",
+      "source": "https://phet.colorado.edu/en/simulations/efield",
+      "sha256": "eda23af222a4f1e51ddcdcb8f9e800b10b2021ecdea2e2568923e36cf492b074",
+      "license": "CC BY-NC 4.0"
+    },
+    {
+      "path": "Legacy Labs/electric-hockey.jar",
+      "component": "PhET Java simulation",
+      "version": "1.10.00+66673",
+      "source": "https://phet.colorado.edu/en/simulations/electric-hockey",
+      "sha256": "93f432c5d7d76bc4d5b83b27077152c6b516584e1afd7778b4908d51748176e8",
+      "license": "CC BY-NC 4.0"
+    },
+    {
+      "path": "Legacy Labs/faraday.jar",
+      "component": "PhET Java simulation",
+      "version": "2.07.00+57375",
+      "source": "https://phet.colorado.edu/en/simulations/faraday",
+      "sha256": "03ebf2a4684ad14e50704d7abcfa818a77e306ad222e8d2018aeec38865b2b7d",
+      "license": "CC BY-NC 4.0"
+    },
+    {
+      "path": "Legacy Labs/fluid-pressure-and-flow.jar",
+      "component": "PhET Java simulation",
+      "version": "1.02.00+72882",
+      "source": "https://phet.colorado.edu/en/simulations/fluid-pressure-and-flow",
+      "sha256": "11bd957cc0b4f93608c923415aceee3cf3fd70380d6085b1a0c8133a1a1851e5",
+      "license": "CC BY-NC 4.0"
+    },
+    {
+      "path": "Legacy Labs/forces-1d.jar",
+      "component": "PhET Java simulation",
+      "version": "1.24.00+66666",
+      "source": "https://phet.colorado.edu/en/simulations/forces-1d",
+      "sha256": "6ee19449e109192afca97eb44595ff37cc56801443e64e94a86a10b9dbf18cbd",
+      "license": "CC BY-NC 4.0"
+    },
+    {
+      "path": "Legacy Labs/forces-and-motion.jar",
+      "component": "PhET Java simulation",
+      "version": "2.06.00+70004",
+      "source": "https://phet.colorado.edu/en/simulations/motion-series",
+      "sha256": "70cc9d3b4421a05f744274b529659676fc45654532f49e1a5ffe2868dd1bc7a2",
+      "license": "CC BY-NC 4.0"
+    },
+    {
+      "path": "Legacy Labs/fourier.jar",
+      "component": "PhET Java simulation",
+      "version": "3.06.00+54130",
+      "source": "https://phet.colorado.edu/en/simulations/fourier",
+      "sha256": "7e29003380bac6bea794ae88d02b1b7aadb8ea37af887d691cdb8d4135de70e4",
+      "license": "CC BY-NC 4.0"
+    },
+    {
+      "path": "Legacy Labs/gene-expression-basics.jar",
+      "component": "PhET Java simulation",
+      "version": "1.01.00+67123",
+      "source": "https://phet.colorado.edu/en/simulations/gene-expression-basics",
+      "sha256": "c5dcb43734997b3350267d11ee7355d6dd5333b728f80333673615763e3d7632",
+      "license": "CC BY-NC 4.0"
+    },
+    {
+      "path": "Legacy Labs/gene-machine-lac-operon.jar",
+      "component": "PhET Java simulation",
+      "version": "1.04.00+53071",
+      "source": "https://phet.colorado.edu/en/simulations/gene-network",
+      "sha256": "3014435f9121ad498015d12011f57f2ddd1e3128e2957c6bf3f9201a9ef3ac19",
+      "license": "CC BY-NC 4.0"
+    },
+    {
+      "path": "Legacy Labs/glaciers.jar",
+      "component": "PhET Java simulation",
+      "version": "2.04.00+58701",
+      "source": "https://phet.colorado.edu/en/simulations/glaciers",
+      "sha256": "2848476cfd26acad190f635e177a6f23883b9fea9afb40e8bc196e8bd6ca7689",
+      "license": "CC BY-NC 4.0"
+    },
+    {
+      "path": "Legacy Labs/greenhouse.jar",
+      "component": "PhET Java simulation",
+      "version": "3.04.00+56778",
+      "source": "https://phet.colorado.edu/en/simulations/greenhouse",
+      "sha256": "f35691121c05df1eb24fed0c14916b7f46b90e3e5e81979e5470db428ae2c136",
+      "license": "CC BY-NC 4.0"
+    },
+    {
+      "path": "Legacy Labs/hydrogen-atom.jar",
+      "component": "PhET Java simulation",
+      "version": "1.11.00+54048",
+      "source": "https://phet.colorado.edu/en/simulations/hydrogen-atom",
+      "sha256": "eaab3526c61b59ee7789bb87d44b448b2628b465ffefa84e4bf41a6e080970f3",
+      "license": "CC BY-NC 4.0"
+    },
+    {
+      "path": "Legacy Labs/ladybug-motion-2d.jar",
+      "component": "PhET Java simulation",
+      "version": "1.02.00+53820",
+      "source": "https://phet.colorado.edu/en/simulations/ladybug-motion-2d",
+      "sha256": "b26a3a6bc3a7abfce1a48683b20156182241859ccb4f07cea3768a4c36bc1cc7",
+      "license": "CC BY-NC 4.0"
+    },
+    {
+      "path": "Legacy Labs/lasers.jar",
+      "component": "PhET Java simulation",
+      "version": "4.08.00+52262",
+      "source": "https://phet.colorado.edu/en/simulations/lasers",
+      "sha256": "0e70b03a6f621df1ceb6555c779f7da0207f25af2228609f7a1be644cfac3445",
+      "license": "CC BY-NC 4.0"
+    },
+    {
+      "path": "Legacy Labs/maze-game.jar",
+      "component": "PhET Java simulation",
+      "version": "1.08.00+66674",
+      "source": "https://phet.colorado.edu/en/simulations/maze-game",
+      "sha256": "718e89d4bcedef0135072c0fed1b451ea54a770d7e236ec0572935f411a27b55",
+      "license": "CC BY-NC 4.0"
+    },
+    {
+      "path": "Legacy Labs/membrane-channels.jar",
+      "component": "PhET Java simulation",
+      "version": "1.00.00+49417",
+      "source": "https://phet.colorado.edu/en/simulations/membrane-channels",
+      "sha256": "898a465a569192985d5bf9deee53538891b66a5e1be2ab4aeab8e409f9dabe33",
+      "license": "CC BY-NC 4.0"
+    },
+    {
+      "path": "Legacy Labs/microwaves.jar",
+      "component": "PhET Java simulation",
+      "version": "1.05.00+52261",
+      "source": "https://phet.colorado.edu/en/simulations/microwaves",
+      "sha256": "339c85d4a5a0a6b7916b19e86bd4eb4677d984e32dbaf0827b3d83ddc0ce002d",
+      "license": "CC BY-NC 4.0"
+    },
+    {
+      "path": "Legacy Labs/molecular-motors.jar",
+      "component": "PhET Java simulation",
+      "version": "2.08.00+74374",
+      "source": "https://phet.colorado.edu/en/simulations/optical-tweezers",
+      "sha256": "c8a281f4ba7589bdf2da355a92af86eab9d153c5c045c07d10a43b6a346bb160",
+      "license": "CC BY-NC 4.0"
+    },
+    {
+      "path": "Legacy Labs/motion-2d.jar",
+      "component": "PhET Java simulation",
+      "version": "1.07.00+52263",
+      "source": "https://phet.colorado.edu/en/simulations/motion-2d",
+      "sha256": "7d270a218084bbf9804a4886c28b53d2141b6cc9ec03c40c1ae226e317629746",
+      "license": "CC BY-NC 4.0"
+    },
+    {
+      "path": "Legacy Labs/moving-man.jar",
+      "component": "PhET Java simulation",
+      "version": "2.05.00+69564",
+      "source": "https://phet.colorado.edu/en/simulations/moving-man",
+      "sha256": "36f61beecdb4b3722baaf76a5c77ab955d3c879bdaf507c978e28c5ab6865cb4",
+      "license": "CC BY-NC 4.0"
+    },
+    {
+      "path": "Legacy Labs/mri.jar",
+      "component": "PhET Java simulation",
+      "version": "1.08.00+52639",
+      "source": "https://phet.colorado.edu/en/simulations/mri",
+      "sha256": "c7eba305564d9f5fcd4b8426ec63df598b2a649548abe86874439439a2aa75ab",
+      "license": "CC BY-NC 4.0"
+    },
+    {
+      "path": "Legacy Labs/optical-quantum-control.jar",
+      "component": "PhET Java simulation",
+      "version": "1.04.00+53825",
+      "source": "https://phet.colorado.edu/en/simulations/optical-quantum-control",
+      "sha256": "b8e5fe02b780b2d7fc66f7f8e0855f11371d49d627f6340f3f3a5ee38bcb1786",
+      "license": "CC BY-NC 4.0"
+    },
+    {
+      "path": "Legacy Labs/optical-tweezers.jar",
+      "component": "PhET Java simulation",
+      "version": "2.08.00+74374",
+      "source": "https://phet.colorado.edu/en/simulations/optical-tweezers",
+      "sha256": "ea52cf7de5e30bcdc789b0389f4c8a92477b80b209c953331b5840ea87de5935",
+      "license": "CC BY-NC 4.0"
+    },
+    {
+      "path": "Legacy Labs/photoelectric.jar",
+      "component": "PhET Java simulation",
+      "version": "1.10.00+72226",
+      "source": "https://phet.colorado.edu/en/simulations/photoelectric",
+      "sha256": "b91b2a60a8cb42b98513cbaace9fc9ceab716d006e184b7a28c7a77179564eeb",
+      "license": "CC BY-NC 4.0"
+    },
+    {
+      "path": "Legacy Labs/plate-tectonics.jar",
+      "component": "PhET Java simulation",
+      "version": "1.02.00+71914",
+      "source": "https://phet.colorado.edu/en/simulations/plate-tectonics",
+      "sha256": "acf13ec1d35a58134f7806fd7055f4b6ee6375ec8b9dccaacb50252310e34e4e",
+      "license": "CC BY-NC 4.0"
+    },
+    {
+      "path": "Legacy Labs/quantum-tunneling.jar",
+      "component": "PhET Java simulation",
+      "version": "1.12.00+52640",
+      "source": "https://phet.colorado.edu/en/simulations/quantum-tunneling",
+      "sha256": "22c226ed43386ca57462910327196e121afab10f7ff304b79d529546991df626",
+      "license": "CC BY 4.0"
+    },
+    {
+      "path": "Legacy Labs/radio-waves.jar",
+      "component": "PhET Java simulation",
+      "version": "1.09.00+51737",
+      "source": "https://phet.colorado.edu/en/simulations/radio-waves",
+      "sha256": "bc2b89fcac68e827a63427db16db6c358c42f68e09460be3cd0a419406b6291d",
+      "license": "CC BY-NC 4.0"
+    },
+    {
+      "path": "Legacy Labs/ramp-forces-and-motion.jar",
+      "component": "PhET Java simulation",
+      "version": "2.06.00+70004",
+      "source": "https://phet.colorado.edu/en/simulations/motion-series",
+      "sha256": "78ba70bc646434aa1080415b066c8570e785995565717384037531ab351a8416",
+      "license": "CC BY-NC 4.0"
+    },
+    {
+      "path": "Legacy Labs/reactions-and-rates.jar",
+      "component": "PhET Java simulation",
+      "version": "1.07.00+72225",
+      "source": "https://phet.colorado.edu/en/simulations/reactions-and-rates",
+      "sha256": "a38eaaff03b2b5eaef600a22c97d25b4d0a89cedd2c5c3b2b71766e36a7485dd",
+      "license": "CC BY-NC 4.0"
+    },
+    {
+      "path": "Legacy Labs/reversible-reactions.jar",
+      "component": "PhET Java simulation",
+      "version": "3.15.00+67734",
+      "source": "https://phet.colorado.edu/en/simulations/ideal-gas",
+      "sha256": "71db65429214ab1030567842c7abef3970f75f9e49fd6e9b87baa501c66a7e7c",
+      "license": "CC BY-NC 4.0"
+    },
+    {
+      "path": "Legacy Labs/rotation.jar",
+      "component": "PhET Java simulation",
+      "version": "1.13.00+74462",
+      "source": "https://phet.colorado.edu/en/simulations/rotation",
+      "sha256": "11b25ad3de7c3f403c902f24f8d5204816119353734a74ece191a7210f238175",
+      "license": "CC BY-NC 4.0"
+    },
+    {
+      "path": "Legacy Labs/semiconductor.jar",
+      "component": "PhET Java simulation",
+      "version": "1.06.00+51738",
+      "source": "https://phet.colorado.edu/en/simulations/semiconductor",
+      "sha256": "0628da3dccafadb700e7aeb00a1b8adb113342a33dc89ba3ae035a881959d7b4",
+      "license": "CC BY-NC 4.0"
+    },
+    {
+      "path": "Legacy Labs/signal-circuit.jar",
+      "component": "PhET Java simulation",
+      "version": "1.05.00+52273",
+      "source": "https://phet.colorado.edu/en/simulations/signal-circuit",
+      "sha256": "25eb51ef1c794ecb1375c7c850db91dadd7d840aeeef5cedbc8bfd1df1552ad1",
+      "license": "CC BY-NC 4.0"
+    },
+    {
+      "path": "Legacy Labs/soluble-salts.jar",
+      "component": "PhET Java simulation",
+      "version": "1.08.00+67479",
+      "source": "https://phet.colorado.edu/en/simulations/soluble-salts",
+      "sha256": "68536563c70198280ab50a50f445faa75f0ce367ae4942a32bd26537ceac6f34",
+      "license": "CC BY-NC 4.0"
+    },
+    {
+      "path": "Legacy Labs/sound.jar",
+      "component": "PhET Java simulation",
+      "version": "2.19.00+72229",
+      "source": "https://phet.colorado.edu/en/simulations/sound",
+      "sha256": "704a3837c0cdd5d9e202ebe06a9bedb5439892ce056f7220012c22a40ad4753d",
+      "license": "CC BY-NC 4.0"
+    },
+    {
+      "path": "Legacy Labs/stretching-dna.jar",
+      "component": "PhET Java simulation",
+      "version": "2.08.00+74374",
+      "source": "https://phet.colorado.edu/en/simulations/optical-tweezers",
+      "sha256": "65d4ece1853e0937a80b0553109e79a3715bbc63c8e90d135b8496616a9055d2",
+      "license": "CC BY-NC 4.0"
+    },
+    {
+      "path": "Legacy Labs/sugar-and-salt-solutions.jar",
+      "component": "PhET Java simulation",
+      "version": "1.02.00+57631",
+      "source": "https://phet.colorado.edu/en/simulations/sugar-and-salt-solutions",
+      "sha256": "8b7246f98d89f08fbafca21b639298223fe406e02b2b3f025ffb372b4d1b7b7e",
+      "license": "CC BY-NC 4.0"
+    },
+    {
+      "path": "Legacy Labs/the-ramp.jar",
+      "component": "PhET Java simulation",
+      "version": "1.07.00+66681",
+      "source": "https://phet.colorado.edu/en/simulations/the-ramp",
+      "sha256": "078a4bc3a8355b370b062df64f5f8d40c5b4040a82956ed2dc8e8a0e8ddad224",
+      "license": "CC BY-NC 4.0"
+    },
+    {
+      "path": "Legacy Labs/torque.jar",
+      "component": "PhET Java simulation",
+      "version": "1.13.00+74462",
+      "source": "https://phet.colorado.edu/en/simulations/rotation",
+      "sha256": "0194b589af1c2f8fbf35eed109dc2f1bf189d4d65676b50b97157cb138a8a74d",
+      "license": "CC BY-NC 4.0"
+    },
+    {
+      "path": "Legacy Labs/travoltage.jar",
+      "component": "PhET Java simulation",
+      "version": "1.09.00+53832",
+      "source": "https://phet.colorado.edu/en/simulations/travoltage",
+      "sha256": "f6fd686ea3943f007687f04413f559c9fea3627ef435f35503fe673eb21a928d",
+      "license": "CC BY-NC 4.0"
+    },
+    {
+      "path": "Legacy Labs/runtime/Contents/Home/LICENSE",
+      "component": "Azul Zulu OpenJDK 8",
+      "version": "1.8.0_514",
+      "source": "https://www.azul.com/downloads/",
+      "sha256": "4b9abebc4338048a7c2dc184e9f800deb349366bdf28eb23c2677a77b4c87726",
+      "distribution": "Zulu8.98.0.201-CA-macos-aarch64"
+    },
+    {
+      "path": "Legacy Labs/runtime/Contents/Home/THIRD_PARTY_README",
+      "component": "Azul Zulu OpenJDK 8",
+      "version": "1.8.0_514",
+      "source": "https://www.azul.com/downloads/",
+      "sha256": "a2a83c0373a8512c7b17ad1fff9e13b85221e9658995c732e8096593737ac89b",
+      "distribution": "Zulu8.98.0.201-CA-macos-aarch64"
+    },
+    {
+      "path": "Legacy Labs/runtime/Contents/Home/bin/java",
+      "component": "Azul Zulu OpenJDK 8",
+      "version": "1.8.0_514",
+      "source": "https://www.azul.com/downloads/",
+      "sha256": "7064d13a13784305510d34e5ed0568f48881bd076280cede858e9749c1a36d26",
+      "distribution": "Zulu8.98.0.201-CA-macos-aarch64"
+    },
+    {
+      "path": "Legacy Labs/runtime/Contents/Home/bin/jfr",
+      "component": "Azul Zulu OpenJDK 8",
+      "version": "1.8.0_514",
+      "source": "https://www.azul.com/downloads/",
+      "sha256": "b0de09bb3892189ef7f26ef48a3a3b7bc5ce45a2a555dcd5afc47ced13be5813",
+      "distribution": "Zulu8.98.0.201-CA-macos-aarch64"
+    },
+    {
+      "path": "Legacy Labs/runtime/Contents/Home/bin/jjs",
+      "component": "Azul Zulu OpenJDK 8",
+      "version": "1.8.0_514",
+      "source": "https://www.azul.com/downloads/",
+      "sha256": "fb61a4eb32070d2f8573d8221db88705f4e9ff9179bd2bc8ca363fe47be5fdd6",
+      "distribution": "Zulu8.98.0.201-CA-macos-aarch64"
+    },
+    {
+      "path": "Legacy Labs/runtime/Contents/Home/bin/keytool",
+      "component": "Azul Zulu OpenJDK 8",
+      "version": "1.8.0_514",
+      "source": "https://www.azul.com/downloads/",
+      "sha256": "e0a9ede7402ecfa9e5aea26fb8180f688d5785053df48051bf8028028b9257d8",
+      "distribution": "Zulu8.98.0.201-CA-macos-aarch64"
+    },
+    {
+      "path": "Legacy Labs/runtime/Contents/Home/bin/orbd",
+      "component": "Azul Zulu OpenJDK 8",
+      "version": "1.8.0_514",
+      "source": "https://www.azul.com/downloads/",
+      "sha256": "7cb878f63226d3dc460de16f0f85a0b7222775f97b983738a66f32f66b87fd9c",
+      "distribution": "Zulu8.98.0.201-CA-macos-aarch64"
+    },
+    {
+      "path": "Legacy Labs/runtime/Contents/Home/bin/pack200",
+      "component": "Azul Zulu OpenJDK 8",
+      "version": "1.8.0_514",
+      "source": "https://www.azul.com/downloads/",
+      "sha256": "2ae14bdfecbd40cc340c2b60e5a2a5f84676534693cf2bdd461a9f6f0cff6052",
+      "distribution": "Zulu8.98.0.201-CA-macos-aarch64"
+    },
+    {
+      "path": "Legacy Labs/runtime/Contents/Home/bin/policytool",
+      "component": "Azul Zulu OpenJDK 8",
+      "version": "1.8.0_514",
+      "source": "https://www.azul.com/downloads/",
+      "sha256": "ad3fec69c696c28e6db1ea4c26af951a203776cae206ac33c75c78aaba309f6e",
+      "distribution": "Zulu8.98.0.201-CA-macos-aarch64"
+    },
+    {
+      "path": "Legacy Labs/runtime/Contents/Home/bin/rmid",
+      "component": "Azul Zulu OpenJDK 8",
+      "version": "1.8.0_514",
+      "source": "https://www.azul.com/downloads/",
+      "sha256": "a35b94621e830aa69b68d1071afca43b3ae3d7e1f13fbecce868fd49a926ef92",
+      "distribution": "Zulu8.98.0.201-CA-macos-aarch64"
+    },
+    {
+      "path": "Legacy Labs/runtime/Contents/Home/bin/rmiregistry",
+      "component": "Azul Zulu OpenJDK 8",
+      "version": "1.8.0_514",
+      "source": "https://www.azul.com/downloads/",
+      "sha256": "b433b0b1b3630e79bc8d070bba16d966fadd8b7776e3357c8f879bda4dadd9d4",
+      "distribution": "Zulu8.98.0.201-CA-macos-aarch64"
+    },
+    {
+      "path": "Legacy Labs/runtime/Contents/Home/bin/servertool",
+      "component": "Azul Zulu OpenJDK 8",
+      "version": "1.8.0_514",
+      "source": "https://www.azul.com/downloads/",
+      "sha256": "048204fd7d684bcd54d4a11775cc90bbe8bb0eb9e56137d7ff7fe267e11a6705",
+      "distribution": "Zulu8.98.0.201-CA-macos-aarch64"
+    },
+    {
+      "path": "Legacy Labs/runtime/Contents/Home/bin/tnameserv",
+      "component": "Azul Zulu OpenJDK 8",
+      "version": "1.8.0_514",
+      "source": "https://www.azul.com/downloads/",
+      "sha256": "86b811c6169655e54e406016b7690149613f21da41c611754ffdd8b03819a000",
+      "distribution": "Zulu8.98.0.201-CA-macos-aarch64"
+    },
+    {
+      "path": "Legacy Labs/runtime/Contents/Home/bin/unpack200",
+      "component": "Azul Zulu OpenJDK 8",
+      "version": "1.8.0_514",
+      "source": "https://www.azul.com/downloads/",
+      "sha256": "77caee5a89bcb4b11257ef6f61f9cfcb4400822e1cb824448bc17c9ff369078b",
+      "distribution": "Zulu8.98.0.201-CA-macos-aarch64"
+    },
+    {
+      "path": "Legacy Labs/runtime/Contents/Home/lib/charsets.jar",
+      "component": "Azul Zulu OpenJDK 8",
+      "version": "1.8.0_514",
+      "source": "https://www.azul.com/downloads/",
+      "sha256": "b76d0405467b8805d07523f9f80d379140a41ec2e4acce836a9664320999dbac",
+      "distribution": "Zulu8.98.0.201-CA-macos-aarch64"
+    },
+    {
+      "path": "Legacy Labs/runtime/Contents/Home/lib/ext/cldrdata.jar",
+      "component": "Azul Zulu OpenJDK 8",
+      "version": "1.8.0_514",
+      "source": "https://www.azul.com/downloads/",
+      "sha256": "3086e8b5496addbe301f55ca4db1dd22be734b27eab731c9c2da07ed236e2c8b",
+      "distribution": "Zulu8.98.0.201-CA-macos-aarch64"
+    },
+    {
+      "path": "Legacy Labs/runtime/Contents/Home/lib/ext/dnsns.jar",
+      "component": "Azul Zulu OpenJDK 8",
+      "version": "1.8.0_514",
+      "source": "https://www.azul.com/downloads/",
+      "sha256": "92e5b99f5cbd8d17622a6a75f47640748c510316b7169f997f0b28483202da8f",
+      "distribution": "Zulu8.98.0.201-CA-macos-aarch64"
+    },
+    {
+      "path": "Legacy Labs/runtime/Contents/Home/lib/ext/jaccess.jar",
+      "component": "Azul Zulu OpenJDK 8",
+      "version": "1.8.0_514",
+      "source": "https://www.azul.com/downloads/",
+      "sha256": "658e6571d1f6654a02853c1855b3f74621b31a8a236d2f251dd5e9d736ff14c2",
+      "distribution": "Zulu8.98.0.201-CA-macos-aarch64"
+    },
+    {
+      "path": "Legacy Labs/runtime/Contents/Home/lib/ext/localedata.jar",
+      "component": "Azul Zulu OpenJDK 8",
+      "version": "1.8.0_514",
+      "source": "https://www.azul.com/downloads/",
+      "sha256": "c4836a86fc3fd231c98aaa5327d095b2fc254053e96008e72b51fe2860b10e6c",
+      "distribution": "Zulu8.98.0.201-CA-macos-aarch64"
+    },
+    {
+      "path": "Legacy Labs/runtime/Contents/Home/lib/ext/nashorn.jar",
+      "component": "Azul Zulu OpenJDK 8",
+      "version": "1.8.0_514",
+      "source": "https://www.azul.com/downloads/",
+      "sha256": "f079f3e97d951291acaea7a4e9f8840f2f52bb8507d0299cb057daca7b8572b2",
+      "distribution": "Zulu8.98.0.201-CA-macos-aarch64"
+    },
+    {
+      "path": "Legacy Labs/runtime/Contents/Home/lib/ext/sunec.jar",
+      "component": "Azul Zulu OpenJDK 8",
+      "version": "1.8.0_514",
+      "source": "https://www.azul.com/downloads/",
+      "sha256": "551bb94581e9c73274b4feae7b9af545ed84f317a0e70ea6d035502a43f5c94f",
+      "distribution": "Zulu8.98.0.201-CA-macos-aarch64"
+    },
+    {
+      "path": "Legacy Labs/runtime/Contents/Home/lib/ext/sunjce_provider.jar",
+      "component": "Azul Zulu OpenJDK 8",
+      "version": "1.8.0_514",
+      "source": "https://www.azul.com/downloads/",
+      "sha256": "42b8cd177f8bd650f65247b507f8c00c0c188367a24aed7f31d7fc62b7aa6edd",
+      "distribution": "Zulu8.98.0.201-CA-macos-aarch64"
+    },
+    {
+      "path": "Legacy Labs/runtime/Contents/Home/lib/ext/sunpkcs11.jar",
+      "component": "Azul Zulu OpenJDK 8",
+      "version": "1.8.0_514",
+      "source": "https://www.azul.com/downloads/",
+      "sha256": "3f64bc3a382a37717475ab7871b4d254065172273264997f2a3147e2db587666",
+      "distribution": "Zulu8.98.0.201-CA-macos-aarch64"
+    },
+    {
+      "path": "Legacy Labs/runtime/Contents/Home/lib/ext/zipfs.jar",
+      "component": "Azul Zulu OpenJDK 8",
+      "version": "1.8.0_514",
+      "source": "https://www.azul.com/downloads/",
+      "sha256": "df55ca9208025a3d80704aacc5fd07c1520945ac25da482866700adbc52b15e0",
+      "distribution": "Zulu8.98.0.201-CA-macos-aarch64"
+    },
+    {
+      "path": "Legacy Labs/runtime/Contents/Home/lib/jce.jar",
+      "component": "Azul Zulu OpenJDK 8",
+      "version": "1.8.0_514",
+      "source": "https://www.azul.com/downloads/",
+      "sha256": "da21dabdc7c9b21283676783b59887988236874dfcab0b3fb76c7ad31baf0783",
+      "distribution": "Zulu8.98.0.201-CA-macos-aarch64"
+    },
+    {
+      "path": "Legacy Labs/runtime/Contents/Home/lib/jfr.jar",
+      "component": "Azul Zulu OpenJDK 8",
+      "version": "1.8.0_514",
+      "source": "https://www.azul.com/downloads/",
+      "sha256": "0dc35c5299006ac40218e08f0741821ddd5fa84710e46a7fc26b2c40d90f44a1",
+      "distribution": "Zulu8.98.0.201-CA-macos-aarch64"
+    },
+    {
+      "path": "Legacy Labs/runtime/Contents/Home/lib/jli/libjli.dylib",
+      "component": "Azul Zulu OpenJDK 8",
+      "version": "1.8.0_514",
+      "source": "https://www.azul.com/downloads/",
+      "sha256": "3db0e305b7cdcdbdc648137fc7b241d26c45a253f05d2370e7c497633ee5b08f",
+      "distribution": "Zulu8.98.0.201-CA-macos-aarch64"
+    },
+    {
+      "path": "Legacy Labs/runtime/Contents/Home/lib/jsse.jar",
+      "component": "Azul Zulu OpenJDK 8",
+      "version": "1.8.0_514",
+      "source": "https://www.azul.com/downloads/",
+      "sha256": "7d1c7fdd5172bb450691b04ab4e12a01595e8188bcdf4ce1bf38a91af5cc53c9",
+      "distribution": "Zulu8.98.0.201-CA-macos-aarch64"
+    },
+    {
+      "path": "Legacy Labs/runtime/Contents/Home/lib/libAppleScriptEngine.dylib",
+      "component": "Azul Zulu OpenJDK 8",
+      "version": "1.8.0_514",
+      "source": "https://www.azul.com/downloads/",
+      "sha256": "ded98448afd905d22e36ec2796862ab4af8ef70a1c963a9141e62bf054e416f3",
+      "distribution": "Zulu8.98.0.201-CA-macos-aarch64"
+    },
+    {
+      "path": "Legacy Labs/runtime/Contents/Home/lib/libattach.dylib",
+      "component": "Azul Zulu OpenJDK 8",
+      "version": "1.8.0_514",
+      "source": "https://www.azul.com/downloads/",
+      "sha256": "511f5bc6551ce2c5ddff330ed4dd77cc2d4b92f647a0209723c9c325fa48a512",
+      "distribution": "Zulu8.98.0.201-CA-macos-aarch64"
+    },
+    {
+      "path": "Legacy Labs/runtime/Contents/Home/lib/libawt.dylib",
+      "component": "Azul Zulu OpenJDK 8",
+      "version": "1.8.0_514",
+      "source": "https://www.azul.com/downloads/",
+      "sha256": "f13408fa4aa55808f8679d9dbf07ddf8cbbd968b4fe7e400f350886b5d8880e9",
+      "distribution": "Zulu8.98.0.201-CA-macos-aarch64"
+    },
+    {
+      "path": "Legacy Labs/runtime/Contents/Home/lib/libawt_lwawt.dylib",
+      "component": "Azul Zulu OpenJDK 8",
+      "version": "1.8.0_514",
+      "source": "https://www.azul.com/downloads/",
+      "sha256": "bb8fba2c68c21334d3a1941f971acbb5e14abee2242698868f366d25842194f9",
+      "distribution": "Zulu8.98.0.201-CA-macos-aarch64"
+    },
+    {
+      "path": "Legacy Labs/runtime/Contents/Home/lib/libdt_socket.dylib",
+      "component": "Azul Zulu OpenJDK 8",
+      "version": "1.8.0_514",
+      "source": "https://www.azul.com/downloads/",
+      "sha256": "80c1f75c2bfc298bab9bf9eef0ad84d549c9433852ed4f65d7042537a529d548",
+      "distribution": "Zulu8.98.0.201-CA-macos-aarch64"
+    },
+    {
+      "path": "Legacy Labs/runtime/Contents/Home/lib/libfontmanager.dylib",
+      "component": "Azul Zulu OpenJDK 8",
+      "version": "1.8.0_514",
+      "source": "https://www.azul.com/downloads/",
+      "sha256": "b0ee79ec9f122c585d87ece0878060ecb8ee92a2f55b1bd26713d6e8a3e05365",
+      "distribution": "Zulu8.98.0.201-CA-macos-aarch64"
+    },
+    {
+      "path": "Legacy Labs/runtime/Contents/Home/lib/libfreetype.dylib",
+      "component": "Azul Zulu OpenJDK 8",
+      "version": "1.8.0_514",
+      "source": "https://www.azul.com/downloads/",
+      "sha256": "5593070539cc0b26577832518bd65531cc0ea5a0355898a20aa83838bfaa8de2",
+      "distribution": "Zulu8.98.0.201-CA-macos-aarch64"
+    },
+    {
+      "path": "Legacy Labs/runtime/Contents/Home/lib/libhprof.dylib",
+      "component": "Azul Zulu OpenJDK 8",
+      "version": "1.8.0_514",
+      "source": "https://www.azul.com/downloads/",
+      "sha256": "60c0bb1622c8d5c0c085990a9ddb2c5db62d20482b8ee1fd390654e0e9e0d79f",
+      "distribution": "Zulu8.98.0.201-CA-macos-aarch64"
+    },
+    {
+      "path": "Legacy Labs/runtime/Contents/Home/lib/libinstrument.dylib",
+      "component": "Azul Zulu OpenJDK 8",
+      "version": "1.8.0_514",
+      "source": "https://www.azul.com/downloads/",
+      "sha256": "e46a812e008a8681c010c9dd0eac07416dccb3b64f6704e1dda866988a46e895",
+      "distribution": "Zulu8.98.0.201-CA-macos-aarch64"
+    },
+    {
+      "path": "Legacy Labs/runtime/Contents/Home/lib/libj2gss.dylib",
+      "component": "Azul Zulu OpenJDK 8",
+      "version": "1.8.0_514",
+      "source": "https://www.azul.com/downloads/",
+      "sha256": "6f1a84814cf8beccf29032dd06fa7035df80a55977db973c7753eac491cb562b",
+      "distribution": "Zulu8.98.0.201-CA-macos-aarch64"
+    },
+    {
+      "path": "Legacy Labs/runtime/Contents/Home/lib/libj2pcsc.dylib",
+      "component": "Azul Zulu OpenJDK 8",
+      "version": "1.8.0_514",
+      "source": "https://www.azul.com/downloads/",
+      "sha256": "cc1b8fa30dff51891ce9f67f6aab691fcfee6ddefd7c4daf9274865173aa9552",
+      "distribution": "Zulu8.98.0.201-CA-macos-aarch64"
+    },
+    {
+      "path": "Legacy Labs/runtime/Contents/Home/lib/libj2pkcs11.dylib",
+      "component": "Azul Zulu OpenJDK 8",
+      "version": "1.8.0_514",
+      "source": "https://www.azul.com/downloads/",
+      "sha256": "39a8b0608997678115c2f2d3e58c9539b1f1a4d80bf70d6dc4534cbcf0dc3152",
+      "distribution": "Zulu8.98.0.201-CA-macos-aarch64"
+    },
+    {
+      "path": "Legacy Labs/runtime/Contents/Home/lib/libjaas_unix.dylib",
+      "component": "Azul Zulu OpenJDK 8",
+      "version": "1.8.0_514",
+      "source": "https://www.azul.com/downloads/",
+      "sha256": "267c37c31f3d74eaae63a641c0657e416bf645304036ab29a76b80fae885d9ee",
+      "distribution": "Zulu8.98.0.201-CA-macos-aarch64"
+    },
+    {
+      "path": "Legacy Labs/runtime/Contents/Home/lib/libjava.dylib",
+      "component": "Azul Zulu OpenJDK 8",
+      "version": "1.8.0_514",
+      "source": "https://www.azul.com/downloads/",
+      "sha256": "ce804fde6f4c352af66bfba55d7217c156a36e62ac515b251d3e234c37e471d6",
+      "distribution": "Zulu8.98.0.201-CA-macos-aarch64"
+    },
+    {
+      "path": "Legacy Labs/runtime/Contents/Home/lib/libjava_crw_demo.dylib",
+      "component": "Azul Zulu OpenJDK 8",
+      "version": "1.8.0_514",
+      "source": "https://www.azul.com/downloads/",
+      "sha256": "0755f0c4e1915d43fe7ca3085d66d033707ecc1db5629466b5b4491737820155",
+      "distribution": "Zulu8.98.0.201-CA-macos-aarch64"
+    },
+    {
+      "path": "Legacy Labs/runtime/Contents/Home/lib/libjawt.dylib",
+      "component": "Azul Zulu OpenJDK 8",
+      "version": "1.8.0_514",
+      "source": "https://www.azul.com/downloads/",
+      "sha256": "6f21cdcb2515d66c74398cdc021d2ff928dc1d679741c3afa5a891e7be74b959",
+      "distribution": "Zulu8.98.0.201-CA-macos-aarch64"
+    },
+    {
+      "path": "Legacy Labs/runtime/Contents/Home/lib/libjdwp.dylib",
+      "component": "Azul Zulu OpenJDK 8",
+      "version": "1.8.0_514",
+      "source": "https://www.azul.com/downloads/",
+      "sha256": "b149b752cf0fa4d090c995e61c41cea199b9efc29886762c36342572a271d55b",
+      "distribution": "Zulu8.98.0.201-CA-macos-aarch64"
+    },
+    {
+      "path": "Legacy Labs/runtime/Contents/Home/lib/libjpeg.dylib",
+      "component": "Azul Zulu OpenJDK 8",
+      "version": "1.8.0_514",
+      "source": "https://www.azul.com/downloads/",
+      "sha256": "aaaa4230ae4a672a0ef7e589b2299714043ae8b073e2058aedc5b7eb3a39c246",
+      "distribution": "Zulu8.98.0.201-CA-macos-aarch64"
+    },
+    {
+      "path": "Legacy Labs/runtime/Contents/Home/lib/libjsdt.dylib",
+      "component": "Azul Zulu OpenJDK 8",
+      "version": "1.8.0_514",
+      "source": "https://www.azul.com/downloads/",
+      "sha256": "b2366c08f1ea1fb4252bc6b2dd26bc5037b2255129130799baac459a210bebf1",
+      "distribution": "Zulu8.98.0.201-CA-macos-aarch64"
+    },
+    {
+      "path": "Legacy Labs/runtime/Contents/Home/lib/libjsig.dylib",
+      "component": "Azul Zulu OpenJDK 8",
+      "version": "1.8.0_514",
+      "source": "https://www.azul.com/downloads/",
+      "sha256": "ebcaa9697c8739cc361311edb677c744cd08a11a0b4ba69836e6bc801fd27f4c",
+      "distribution": "Zulu8.98.0.201-CA-macos-aarch64"
+    },
+    {
+      "path": "Legacy Labs/runtime/Contents/Home/lib/libjsound.dylib",
+      "component": "Azul Zulu OpenJDK 8",
+      "version": "1.8.0_514",
+      "source": "https://www.azul.com/downloads/",
+      "sha256": "5ae83f2b1f6a4d0cf4e23babc2c86aefa81fc0ade77461215c4873daf29ff42d",
+      "distribution": "Zulu8.98.0.201-CA-macos-aarch64"
+    },
+    {
+      "path": "Legacy Labs/runtime/Contents/Home/lib/liblcms.dylib",
+      "component": "Azul Zulu OpenJDK 8",
+      "version": "1.8.0_514",
+      "source": "https://www.azul.com/downloads/",
+      "sha256": "9ba1fb9b5900fd087403cd33f244d7e32bf043b6c2f3bf71f218cee587b0fef3",
+      "distribution": "Zulu8.98.0.201-CA-macos-aarch64"
+    },
+    {
+      "path": "Legacy Labs/runtime/Contents/Home/lib/libmanagement.dylib",
+      "component": "Azul Zulu OpenJDK 8",
+      "version": "1.8.0_514",
+      "source": "https://www.azul.com/downloads/",
+      "sha256": "1f9f07efadfefeec0a94ebda7ff7681e70cf235061b2241dac243386d31d663f",
+      "distribution": "Zulu8.98.0.201-CA-macos-aarch64"
+    },
+    {
+      "path": "Legacy Labs/runtime/Contents/Home/lib/libmlib_image.dylib",
+      "component": "Azul Zulu OpenJDK 8",
+      "version": "1.8.0_514",
+      "source": "https://www.azul.com/downloads/",
+      "sha256": "f4317b38d129d73cbe5e4ac5e1454afdded69a00af83726e4f69c1afefea4921",
+      "distribution": "Zulu8.98.0.201-CA-macos-aarch64"
+    },
+    {
+      "path": "Legacy Labs/runtime/Contents/Home/lib/libnet.dylib",
+      "component": "Azul Zulu OpenJDK 8",
+      "version": "1.8.0_514",
+      "source": "https://www.azul.com/downloads/",
+      "sha256": "027a6d181349f004d0928d5670eb15ef13fc106d0bef639c20380917e2798e4a",
+      "distribution": "Zulu8.98.0.201-CA-macos-aarch64"
+    },
+    {
+      "path": "Legacy Labs/runtime/Contents/Home/lib/libnio.dylib",
+      "component": "Azul Zulu OpenJDK 8",
+      "version": "1.8.0_514",
+      "source": "https://www.azul.com/downloads/",
+      "sha256": "bb1e7d06e737c9fe2f87d556f5409fbabe06aa9ec16d1d03224af4bc8448b669",
+      "distribution": "Zulu8.98.0.201-CA-macos-aarch64"
+    },
+    {
+      "path": "Legacy Labs/runtime/Contents/Home/lib/libnpt.dylib",
+      "component": "Azul Zulu OpenJDK 8",
+      "version": "1.8.0_514",
+      "source": "https://www.azul.com/downloads/",
+      "sha256": "8e1ac8600670c344b6496bcf402b642d97b1aed14c68cc49cc0273f6275e8093",
+      "distribution": "Zulu8.98.0.201-CA-macos-aarch64"
+    },
+    {
+      "path": "Legacy Labs/runtime/Contents/Home/lib/libosx.dylib",
+      "component": "Azul Zulu OpenJDK 8",
+      "version": "1.8.0_514",
+      "source": "https://www.azul.com/downloads/",
+      "sha256": "6ef22bd6b6df83a4ee303251d0761d6beaeb9615d840f3247d9548e4a0dab218",
+      "distribution": "Zulu8.98.0.201-CA-macos-aarch64"
+    },
+    {
+      "path": "Legacy Labs/runtime/Contents/Home/lib/libosxapp.dylib",
+      "component": "Azul Zulu OpenJDK 8",
+      "version": "1.8.0_514",
+      "source": "https://www.azul.com/downloads/",
+      "sha256": "0de9729c26df2e05e2c28ecc93e197d38d28c57114b23ed2afc91e5ed54b2398",
+      "distribution": "Zulu8.98.0.201-CA-macos-aarch64"
+    },
+    {
+      "path": "Legacy Labs/runtime/Contents/Home/lib/libosxkrb5.dylib",
+      "component": "Azul Zulu OpenJDK 8",
+      "version": "1.8.0_514",
+      "source": "https://www.azul.com/downloads/",
+      "sha256": "5143b1f3f92b819fcfaea8157969bdc5303c83b1d074fa9b31bc90d312b273f5",
+      "distribution": "Zulu8.98.0.201-CA-macos-aarch64"
+    },
+    {
+      "path": "Legacy Labs/runtime/Contents/Home/lib/libosxui.dylib",
+      "component": "Azul Zulu OpenJDK 8",
+      "version": "1.8.0_514",
+      "source": "https://www.azul.com/downloads/",
+      "sha256": "5bf6eab5b569b6e05596f4fe4e7ae4ec0050bac7975eb57d0153175ccf4ea94d",
+      "distribution": "Zulu8.98.0.201-CA-macos-aarch64"
+    },
+    {
+      "path": "Legacy Labs/runtime/Contents/Home/lib/libsplashscreen.dylib",
+      "component": "Azul Zulu OpenJDK 8",
+      "version": "1.8.0_514",
+      "source": "https://www.azul.com/downloads/",
+      "sha256": "50ab3304d5088074e4bd7889f5014618fa652b88f50b40cfa5d58bc5697da2b1",
+      "distribution": "Zulu8.98.0.201-CA-macos-aarch64"
+    },
+    {
+      "path": "Legacy Labs/runtime/Contents/Home/lib/libsunec.dylib",
+      "component": "Azul Zulu OpenJDK 8",
+      "version": "1.8.0_514",
+      "source": "https://www.azul.com/downloads/",
+      "sha256": "728a33ad12a4c61d55ea29c09775c378c3dcd2a92bd2b609f1b23909b5132957",
+      "distribution": "Zulu8.98.0.201-CA-macos-aarch64"
+    },
+    {
+      "path": "Legacy Labs/runtime/Contents/Home/lib/libunpack.dylib",
+      "component": "Azul Zulu OpenJDK 8",
+      "version": "1.8.0_514",
+      "source": "https://www.azul.com/downloads/",
+      "sha256": "d04eb1315e3b00805338c01cadfb9cd710375d27bdc971f3ecec6f4fb11c3218",
+      "distribution": "Zulu8.98.0.201-CA-macos-aarch64"
+    },
+    {
+      "path": "Legacy Labs/runtime/Contents/Home/lib/libverify.dylib",
+      "component": "Azul Zulu OpenJDK 8",
+      "version": "1.8.0_514",
+      "source": "https://www.azul.com/downloads/",
+      "sha256": "f87146e82327304280f0d230e7a23e5a26be67ce564acab0a0517acdcd370c04",
+      "distribution": "Zulu8.98.0.201-CA-macos-aarch64"
+    },
+    {
+      "path": "Legacy Labs/runtime/Contents/Home/lib/libzip.dylib",
+      "component": "Azul Zulu OpenJDK 8",
+      "version": "1.8.0_514",
+      "source": "https://www.azul.com/downloads/",
+      "sha256": "ab9c72130398bce91a796cc67437634007ca54ff9d01b3064a0af89d0f7e71c9",
+      "distribution": "Zulu8.98.0.201-CA-macos-aarch64"
+    },
+    {
+      "path": "Legacy Labs/runtime/Contents/Home/lib/management-agent.jar",
+      "component": "Azul Zulu OpenJDK 8",
+      "version": "1.8.0_514",
+      "source": "https://www.azul.com/downloads/",
+      "sha256": "9b2a670cc6f31e60e9cda148e64d3a48b29fb4bf63a440a5c2156f25a1b8ab4a",
+      "distribution": "Zulu8.98.0.201-CA-macos-aarch64"
+    },
+    {
+      "path": "Legacy Labs/runtime/Contents/Home/lib/resources.jar",
+      "component": "Azul Zulu OpenJDK 8",
+      "version": "1.8.0_514",
+      "source": "https://www.azul.com/downloads/",
+      "sha256": "5f1d90e66ef8aaca315c5a23d18340d463ae48cea14f785888c4e82f9e10c02d",
+      "distribution": "Zulu8.98.0.201-CA-macos-aarch64"
+    },
+    {
+      "path": "Legacy Labs/runtime/Contents/Home/lib/rt.jar",
+      "component": "Azul Zulu OpenJDK 8",
+      "version": "1.8.0_514",
+      "source": "https://www.azul.com/downloads/",
+      "sha256": "93cc6cba800a6cf09e5fa16210bfc41b0c9f898895c1732e08ff4b9aaab03fda",
+      "distribution": "Zulu8.98.0.201-CA-macos-aarch64"
+    },
+    {
+      "path": "Legacy Labs/runtime/Contents/Home/lib/security/policy/limited/US_export_policy.jar",
+      "component": "Azul Zulu OpenJDK 8",
+      "version": "1.8.0_514",
+      "source": "https://www.azul.com/downloads/",
+      "sha256": "a7cee3642c7daa18c60063838351168bf9bc0fb9e2babbb251f2a572a3f81698",
+      "distribution": "Zulu8.98.0.201-CA-macos-aarch64"
+    },
+    {
+      "path": "Legacy Labs/runtime/Contents/Home/lib/security/policy/limited/local_policy.jar",
+      "component": "Azul Zulu OpenJDK 8",
+      "version": "1.8.0_514",
+      "source": "https://www.azul.com/downloads/",
+      "sha256": "f5b13984ac7ff6518d498724c643b2b4789944865df1593d366e98b1e51495ef",
+      "distribution": "Zulu8.98.0.201-CA-macos-aarch64"
+    },
+    {
+      "path": "Legacy Labs/runtime/Contents/Home/lib/security/policy/unlimited/US_export_policy.jar",
+      "component": "Azul Zulu OpenJDK 8",
+      "version": "1.8.0_514",
+      "source": "https://www.azul.com/downloads/",
+      "sha256": "a7cee3642c7daa18c60063838351168bf9bc0fb9e2babbb251f2a572a3f81698",
+      "distribution": "Zulu8.98.0.201-CA-macos-aarch64"
+    },
+    {
+      "path": "Legacy Labs/runtime/Contents/Home/lib/security/policy/unlimited/local_policy.jar",
+      "component": "Azul Zulu OpenJDK 8",
+      "version": "1.8.0_514",
+      "source": "https://www.azul.com/downloads/",
+      "sha256": "03b5cf7c4fd424285abb4499c27f22b30a2496c0a97ab954f56b4ae7a02cefc9",
+      "distribution": "Zulu8.98.0.201-CA-macos-aarch64"
+    },
+    {
+      "path": "Legacy Labs/runtime/Contents/Home/lib/server/libjsig.dylib",
+      "component": "Azul Zulu OpenJDK 8",
+      "version": "1.8.0_514",
+      "source": "https://www.azul.com/downloads/",
+      "sha256": "892685981b30bd98c0653d6a0b97259c859b70695029f2c4319219c8307d4ce2",
+      "distribution": "Zulu8.98.0.201-CA-macos-aarch64"
+    },
+    {
+      "path": "Legacy Labs/runtime/Contents/Home/lib/server/libjvm.dylib",
+      "component": "Azul Zulu OpenJDK 8",
+      "version": "1.8.0_514",
+      "source": "https://www.azul.com/downloads/",
+      "sha256": "309ddbdfd6448a282e82d9f3a6283311796f9f3994baea03322a0be9e1bd9371",
+      "distribution": "Zulu8.98.0.201-CA-macos-aarch64"
+    },
+    {
+      "path": "Legacy Labs/runtime/Contents/Home/release",
+      "component": "Azul Zulu OpenJDK 8",
+      "version": "1.8.0_514",
+      "source": "https://www.azul.com/downloads/",
+      "sha256": "96a966c2357221b9546472a2715e257a465bca4e66a5c0f7653a978aed68e53d",
+      "distribution": "Zulu8.98.0.201-CA-macos-aarch64"
+    }
+  ]
+}
