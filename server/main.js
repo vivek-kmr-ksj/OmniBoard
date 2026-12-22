@@ -15,7 +15,7 @@ const root=fileURLToPath(new URL('../public/',import.meta.url)),dir=process.env.
 mkdirSync(dir,{recursive:true,mode:0o700});
 const db=openDB(path.join(dir,'workspace.sqlite'));
 const sendSms=null;
-const sendMail=makeMailer();
+const sendMail=makeMailer({preview:process.env.OMNI_MAIL_PREVIEW==='1'});
 const otp=signupOtp(db,{send:sendMail,sendSms});
 const get=(sql,...args)=>db.prepare(sql).get(...args);
 const run=(sql,...args)=>db.prepare(sql).run(...args);
